@@ -1,0 +1,122 @@
+Created At: 2026-10-29T15:02:58+05:30
+Completed At: 2026-10-29T15:02:58+05:30
+Showing lines 600-718 of 718
+600:       last = now;
+601:       if (!reduce) time += dt * s.speed * 0.16;
+602:       if (introClock < 1) introClock = Math.min(1, introClock + dt / INTRO_SECONDS);
+603:       grainClock += dt;
+604:       if (s.grainAnimated && !reduce && grainClock > 1 / 24) {
+605:         grainClock = 0;
+606:         frameSeed = (frameSeed + 1) % 97;
+607:       }
+608:       updateTouches(dt, view.width / view.height);
+609:       draw();
+610:       const busy =
+611:         (!reduce && (s.speed > 0 || s.grainAnimated)) || introClock < 1 || trail.length > 0 || spins.length > 0;
+612:       if (busy) raf = requestAnimationFrame(frame);
+613:       else last = 0;
+614:     };
+615: 
+616:     function wake() {
+617:       if (!raf && visible && (typeof document === "undefined" || !document.hidden)) {
+618:         raf = requestAnimationFrame(frame);
+619:       }
+620:     }
+621: 
+622:     const locate = (event: PointerEvent) => {
+623:       const rect = container.getBoundingClientRect();
+624:       const x = (event.clientX - rect.left) / Math.max(1, rect.width);
+625:       const y = 1 - (event.clientY - rect.top) / Math.max(1, rect.height);
+626:       pointer.inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
+627:       pointer.x = x;
+628:       pointer.y = y;
+629:       if (pointer.fresh || !pointer.inside) {
+630:         pointer.sx = x;
+631:         pointer.sy = y;
+632:         pointer.fresh = false;
+633:       }
+634:     };
+635: 
+636:     const onPointerMove = (event: PointerEvent) => {
+637:       locate(event);
+638:       if (pointer.inside || trail.length) wake();
+639:     };
+640: 
+641:     const onPointerDown = (event: PointerEvent) => {
+642:       locate(event);
+643:       const s = settingsRef.current;
+644:       if (!pointer.inside || !s.clickSwirl || reduce) return;
+645:       spins.unshift({
+646:         x: (pointer.x - 0.5) * (view.width / view.height),
+647:         y: pointer.y - 0.5,
+648:         age: 0,
+649:         direction: pointer.vx < 0 ? 1 : -1,
+650:       });
+651:       if (spins.length > MAX_TWIRLS) spins.pop();
+652:       wake();
+653:     };
+654: 
+655:     const onPointerLeave = () => {
+656:       pointer.inside = false;
+657:     };
+658: 
+659:     const onVisibility = () => {
+660:       last = 0;
+661:       wake();
+662:     };
+663: 
+664:     const resizeObserver = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
+665:     resizeObserver?.observe(container);
+666:     const intersection =
+667:       typeof IntersectionObserver !== "undefined"
+668:         ? new IntersectionObserver((entries) => {
+669:           visible = entries.some((entry) => entry.isIntersecting);
+670:           if (visible) {
+671:             last = 0;
+672:             wake();
+673:           }
+674:         })
+675:         : null;
+676:     intersection?.observe(container);
+677:     window.addEventListener("pointermove", onPointerMove, { passive: true });
+678:     window.addEventListener("pointerdown", onPointerDown, { passive: true });
+679:     document.documentElement.addEventListener("pointerleave", onPointerLeave);
+680:     document.addEventListener("visibilitychange", onVisibility);
+681:     resize();
+682:     wakeRef.current = wake;
+683: 
+684:     return () => {
+685:       cancelAnimationFrame(raf);
+686:       wakeRef.current = null;
+687:       resizeObserver?.disconnect();
+688:       intersection?.disconnect();
+689:       window.removeEventListener("pointermove", onPointerMove);
+690:       window.removeEventListener("pointerdown", onPointerDown);
+691:       document.documentElement.removeEventListener("pointerleave", onPointerLeave);
+692:       document.removeEventListener("visibilitychange", onVisibility);
+693:       gl.deleteTexture(target);
+694:       gl.deleteFramebuffer(buffer);
+695:       gl.deleteVertexArray(vao);
+696:       gl.deleteProgram(field.program);
+697:       gl.deleteProgram(composite.program);
+698:       gl.getExtension("WEBGL_lose_context")?.loseContext();
+699:     };
+700:   }, []);
+701: 
+702:   useEffect(() => {
+703:     wakeRef.current?.();
+704:   });
+705: 
+706:   return (
+707:     <div
+708:       ref={containerRef}
+709:       className={`grainient-container${className ? ` ${className}` : ""}`}
+710:       style={style}
+711:       {...rest}
+712:     >
+713:       <canvas ref={canvasRef} className="grainient-canvas" aria-hidden="true" />
+714:     </div>
+715:   );
+716: };
+717: 
+718: export default Grainient;

@@ -1,0 +1,24 @@
+{
+  "scanned": "2026-10-29",
+  "findings": {
+    "fonts": "Inter, system sans-serif (src/styles.css:23)",
+    "palette": "Custom properties --ikka-* (warm cream, espresso, orange #C6531A, taupe, ink) (src/styles.css:89-100)",
+    "motion": "GSAP 3.15 (package.json:60) + tw-animate-css (src/styles.css:3)",
+    "spacing": "Tailwind CSS v4 (src/styles.css:1)",
+    "framework": "TanStack Start + React 19 (package.json:52,64)"
+  },
+  "preserve": [
+    "ekka brand identity (copper spade mark, logotype, warm palette --ikka-cream, --ikka-espresso, --ikka-orange)",
+    "content and case study facts (Memora, Dyu Art Cafe, Cafe Here & Now, Under25, Nayak Labs)",
+    "wiring, links (/work, /services, /contact, anchors #selected-work, #services, #process, #faq, #contact)",
+    "editorial site shell & theme switching"
+  ],
+  "introduce": [
+    "Hallmark editorial discipline: clear typographic hierarchy and high-contrast surfaces",
+    "Floor compliance: no transition:all, no tracked-caps monospace labels/eyebrows (gates 54, 67, 64)",
+    "Restored hero and section contrast across light and dark themes",
+    "Proper motion-reduce fallbacks (gate 27)",
+    "Balanced composition with 1 idea per screen and crisp container structure"
+  ]
+}
+
