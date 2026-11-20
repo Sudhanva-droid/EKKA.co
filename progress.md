@@ -2638,3 +2638,180 @@ This file is append-only. Add a new dated entry for each completed task; preserv
 ### Remaining Issues
 
 - None. All requested objectives (glare eliminated, reserved luxury aesthetic established) are complete and verified.
+
+
+## 2026-11-09 — Prominent EKKA Brand Asset Logo & Vector Wordmark Integration
+
+### Completed
+
+- **Official Brand Vector Asset Wordmark Integration**:
+  - Replaced plain HTML text font rendering (`<span className="ikka-wordmark__text">ekka</span>`) with the authentic vector brand asset (`<IkkaLogo className="ikka-wordmark__asset" />`) from the brand assets folder.
+  - Maintained accessible screen-reader name support via `<span className="sr-only">ekka</span>`.
+- **Prominent Brand Mark Sizing & Spatial Clearance**:
+  - Upgraded navigation pill dimensions in `src/styles.css` with increased height (`min-height: 3.75rem`) and refined padding (`padding: 0.4rem 0.75rem 0.4rem 1.25rem`).
+  - Scaled `.ikka-wordmark__spade` to a bold, prominent size (`1.65rem` on mobile, `1.95rem` on desktop) with interactive spring scale on hover (`scale(1.05)`).
+  - Scaled `.ikka-wordmark__asset` to prominent proportions (`1.45rem` on mobile, `1.75rem` on desktop) with crisp aspect ratio preservation (`963 / 299`) and smooth theme-aware hover transitions to brand accent orange (`var(--ikka-accent)`).
+- **Comprehensive Sitewide Lockup Upgrades**:
+  - Updated `SiteFooter` in `src/components/ikka/site.tsx`: Replaced plain HTML text with the prominent brand mark pairing (`Spade` + `IkkaLogo`).
+  - Updated `src/routes/admin/sign-in.tsx` and `src/routes/admin/leads.tsx`: Replaced generic typed text with the authentic `Spade` + `IkkaLogo` brand lockup.
+- **Intro Animation & Fluid Reveal Fidelity**:
+  - Preserved the GSAP intro animation choreography where the centered 2D spade glides into the header pill lockup and smoothly reveals the official vector brand wordmark beside it.
+
+### Verification Summary
+
+- **Vitest Test Suite**: All **43 of 43 tests passed** (`npm test`).
+- **TypeScript**: `tsc --noEmit` passed with 0 errors.
+- **Production Build**: `npm run build` completed with 0 errors.
+
+
+## 2026-11-09 — Top Navigation Header: Removed Ace Icon Lockup in Favor of Standalone EKKA Logo Asset
+
+### Completed
+
+- **Top Navigation Refinement**:
+  - Removed the separate Ace spade mark (`<Spade className="ikka-wordmark__spade" />`) from [`SiteHeader`](file:///c:/Work/EKKA/New%20folder%20(2)/EKKA.co/ekka/src/components/ikka/site.tsx#L200-L225) in `src/components/ikka/site.tsx`.
+  - The top navigation capsule now exclusively features the prominent, authentic vector brand logo asset ([`<IkkaLogo className="ikka-wordmark__logo" />`](file:///c:/Work/EKKA/New%20folder%20(2)/EKKA.co/ekka/src/components/ikka/site.tsx#L221)) with exact proportions and smooth theme-aware hover transitions.
+- **Intro Animation Adaptability**:
+  - Updated FLIP measurement logic in `SiteLayout` so the intro animation gracefully handles both standalone logo and icon-lockup configurations. When the spade is not present in the header, the full EKKA logo smoothly glides from center into the navigation capsule.
+- **Automated Verification**:
+  - Updated header test in `src/test/site-components.test.tsx` to verify the authentic standalone logo rendering.
+  - All 43/43 tests passed (`npm test`).
+  - TypeScript compilation passed with zero errors (`tsc --noEmit`).
+  - Production build completed successfully (`npm run build`).
+
+
+## 2026-11-09 — Navigation Refinement: Proportionally Scaled Text Logo & Elongated Pill Architecture
+
+### Completed
+
+- **Logo Proportion Tuning**:
+  - Scaled `.ikka-wordmark__logo` to refined, understated dimensions: `1.35rem` (21.6px) on mobile and `1.55rem` (24.8px) on desktop (down from 2.15rem), perfectly balancing with the navigation links and action buttons.
+  - Aligned `.ikka-wordmark__asset` to match the exact same `1.35rem` / `1.55rem` scale.
+- **Elongated Header Capsule Layout**:
+  - Increased `.site-header__pill` max width to `min(860px, 94vw)` and added a desktop min width of `min(680px, 92vw)` with `justify-content: space-between`.
+  - Expanded horizontal padding to `0.45rem 1rem 0.45rem 1.85rem` and increased the logo-to-nav gap to `2.75rem` (`2rem` on mobile).
+  - Increased `.desktop-nav` link spacing to `gap: 1.65rem` (26px) for a luxurious, elongated, and airy navigation bar.
+- **Verification**:
+  - All 43/43 tests passed (`npm test`).
+  - TypeScript typecheck passed with 0 errors (`tsc --noEmit`).
+  - Production build completed successfully (`npm run build`).
+
+## 2026-11-09 — Atmospheric Refinement: Header Architecture, Softer Gradient Bands, Film Grain Animation & Tactile Hero Interaction
+
+### Completed
+
+- **Sleek Logo Scale & Elongated Navigation Pill**:
+  - In `src/styles.css`: Scaled `.ikka-wordmark__logo` and `.ikka-wordmark__asset` down to an elegant, understated height of `1.15rem` on mobile and `1.28rem` on desktop (maintaining exact `963 / 299` vector aspect ratio).
+  - Elongated `.site-header__pill` to a generous horizontal profile: `min-width: min(780px, 92vw)` and `max-width: min(920px, 94vw)` on desktop with `gap: 3rem` and padding `0.45rem 1.15rem 0.45rem 2.2rem`.
+  - Expanded desktop nav link spacing to `gap: 2rem` for an airy, luxurious layout.
+- **Softer Grainient Shader Bands**:
+  - In `src/components/ikka/site.tsx`: Reduced Grainient bands from `2.2` down to `1.3`, softening and broadening the radial color falloff to eliminate harsh contour banding while retaining warm studio amber illumination.
+- **Lively Animated Film Grain**:
+  - Enabled `grainAnimated={true}` with `grainAmount={0.052}` and `grainSize={1.1}` in `src/components/ikka/site.tsx`, giving the background an organic, living filmic texture with micro-jittering grain frames at 24fps.
+- **Hero Showcase: Clean UI & Tactile Interaction**:
+  - In `src/components/ikka/hero-featured-carousel.tsx`: Removed the button controls (`▷ < >` play/pause and arrow buttons) as well as the progress selector dots, decluttering the featured showcase.
+  - Re-enabled interactive fluid stirring (`interactive={true}`, `stir={0.42}`, `clickSwirl={true}`) on the Grainient background for tactile pointer response.
+  - Restored subtle, high-performance gyro tilt (`maxTiltX = 0.09`, `maxTiltY = 0.13`) in `src/components/ikka/minimal-table-scene.tsx` so the 3D table cards physically respond to mouse movement with smooth damping.
+  - Made the 3D card artwork directly clickable (`cursor-pointer`) and navigable via keyboard arrows / touch swipe, so users can flip through projects with fluid 3D card-flip physics without button clutter.
+- **Automated Verification**:
+  - Updated `src/test/card-table.test.tsx` to assert the streamlined featured showcase region.
+  - All 43 of 43 unit and integration tests passed (`npm test`).
+  - TypeScript type check passed with 0 errors (`tsc --noEmit`).
+  - Production build completed cleanly with 0 errors (`npm run build`).
+
+## 2026-11-09 — Prominent Ace System: Interactive Glowing Ace Cursor & Enhanced Brand Watermark Presence
+
+### Completed
+
+- **Custom Interactive Glowing Ace Cursor (`AceCursor`)**:
+  - Built `src/components/ikka/ace-cursor.tsx` and mounted it globally inside `SiteLayout` in `src/components/ikka/site.tsx`.
+  - Replaces default OS cursor on fine-pointer devices with the official vector EKKA Ace (`IKKA_SPADE_PATH`) with exact apex alignment at the pointer coordinate hotspot `(x - 12, y)`.
+  - Added hardware-accelerated 120fps tracking via `requestAnimationFrame` with zero-input-delay positioning and `pointer-events: none`.
+  - **Luminous Radiant Glow on Hover & Interaction**:
+    - When hovering interactive targets (`a`, `button`, `[role="button"]`, `input`, `textarea`, `select`, `label`, `[tabindex="0"]`, `.cursor-pointer`), the Ace smoothly scales up (`scale(1.25)`) and emits a radiant warm brand glow:
+      `drop-shadow(0 0 6px var(--ikka-accent)) drop-shadow(0 0 16px var(--ikka-accent)) drop-shadow(0 0 28px rgba(226, 114, 48, 0.70))` backed by an expanding radial aura.
+    - On active press (`mousedown`), the Ace contracts to `scale(0.90)` with heightened burst intensity.
+    - Gracefully transitions to `opacity: 0.30` over text inputs (`input`, `textarea`) and fades out on `mouseleave`.
+- **Prominent Ace Sitewide Upgrades**:
+  - **Background Watermark**: Upgraded `.grainient-watermark__spade` dimensions to `min(56vw, 480px)` with opacity increased to `0.11` (light mode) and `0.16` (dark mode) plus an ambient `drop-shadow(0 0 45px rgba(226, 114, 48, 0.25))` glow.
+  - **Table Baize Inlay**: In `src/components/ikka/minimal-table-scene.tsx`, increased stamped spade scale to `0.62` with opacity `0.22` (dark) and `0.18` (light) and added an inlaid gold contour stroke.
+  - **Footer Brand Lockup & Section Labels**: Scaled footer Ace icon to `h-8 sm:h-9` with radiant hover drop shadow and increased section label kickers to `w-3.5 h-3.5`.
+- **Automated Verification**:
+  - All 43 of 43 Vitest tests passed (`npm test`).
+  - TypeScript type check exited with code 0 (`tsc --noEmit`).
+  - Production build completed successfully with 0 errors (`npm run build`).
+
+## 2026-11-09 — Ace Cursor Tuning: Tilted Pointer Stance, Zero Click Displacement, Orange Glow Circle Burst & Dynamic Theme Switching
+
+### Completed
+
+- **Tilted Stance Like Standard Cursor**:
+  - In `src/components/ikka/ace-cursor.tsx`: Applied a natural `-22deg` counter-clockwise tilt with `transformOrigin: "11px 0px"` centered at the spade's apex. The sharp top apex points directly up-and-to-the-left towards `(mouseX, mouseY)` mirroring the classic macOS/Windows pointer angle.
+- **Zero Movement On Click**:
+  - Removed displacement/contraction scale from the cursor position during clicks. The cursor tip stays 100% frozen on the click hotspot with zero displacement or jumping when clicking buttons or links.
+- **Radiating Orange Glow Circle Effect On Click**:
+  - In `src/components/ikka/ace-cursor.tsx` and `src/styles.css`: Added `.ace-cursor__click-ripple` and `.ace-cursor__press-glow`. Clicking spawns a vibrant orange glow circle (`rgba(234, 88, 12, 0.5)`) with an outer luminous halo that blooms from the click coordinate over 450ms.
+- **Dynamic Light & Dark Mode Adaptation**:
+  - **Dark Mode**: Cursor renders as vibrant amber-orange (`#ea580c` / `#f97316`) with a crisp outline highlight and warm radiant aura.
+  - **Light Mode**: Cursor renders as deep rich espresso/obsidian (`#180e08`) with a crisp light border for high contrast against cream surfaces, transitioning into warm amber-orange on hover and click.
+  - Listens to both `ikka:theme-change` events and `data-ikka-theme` attribute mutations.
+- **Automated Verification**:
+  - Added unit test in `src/test/site-components.test.tsx` verifying cursor tilt, light/dark mode adaptation, and click ripple spawning.
+  - All 44 of 44 tests passed (`npm test`).
+  - TypeScript typecheck passed with 0 errors (`tsc --noEmit`).
+  - Production build completed successfully with 0 errors (`npm run build`).
+
+
+## 2026-11-11 — Featured Project Showcase Carousel Alignment, Compact Pill Navigation, Elastic Cursor Physics & Repository Cleanup
+
+### Completed
+
+- **Featured Project Showcase Carousel Design Matching**:
+  - In `src/components/ikka/hero-featured-carousel.tsx`:
+    - **Top Header Bar**: Left displays tabular slide counter `01 / 04` and uppercase category kicker (`TRAVEL`) separated by generous spacing. Right features interactive controls: Play/Pause button `▷`/`⏸` for auto-advancing slides, `<` previous chevron, and `>` next chevron.
+    - **Project Hierarchy**: Prominent bold project headline (`Memora Vacations`), `Live site ↗` link with `ArrowUpRight` icon, uppercase terracotta tags (`IDENTITY · WEBSITE · DIGITAL MARKETING`), and deliverables highlight line.
+    - **Action & Pagination Row**: Bottom row features `Explore case study →` link on the left and a 4-step indicator on the right with an active terracotta elongated capsule (`w-8 h-1.5`) and inactive circular dots (`w-1.5 h-1.5`).
+    - **Interactive Autoplay**: Integrated smooth autoplay timer (5.5s) toggled via the play/pause button, keyboard navigation (left/right arrows and spacebar), touch swipe support, and direct slide jumping via pagination dots.
+- **Pill Navigation Compactness**:
+  - In `src/styles.css`: Scaled `.site-header__pill` to a compact desktop width `max-width: min(660px, 92vw)` with refined `gap: 1.65rem` and internal padding, eliminating horizontal stretching while preserving branding and accessibility.
+- **Elastic & Flexible Ace Cursor Physics**:
+  - In `src/components/ikka/ace-cursor.tsx` and `src/styles.css`: Removed all fuzzy drop-shadow glows and halos. Implemented clean spring inertia trailing with velocity-based squash & stretch (`scaleY = 1 + stretch`, `scaleX = 1 - stretch * 0.45`) and dynamic tilt sway into turns.
+- **Repository & Project Cleanup**:
+  - Removed all 45 legacy `public/screenshot_*.png` files via `git rm -f` to clean the repository tree and build artifacts.
+  - Purged all temporary `.edge_*` Chromium testing profile directories and scratch caches.
+- **Automated Verification**:
+  - Added test case in `src/test/site-components.test.tsx` verifying carousel top-right controls, slide navigation, project metadata, pagination pills, and play/pause toggle.
+  - All 45 of 45 Vitest unit tests passed (`npm test`).
+  - TypeScript type check passed with 0 errors (`tsc --noEmit`).
+  - Dev server running live in background on [http://localhost:8080/](http://localhost:8080/).
+
+
+## 2026-11-20 — Performance Stack Migration: Static Prerendering, Edge Preset, Zero-Overhead Grainient, GPU-Locked Cursor, Lazy WebGL & Public Bundle Isolation
+
+### Completed
+
+- **1. Static Prerendering & Edge Preset (`vite.config.ts`)**:
+  - Configured TanStack Start and Nitro to statically prerender all public routes (`/`, `/work`, `/work/memora-vacations`, `/work/dyu-art-cafe`, `/work/cafe-here-and-now`, `/work/nayak-labs`, `/work/under25-svu`, `/services`, `/contact`, `/privacy`, `/startups`) into `dist/` HTML documents during production build.
+  - Set `nitro.preset: "cloudflare-pages"`, generating `dist/_worker.js`, `dist/_routes.json`, and edge routing configurations while keeping `/admin/*` and server functions fully dynamic.
+- **2. Zero-Overhead `Grainient` (`src/components/ikka/grainient.tsx` & `src/styles.css`)**:
+  - Replaced continuous 60fps WebGL/Canvas shader loops with a static tileable noise canvas animated via CSS `@keyframes` steps on a GPU composite layer (`will-change: transform`).
+  - Implemented GPU-accelerated `translate3d` gradient wave drift animations respecting light and dark mode tokens in `tokens.css`.
+- **3. GPU-Locked `AceCursor` (`src/components/ikka/ace-cursor.tsx`)**:
+  - Added a `(pointer: fine)` media query guard so the cursor and spring physics `rAF` loop completely unmount and skip execution on touch devices.
+  - Restricted the `rAF` loop to exclusively mutate `transform: translate3d(...) rotate(...) scale(...)` with zero layout reads (`getBoundingClientRect`) inside the animation frame.
+- **4. Lazy WebGL & Instant LCP (`src/components/ikka/minimal-table-scene.tsx` & `lazy-webgl-table-scene.tsx`)**:
+  - Separated heavy Three.js 3D turntable into `lazy-webgl-table-scene.tsx`.
+  - Immediately renders `StaticTableFallback` on initial paint and SSR so LCP is instantaneous and never blocked by WebGL initialization.
+  - Dynamically imports WebGL scene after hydration/idle with `devicePixelRatio` capped at 2.
+  - Reduced critical `minimal-table-scene` bundle from 543.5 kB down to 3.6 kB.
+- **5. CSS-Native Reveals (`src/components/ikka/site.tsx` & `src/styles.css`)**:
+  - Replaced synchronous GSAP entrance and mobile navigation stagger with CSS-native animations (`fade-slide-up`), CSS view transitions, and scroll-driven animation timelines.
+  - Lazy-loaded GSAP on demand exclusively if/when the first-visit FLIP intro runs.
+- **6. Public Bundle Isolation (`src/integrations/supabase/auth-attacher.ts`, `src/routes/admin/**`, `src/lib/ikka.functions.ts`)**:
+  - Updated `auth-attacher.ts` and `/admin/*` routes to dynamically import `@/integrations/supabase/client` only when an authenticated session is detected.
+  - Modernized server function input validators from `.inputValidator()` to `.validator()`.
+  - Completely isolated `@supabase/supabase-js` from public client bundles, dropping `index.js` bundle size from 571 kB down to 352 kB.
+- **Verification Gate**:
+  - `cd ekka && ./node_modules/.bin/tsc --noEmit`: 0 TypeScript errors.
+  - `npm test --prefix ekka`: 45 of 45 Vitest unit tests passed.
+  - `npm run build --prefix ekka`: Built successfully with 12 prerendered static HTML pages and optimized chunks.

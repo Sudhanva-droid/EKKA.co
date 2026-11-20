@@ -1,18 +1,12 @@
 import { useState, type FormEvent, useEffect } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Info,
-  LoaderCircle,
-  Lock,
-  ShieldAlert,
-} from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { ArrowLeft, ArrowRight, Info, LoaderCircle, Lock, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Spade } from "@/components/ikka/site";
+import { Spade, IkkaLogo } from "@/components/ikka/site";
+
+const getSupabase = async () => (await import("@/integrations/supabase/client")).supabase;
 
 export const Route = createFileRoute("/admin/sign-in")({
   head: () => ({
@@ -31,6 +25,7 @@ function AdminSignInPage() {
   useEffect(() => {
     // If already logged in as admin, redirect to leads
     async function checkExistingSession() {
+      const supabase = await getSupabase();
       const {
         data: { session },
       } = await supabase.auth.getSession();
@@ -52,6 +47,7 @@ function AdminSignInPage() {
     setBusy(true);
 
     try {
+      const supabase = await getSupabase();
       const { data, error } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
@@ -90,10 +86,14 @@ function AdminSignInPage() {
       <div className="max-w-6xl mx-auto w-full flex items-center justify-between py-4">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 font-bold tracking-tight text-[var(--ikka-ink)] text-lg"
+          className="inline-flex items-center gap-2.5 group font-bold tracking-tight text-[var(--ikka-ink)] text-lg"
+          aria-label="ekka Home"
         >
-          <Spade className="w-5 h-5 text-[var(--ikka-accent)]" />
-          <span>IKKA</span>
+          <Spade className="w-6 h-6 text-[var(--ikka-accent)] transition-transform duration-200 group-hover:scale-105" />
+          <span className="inline-flex items-center">
+            <IkkaLogo className="h-5 w-auto text-[var(--ikka-ink)] group-hover:text-[var(--ikka-accent)] transition-colors duration-200" />
+            <span className="sr-only">IKKA</span>
+          </span>
         </Link>
         <Link
           to="/"
@@ -179,8 +179,8 @@ function AdminSignInPage() {
             <Info className="w-4 h-4 text-[var(--ikka-accent)] shrink-0 mt-0.5" />
             <p className="leading-relaxed">
               Designated admin email:{" "}
-              <strong className="text-[var(--ikka-ink)]">aakarsh1458@gmail.com</strong>. The account must
-              be created in Cloud auth before signing in.
+              <strong className="text-[var(--ikka-ink)]">aakarsh1458@gmail.com</strong>. The account
+              must be created in Cloud auth before signing in.
             </p>
           </div>
         </div>

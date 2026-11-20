@@ -93,11 +93,11 @@
 
 :root {
   color-scheme: light;
-  --ikka-cream: #F5EEE3;
-  --ikka-espresso: #1B100B;
-  --ikka-orange: #C6531A;
-  --ikka-rust: #87391D;
-  --ikka-taupe: #806E61;
+  --ikka-cream: #f5eee3;
+  --ikka-espresso: #1b100b;
+  --ikka-orange: #c6531a;
+  --ikka-rust: #87391d;
+  --ikka-taupe: #806e61;
   --ikka-page: #f6efe6;
   --ikka-surface: #fffaf3;
   --ikka-surface-muted: #ece0d1;
@@ -105,10 +105,10 @@
   --ikka-ink-soft: #24140b;
   --ikka-muted: #3a2618;
   --ikka-line: #dbcaa9;
-  --ikka-accent: #C6531A;
+  --ikka-accent: #c6531a;
   --ikka-accent-contrast: #ffffff;
   --ikka-ace-face: #fffaf3;
-  --ikka-highlight: #C6531A;
+  --ikka-highlight: #c6531a;
   --ikka-red: #9e2e1d;
   --ikka-gold: #b56f3a;
   --ikka-felt: #29180e;
@@ -165,11 +165,11 @@
 .dark,
 :root[data-ikka-theme="dark"] {
   color-scheme: dark;
-  --ikka-cream: #F5EEE3;
-  --ikka-espresso: #1B100B;
-  --ikka-orange: #C6531A;
-  --ikka-rust: #87391D;
-  --ikka-taupe: #806E61;
+  --ikka-cream: #f5eee3;
+  --ikka-espresso: #1b100b;
+  --ikka-orange: #c6531a;
+  --ikka-rust: #87391d;
+  --ikka-taupe: #806e61;
   --ikka-page: #0e0906;
   --ikka-surface: #18110b;
   --ikka-surface-muted: #241911;
@@ -177,10 +177,10 @@
   --ikka-ink-soft: #ecdcc9;
   --ikka-muted: #a89382;
   --ikka-line: #3d2719;
-  --ikka-accent: #C6531A;
+  --ikka-accent: #c6531a;
   --ikka-accent-contrast: #ffffff;
   --ikka-ace-face: #fbf5ed;
-  --ikka-highlight: #C6531A;
+  --ikka-highlight: #c6531a;
   --ikka-red: #a63826;
   --ikka-gold: #d4884f;
   --ikka-felt: #1f130b;
@@ -243,15 +243,17 @@
   }
 
   body {
-    font-family: var(--font-sans,
-        "Inter",
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        Helvetica,
-        Arial,
-        sans-serif);
+    font-family: var(
+      --font-sans,
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      Helvetica,
+      Arial,
+      sans-serif
+    );
     background-color: transparent;
     color: var(--ikka-ink);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -288,10 +290,12 @@
   transform: translateX(-50%);
   width: min(68rem, 90vw);
   height: min(34rem, 50vh);
-  background: radial-gradient(ellipse 60% 50% at 50% 35%,
-      color-mix(in srgb, var(--ikka-accent) 22%, transparent),
-      color-mix(in srgb, var(--ikka-gold) 10%, transparent) 55%,
-      transparent 78%);
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 35%,
+    color-mix(in srgb, var(--ikka-accent) 22%, transparent),
+    color-mix(in srgb, var(--ikka-gold) 10%, transparent) 55%,
+    transparent 78%
+  );
   filter: blur(54px);
   pointer-events: none;
   z-index: 0;
@@ -410,7 +414,7 @@
   height: 100%;
   display: block;
   pointer-events: none;
-  opacity: 0.90;
+  opacity: 0.9;
 }
 
 .grainient-watermark {
@@ -424,17 +428,46 @@
 }
 
 .grainient-watermark__spade {
-  width: min(42vw, 380px);
-  height: min(42vw, 380px);
+  width: min(56vw, 480px);
+  height: min(56vw, 480px);
   color: var(--ikka-accent);
-  opacity: 0.035;
+  opacity: 0.11;
   mix-blend-mode: soft-light;
   transform: translateY(2%);
+  filter: drop-shadow(0 0 45px color-mix(in srgb, var(--ikka-accent) 25%, transparent));
+  transition: opacity 0.3s ease;
 }
 
 .dark .grainient-watermark__spade {
-  opacity: 0.045;
+  opacity: 0.16;
   mix-blend-mode: screen;
+  filter: drop-shadow(0 0 60px color-mix(in srgb, var(--ikka-accent) 35%, transparent));
+}
+
+/* ── Interactive Ace Cursor System (Elastic & Clean, No Glow) ── */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+.ace-cursor--dark {
+  color: #ea580c;
+}
+
+.ace-cursor--light {
+  color: #180e08;
+}
+
+.ace-cursor__svg {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
 }
 
 .hero-infused-badge {
@@ -484,7 +517,11 @@
   width: 3.5rem;
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--ikka-accent) 80%, transparent), transparent);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ikka-accent) 80%, transparent),
+    transparent
+  );
   content: "";
   opacity: 0.6;
   pointer-events: none;
@@ -513,8 +550,8 @@
     0 4px 20px -2px color-mix(in srgb, var(--ikka-accent) 30%, transparent);
 }
 
-.ikka-card--project>div>div:first-child>span:first-child,
-.ikka-card--service>div>span:first-child {
+.ikka-card--project > div > div:first-child > span:first-child,
+.ikka-card--service > div > span:first-child {
   color: var(--ikka-red);
 }
 
@@ -523,7 +560,6 @@
 }
 
 @media print {
-
   .grainient-fixed-bg,
   .ikka-noise {
     display: none;
@@ -554,14 +590,22 @@
 .site-header__pill {
   position: relative;
   display: flex;
-  min-height: 3.625rem;
+  min-height: 3.25rem;
   width: max-content;
-  max-width: min(700px, 90vw);
+  max-width: min(720px, 94vw);
   align-items: center;
-  gap: 1.25rem;
-  padding: 0.35rem 0.65rem 0.35rem 1.15rem;
+  gap: 1.35rem;
+  padding: 0.35rem 0.75rem 0.35rem 1.35rem;
   pointer-events: auto;
   transition: all 0.25s ease;
+}
+
+@media (min-width: 1024px) {
+  .site-header__pill {
+    max-width: min(660px, 92vw);
+    gap: 1.65rem;
+    padding: 0.35rem 0.85rem 0.35rem 1.45rem;
+  }
 }
 
 .site-header__pill-bg {
@@ -591,45 +635,89 @@
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 1.125rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  gap: 0.65rem;
   color: var(--ikka-ink);
   text-decoration: none;
   will-change: transform;
+  transition: opacity 0.2s ease;
+}
+
+.ikka-wordmark:hover {
+  opacity: 0.95;
 }
 
 .ikka-wordmark--footer {
-  font-size: 1.6rem;
-  min-width: auto;
-  max-width: none;
+  gap: 0.75rem;
 }
 
 .ikka-wordmark__spade {
-  height: 1.25rem;
+  height: 1.65rem;
   width: auto;
   aspect-ratio: 247 / 285;
   color: var(--ikka-accent);
   flex-shrink: 0;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .ikka-wordmark__spade {
+    height: 1.95rem;
+  }
+}
+
+.ikka-wordmark:hover .ikka-wordmark__spade,
+.group:hover .ikka-wordmark__spade {
+  transform: scale(1.05);
 }
 
 .ikka-wordmark__text {
   display: inline-flex;
   align-items: center;
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.035em;
   line-height: 1;
-  text-transform: lowercase;
+}
+
+.ikka-wordmark__asset {
+  height: 1.15rem;
+  width: auto;
+  aspect-ratio: 963 / 299;
   color: var(--ikka-ink);
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .ikka-wordmark__asset {
+    height: 1.28rem;
+  }
+}
+
+.ikka-wordmark:hover .ikka-wordmark__asset,
+.group:hover .ikka-wordmark__asset {
+  color: var(--ikka-accent);
 }
 
 .ikka-wordmark__logo {
   height: 1.15rem;
   width: auto;
   aspect-ratio: 963 / 299;
-  object-fit: contain;
+  color: var(--ikka-ink);
+  flex-shrink: 0;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .ikka-wordmark__logo {
+    height: 1.28rem;
+  }
+}
+
+.ikka-wordmark:hover .ikka-wordmark__logo,
+.group:hover .ikka-wordmark__logo {
+  color: var(--ikka-accent);
 }
 
 .ikka-wordmark__logo--light {
@@ -651,12 +739,13 @@
 .desktop-nav {
   display: none;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 @media (min-width: 1024px) {
   .desktop-nav {
     display: flex;
+    gap: 1.25rem;
   }
 }
 
@@ -811,7 +900,11 @@
   cursor: pointer;
   pointer-events: auto;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .ikka-intro__skip:hover {
@@ -968,7 +1061,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .card-deck-shuffle-card,
   .pill-falling-card {
     animation: none !important;
@@ -1376,7 +1468,11 @@
   border-radius: 9999px;
   background-color: var(--ikka-accent);
   color: var(--ikka-accent-contrast);
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .form-submit:hover:not(:disabled) {
@@ -1434,7 +1530,6 @@
 
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
-
   *,
   ::before,
   ::after {
@@ -1443,4 +1538,33 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+
+/* ── CSS-Native Entrance Reveals & Scroll-Driven Animations ── */
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reveal-on-scroll {
+  animation: fade-slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@supports (animation-timeline: view()) {
+  .reveal-on-scroll {
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+  }
+}
+
+.mobile-nav-link {
+  animation: fade-slide-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--nav-idx, 0) * 0.05s);
 }

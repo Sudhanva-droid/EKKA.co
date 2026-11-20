@@ -1,14 +1,6 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ArrowRight,
-  ArrowUpRight,
-  Pause,
-  Play,
-} from "lucide-react";
-import { Spade } from "./site";
+import { ArrowRight, ArrowUpRight, Play, Pause, ChevronLeft, ChevronRight } from "lucide-react";
 import { MinimalTableScene } from "./minimal-table-scene";
 import memoraCover from "@/assets/projects/memora.webp.asset.json";
 import dyuCover from "@/assets/projects/dyu-art-cafe.webp.asset.json";
@@ -30,8 +22,8 @@ export const heroFeaturedSlides: HeroSlide[] = [
   {
     id: "memora-vacations",
     name: "Memora Vacations",
-    category: "Travel",
-    descriptor: "Identity · Website · Digital marketing",
+    category: "TRAVEL",
+    descriptor: "IDENTITY · WEBSITE · DIGITAL MARKETING",
     highlight: "20 destination pages · 4 service lines · WhatsApp lead flow",
     image: memoraCover.url,
     imageAlt: "Preview of the Memora Vacations website",
@@ -41,8 +33,8 @@ export const heroFeaturedSlides: HeroSlide[] = [
   {
     id: "dyu-art-cafe",
     name: "Dyu Art Cafe",
-    category: "Hospitality",
-    descriptor: "Café website · Koramangala",
+    category: "HOSPITALITY",
+    descriptor: "CAFÉ WEBSITE · KORAMANGALA · DIGITAL MENU",
     highlight: "Live menu with prices · Art gallery · Google rating & guest count",
     image: dyuCover.url,
     imageAlt: "Preview of the Dyu Art Cafe website",
@@ -52,8 +44,8 @@ export const heroFeaturedSlides: HeroSlide[] = [
   {
     id: "cafe-here-now",
     name: "Cafe Here & Now",
-    category: "Hospitality",
-    descriptor: "Literary café · HSR Layout",
+    category: "HOSPITALITY",
+    descriptor: "LITERARY CAFÉ · HSR LAYOUT · EVENT HUB",
     highlight: "Café story and menu · On-site library · Visit details & directions",
     image: cafeCover.url,
     imageAlt: "Preview of the Cafe Here & Now website",
@@ -63,8 +55,8 @@ export const heroFeaturedSlides: HeroSlide[] = [
   {
     id: "nayak-labs",
     name: "Nayak Labs & Under25",
-    category: "Content",
-    descriptor: "Social media · Reels · Community",
+    category: "CONTENT",
+    descriptor: "SOCIAL MEDIA · REELS · COMMUNITY",
     highlight: "7.7M views on top reel · Steady publishing · 20K avg reel views",
     link: "/work",
     imageAlt: "Nayak Labs and Under25 social reels production",
@@ -78,11 +70,11 @@ interface HeroFeaturedCarouselProps {
 
 /**
  * Featured Story Carousel in the Hero.
- * Uses the authentic 3D card/table scene as its core interactive visual frame:
- * - Direct, synchronized controls (Previous / Next, slide counter "01 / 04", progress dots, play/pause).
- * - Changing slides updates the 3D card artwork, active project name, descriptor, and case-study link together.
- * - Controls are placed clearly around the visual frame at normal zoom without obscuring card artwork.
- * - Supports mouse, keyboard arrow keys, and touch swipe.
+ * Matches authentic IKKA brand architecture:
+ * - Top header line: `01 / 04` slide counter + category on left, play/pause & prev/next chevrons on right.
+ * - Center interactive 3D table turntable featuring upright project cards.
+ * - Bottom hierarchy: Large title + Live site link, uppercase category tags, highlight line,
+ *   and bottom action row with "Explore case study →" on left and progress indicators on right.
  */
 export function HeroFeaturedCarousel({
   className = "",
@@ -90,13 +82,11 @@ export function HeroFeaturedCarousel({
 }: HeroFeaturedCarouselProps) {
   const [active, setActive] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(autoplayDefault);
-  const [isHovered, setIsHovered] = useState<boolean>(false);
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
 
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-
   const total = heroFeaturedSlides.length;
 
   // Handle prefers-reduced-motion
@@ -109,22 +99,22 @@ export function HeroFeaturedCarousel({
     return () => mq.removeEventListener("change", handler);
   }, []);
 
-  const handleNext = useCallback(() => {
+  const handleNext = () => {
     setActive((prev) => (prev + 1) % total);
-  }, [total]);
+  };
 
-  const handlePrev = useCallback(() => {
+  const handlePrev = () => {
     setActive((prev) => (prev - 1 + total) % total);
-  }, [total]);
+  };
 
-  // Autoplay handler (pause on hover and focus)
+  // Autoplay timer
   useEffect(() => {
-    if (!isPlaying || isHovered || reducedMotion) return;
+    if (!isPlaying || reducedMotion) return;
     const interval = setInterval(() => {
-      handleNext();
-    }, 7000);
+      setActive((prev) => (prev + 1) % total);
+    }, 5500);
     return () => clearInterval(interval);
-  }, [isPlaying, isHovered, reducedMotion, handleNext]);
+  }, [isPlaying, reducedMotion, total]);
 
   // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -134,6 +124,9 @@ export function HeroFeaturedCarousel({
     } else if (e.key === "ArrowRight") {
       e.preventDefault();
       handleNext();
+    } else if (e.key === " ") {
+      e.preventDefault();
+      setIsPlaying((prev) => !prev);
     }
   };
 
@@ -167,80 +160,90 @@ export function HeroFeaturedCarousel({
       ref={containerRef}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Featured ekka Projects Carousel"
+      aria-label="Featured ekka Projects Showcase"
+      tabIndex={0}
       onKeyDown={handleKeyDown}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onFocus={() => setIsHovered(true)}
-      onBlur={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      tabIndex={0}
-      className={`relative w-full max-w-[560px] mx-auto flex flex-col gap-4 sm:gap-5 outline-none focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)] focus-visible:ring-offset-8 focus-visible:ring-offset-transparent ${className}`}
+      className={`relative w-full max-w-[560px] mx-auto flex flex-col gap-4 sm:gap-6 outline-none focus-visible:ring-1 focus-visible:ring-[var(--ikka-accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-transparent ${className}`}
     >
-      {/* ── 1. Minimal Header Line: Slide Counter, Category, Controls ── */}
-      <div className="flex items-center justify-between text-xs font-mono px-1">
-        <div className="flex items-center gap-2 text-[var(--ikka-muted)]">
-          <span className="font-bold tracking-widest text-[var(--ikka-ink)]">
+      {/* ── 1. Top Header Line: Slide Counter + Category (Left) and Nav Controls (Right) ── */}
+      <div className="flex items-center justify-between px-1 select-none">
+        <div className="flex items-center gap-6 sm:gap-8">
+          <span className="font-mono text-sm sm:text-base font-bold tracking-widest text-[var(--ikka-ink)]">
             0{active + 1} / 0{total}
           </span>
-          <span className="text-[var(--ikka-line)] font-light">·</span>
-          <span className="uppercase tracking-wider font-semibold text-[var(--ikka-accent)]">
+          <span className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--ikka-accent)]">
             {current.category}
           </span>
         </div>
 
-        {/* Minimal Accessible Navigation Controls */}
-        <div className="flex items-center gap-1">
+        {/* Top-Right Playback & Navigation Controls: Play/Pause, Prev, Next */}
+        <div className="flex items-center gap-4 sm:gap-5 text-[var(--ikka-muted)]">
           <button
             type="button"
-            onClick={() => setIsPlaying((p) => !p)}
-            aria-label={isPlaying ? "Pause project slideshow" : "Play project slideshow"}
-            title={isPlaying ? "Pause slideshow" : "Play slideshow"}
-            className="w-7 h-7 rounded-full text-[var(--ikka-muted)] hover:text-[var(--ikka-ink)] flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)]"
+            onClick={() => setIsPlaying((prev) => !prev)}
+            aria-label={isPlaying ? "Pause automatic carousel" : "Play automatic carousel"}
+            title={isPlaying ? "Pause autoplay" : "Play autoplay"}
+            className="p-1 hover:text-[var(--ikka-ink)] transition-colors focus:outline-none focus-visible:text-[var(--ikka-accent)] cursor-pointer"
           >
-            {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            {isPlaying ? (
+              <Pause className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2]" />
+            ) : (
+              <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2]" />
+            )}
           </button>
-
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous featured project"
-            title="Previous project (Left arrow)"
-            className="w-7 h-7 rounded-full text-[var(--ikka-muted)] hover:text-[var(--ikka-accent)] flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)]"
+            title="Previous project"
+            className="p-1 hover:text-[var(--ikka-ink)] transition-colors focus:outline-none focus-visible:text-[var(--ikka-accent)] cursor-pointer"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-4 h-4 sm:w-4.5 sm:h-4.5 stroke-[2]" />
           </button>
-
           <button
             type="button"
             onClick={handleNext}
             aria-label="Next featured project"
-            title="Next project (Right arrow)"
-            className="w-7 h-7 rounded-full text-[var(--ikka-muted)] hover:text-[var(--ikka-accent)] flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)]"
+            title="Next project"
+            className="p-1 hover:text-[var(--ikka-ink)] transition-colors focus:outline-none focus-visible:text-[var(--ikka-accent)] cursor-pointer"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 stroke-[2]" />
           </button>
         </div>
       </div>
 
-      {/* ── 2. Project Artwork: 3D Card / Table Scene Sitting Cleanly on Grainient ── */}
+      {/* ── 2. Center Project Artwork: Interactive 3D Card / Table Scene ── */}
       <div className="relative w-full overflow-visible flex items-center justify-center">
-        <div className="w-full flex items-center justify-center">
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={handleNext}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleNext();
+            }
+          }}
+          aria-label="Click to switch featured project card"
+          title="Click card to view next project"
+          className="w-full flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-[1.015] active:scale-[0.99] select-none"
+        >
           <MinimalTableScene activeSlideIndex={active} isReducedMotion={reducedMotion} />
         </div>
       </div>
 
-      {/* ── 3. Minimal Project Hierarchy: Name, Descriptors, Case-Study Link & Selectors ── */}
+      {/* ── 3. Bottom Project Hierarchy: Title, Live Link, Tags, Highlights & Progress ── */}
       <div
         role="group"
-        aria-roledescription="slide"
-        aria-label={`Slide ${active + 1} of ${total}: ${current.name}`}
-        className="flex flex-col gap-2 px-1"
+        aria-label={`Featured Project: ${current.name}`}
+        className="flex flex-col gap-2.5 px-1"
       >
+        {/* Row 1: Project Title & Live Site Link */}
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--ikka-ink)] leading-snug">
+          <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--ikka-ink)] leading-snug">
             {current.name}
           </h3>
           {current.externalUrl && (
@@ -249,22 +252,25 @@ export function HeroFeaturedCarousel({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Visit live website for ${current.name}`}
-              className="text-xs font-mono text-[var(--ikka-muted)] hover:text-[var(--ikka-accent)] flex items-center gap-1 shrink-0 transition-colors"
+              className="text-xs sm:text-sm font-mono text-[var(--ikka-muted)] hover:text-[var(--ikka-accent)] flex items-center gap-1 shrink-0 transition-colors"
             >
               <span>Live site</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </a>
           )}
         </div>
 
-        <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--ikka-accent)]">
+        {/* Row 2: Category Tags in Terracotta Accent */}
+        <p className="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[var(--ikka-accent)]">
           {current.descriptor}
         </p>
 
+        {/* Row 3: Deliverables & Metrics Highlight */}
         <p className="text-xs sm:text-sm text-[var(--ikka-muted)] leading-relaxed">
           {current.highlight}
         </p>
 
+        {/* Row 4: Action Link (Left) & Pagination Indicator Dots (Right) */}
         <div className="pt-2 flex items-center justify-between">
           <Link
             to={current.link}
@@ -274,26 +280,26 @@ export function HeroFeaturedCarousel({
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
           </Link>
 
-          {/* Direct Slide Selector Dots */}
+          {/* Pagination Indicators matching brand design */}
           <div
-            className="flex items-center gap-1.5"
             role="tablist"
-            aria-label="Direct slide selectors"
+            aria-label="Slide navigation"
+            className="flex items-center gap-2 select-none"
           >
-            {heroFeaturedSlides.map((slide, index) => {
-              const isSelected = index === active;
+            {heroFeaturedSlides.map((slide, idx) => {
+              const isCurrent = idx === active;
               return (
                 <button
                   key={slide.id}
                   type="button"
                   role="tab"
-                  aria-selected={isSelected}
-                  aria-label={`Go to slide ${index + 1}: ${slide.name}`}
-                  onClick={() => setActive(index)}
-                  className={`h-1.5 rounded-full transition-all duration-300 focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)] ${
-                    isSelected
-                      ? "w-6 bg-[var(--ikka-accent)]"
-                      : "w-2 bg-[var(--ikka-line)] hover:bg-[var(--ikka-muted)]"
+                  aria-selected={isCurrent}
+                  aria-label={`Jump to slide ${idx + 1}: ${slide.name}`}
+                  onClick={() => setActive(idx)}
+                  className={`h-1.5 transition-all duration-300 rounded-full focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ikka-accent)] ${
+                    isCurrent
+                      ? "w-8 bg-[var(--ikka-accent)]"
+                      : "w-1.5 bg-[var(--ikka-line)] hover:bg-[var(--ikka-muted)] cursor-pointer"
                   }`}
                 />
               );

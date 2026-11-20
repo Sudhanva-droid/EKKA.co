@@ -52,7 +52,7 @@ function getPublicClient() {
 }
 
 export const submitProjectLead = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => leadSchema.parse(input))
+  .validator((input: unknown) => leadSchema.parse(input))
   .handler(async ({ data }) => {
     if (data.faxOnly.trim()) return { ok: true };
     try {
@@ -133,7 +133,7 @@ const updateSchema = z.object({
 
 export const updateAdminLead = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => updateSchema.parse(input))
+  .validator((input: unknown) => updateSchema.parse(input))
   .handler(async ({ data, context }) => {
     const { data: allowed, error: roleError } = await context.supabase.rpc("has_role", {
       _user_id: context.userId,

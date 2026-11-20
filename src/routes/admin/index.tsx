@@ -1,8 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/admin/")({
   beforeLoad: async () => {
+    const { supabase } = await import("@/integrations/supabase/client");
     const {
       data: { session },
     } = await supabase.auth.getSession();

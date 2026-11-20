@@ -19,15 +19,16 @@ import {
   Save,
   User,
 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { getAdminLeads, updateAdminLead } from "@/lib/ikka.functions";
 import { leadStatuses, type LeadStatus } from "@/lib/ikka-data";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Spade } from "@/components/ikka/site";
+import { Spade, IkkaLogo } from "@/components/ikka/site";
 import type { Tables } from "@/integrations/supabase/types";
+
+const getSupabase = async () => (await import("@/integrations/supabase/client")).supabase;
 
 type Lead = Tables<"project_leads">;
 
@@ -61,6 +62,7 @@ function AdminLeadsDashboard() {
   const loadData = useCallback(async () => {
     setLoading(true);
     try {
+      const supabase = await getSupabase();
       const {
         data: { session },
       } = await supabase.auth.getSession();
@@ -96,6 +98,7 @@ function AdminLeadsDashboard() {
   }, [loadData]);
 
   async function handleSignOut() {
+    const supabase = await getSupabase();
     await supabase.auth.signOut();
     navigate({ to: "/admin/sign-in" });
   }
@@ -214,10 +217,14 @@ function AdminLeadsDashboard() {
           <div className="flex items-center gap-6">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 font-extrabold tracking-tight text-[var(--ikka-ink)] text-xl"
+              className="inline-flex items-center gap-2.5 group font-extrabold tracking-tight text-[var(--ikka-ink)] text-xl"
+              aria-label="ekka Home"
             >
-              <Spade className="w-5 h-5 text-[var(--ikka-accent)]" />
-              <span>IKKA</span>
+              <Spade className="w-6 h-6 text-[var(--ikka-accent)] transition-transform duration-200 group-hover:scale-105" />
+              <span className="inline-flex items-center">
+                <IkkaLogo className="h-5.5 w-auto text-[var(--ikka-ink)] group-hover:text-[var(--ikka-accent)] transition-colors duration-200" />
+                <span className="sr-only">IKKA</span>
+              </span>
               <span className="text-xs px-2 py-0.5 rounded bg-[var(--ikka-surface-muted)] text-[var(--ikka-muted)] font-mono font-semibold ml-1 border border-[var(--ikka-line)]">
                 Admin
               </span>
@@ -347,7 +354,9 @@ function AdminLeadsDashboard() {
         {loading ? (
           <div className="py-24 text-center">
             <LoaderCircle className="w-8 h-8 animate-spin mx-auto text-[var(--ikka-muted)] mb-3" />
-            <p className="text-sm text-[var(--ikka-muted)] font-medium">Loading enquiries from Cloud...</p>
+            <p className="text-sm text-[var(--ikka-muted)] font-medium">
+              Loading enquiries from Cloud...
+            </p>
           </div>
         ) : filteredLeads.length === 0 ? (
           <div className="bg-[var(--ikka-surface)] rounded-3xl p-16 text-center border border-[var(--ikka-line)] shadow-sm max-w-xl mx-auto my-12">
@@ -406,7 +415,9 @@ function AdminLeadsDashboard() {
                         </span>
                       )}
                       {lead.company && (
-                        <span className="font-semibold text-[var(--ikka-ink)]">· {lead.company}</span>
+                        <span className="font-semibold text-[var(--ikka-ink)]">
+                          · {lead.company}
+                        </span>
                       )}
                     </div>
                   </div>
@@ -485,7 +496,9 @@ function AdminLeadsDashboard() {
                       Marketing Opt-in:{" "}
                       <strong
                         className={
-                          lead.consent_to_marketing ? "text-emerald-500" : "text-[var(--ikka-muted)]"
+                          lead.consent_to_marketing
+                            ? "text-emerald-500"
+                            : "text-[var(--ikka-muted)]"
                         }
                       >
                         {lead.consent_to_marketing ? "Yes" : "No"}

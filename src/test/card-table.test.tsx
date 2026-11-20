@@ -73,7 +73,9 @@ describe("MinimalHomeExperience (Minimal Signature Homepage)", () => {
     expect(screen.getAllByRole("heading", { name: "Cafe Here & Now" }).length).toBeGreaterThan(0);
 
     // Descriptors from ikka-data
-    expect(screen.getAllByText(/Identity · Website · Digital marketing/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Identity · Website · Digital marketing/i).length).toBeGreaterThan(
+      0,
+    );
     expect(screen.getAllByText(/Café website · Koramangala/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Literary café · HSR Layout/i).length).toBeGreaterThan(0);
 
@@ -89,13 +91,9 @@ describe("MinimalHomeExperience (Minimal Signature Homepage)", () => {
   it("renders both distinct carousels: Hero featured carousel and Selected-work expanding carousel", () => {
     render(<MinimalHomeExperience />);
 
-    // 1. Hero Featured Carousel (beside hero copy)
-    const heroCarousel = screen.getByRole("region", { name: /featured ekka projects carousel/i });
-    expect(heroCarousel).toBeInTheDocument();
-
-    // Hero carousel controls: prev/next and slide counter
-    expect(screen.getByRole("button", { name: /previous featured project/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /next featured project/i })).toBeInTheDocument();
+    // 1. Hero Featured Showcase (beside hero copy)
+    const heroShowcase = screen.getByRole("region", { name: /featured ekka projects/i });
+    expect(heroShowcase).toBeInTheDocument();
     expect(screen.getAllByText(/01 \/ 04/).length).toBeGreaterThan(0);
 
     // 2. Selected-Work Expanding Carousel (below hero)

@@ -1,9 +1,9 @@
-import { forwardRef, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { forwardRef, useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
-import { gsap } from "gsap";
 import { Button } from "@/components/ui/button";
 import { CardDeckLoader } from "./card-deck-loader";
+import { AceCursor } from "./ace-cursor";
 import {
   Grainient,
   REACTBITS_GRAINIENT_COLORS,
@@ -168,22 +168,9 @@ export function SiteHeader() {
       if (event.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let context: { revert: () => void } | undefined;
-    void import("gsap").then(({ gsap }) => {
-      if (media.matches || !menuRef.current) return;
-      context = gsap.context(() => {
-        gsap.fromTo(
-          ".mobile-nav-link",
-          { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: "power2.out" },
-        );
-      }, menuRef);
-    });
     return () => {
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
-      context?.revert();
     };
   }, [open]);
 
@@ -218,10 +205,8 @@ export function SiteHeader() {
                 }
               }}
             >
-              <Spade className="ikka-wordmark__spade" />
-              <span className="ikka-wordmark__text">
-                ekka
-              </span>
+              <IkkaLogo className="ikka-wordmark__logo" />
+              <span className="sr-only">ekka</span>
             </Link>
             <div className="site-header__pill-nav" data-pill-nav>
               <nav className="desktop-nav" aria-label="Main navigation">
@@ -292,6 +277,7 @@ export function SiteHeader() {
               {...("hash" in item ? { hash: item.hash } : {})}
               tabIndex={open ? 0 : -1}
               className="mobile-nav-link"
+              style={{ "--nav-idx": index } as CSSProperties}
             >
               <span>0{index + 1}</span>
               {item.label}
@@ -320,14 +306,16 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer__main">
         <div className="space-y-3">
-          <Link to="/" className="inline-flex items-center gap-2 group" aria-label="ekka Home">
-            <Spade className="h-6 w-auto text-[var(--ikka-accent)]" />
-            <span className="text-2xl font-extrabold tracking-tight text-[var(--ikka-ink)] lowercase group-hover:text-[var(--ikka-accent)] transition-colors">
-              ekka
+          <Link to="/" className="inline-flex items-center gap-2.5 group" aria-label="ekka Home">
+            <Spade className="h-8 sm:h-9 w-auto text-[var(--ikka-accent)] transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_16px_var(--ikka-accent)]" />
+            <span className="ikka-wordmark__text">
+              <IkkaLogo className="h-6 sm:h-7 w-auto text-[var(--ikka-ink)] group-hover:text-[var(--ikka-accent)] transition-colors duration-200" />
+              <span className="sr-only">ekka</span>
             </span>
           </Link>
           <p className="text-xs text-[var(--ikka-muted)] max-w-xs leading-relaxed">
-            Partnering directly with ambitious founders to engineer high-performance platforms, enduring brand identities, and growth content.
+            Partnering directly with ambitious founders to engineer high-performance platforms,
+            enduring brand identities, and growth content.
           </p>
         </div>
         <div className="footer-links">
@@ -399,17 +387,17 @@ export function GlobalGrainientBackground() {
         lightMode={!isDark}
         angle={55}
         speed={0.038}
-        flow={0.35}
-        bands={2.2}
+        flow={0.3}
+        bands={1.3}
         silk={0.24}
-        grainAmount={0.045}
-        grainSize={1.05}
-        grainAnimated={false}
+        grainAmount={0.052}
+        grainSize={1.1}
+        grainAnimated={true}
         scale={1.35}
         interactive={true}
-        stir={0.38}
+        stir={0.42}
         clickSwirl={true}
-        contrast={isDark ? 1.04 : 1.00}
+        contrast={isDark ? 1.04 : 1.0}
         saturation={isDark ? 1.02 : 0.95}
         className="w-full h-full"
         intro={false}
@@ -425,7 +413,10 @@ export function GlobalGrainientBackground() {
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [needsLocalBackground, setNeedsLocalBackground] = useState(false);
   useEffect(() => {
-    if (typeof document !== "undefined" && !document.querySelector('[data-testid="global-grainient-bg"]')) {
+    if (
+      typeof document !== "undefined" &&
+      !document.querySelector('[data-testid="global-grainient-bg"]')
+    ) {
       setNeedsLocalBackground(true);
     }
   }, []);
@@ -564,149 +555,174 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     }
 
     // ── FLIP Initial Measurement & Positioning ──
-    const spadeTarget = spade ?? wordmark;
-    const spadeRect = spadeTarget.getBoundingClientRect();
+    const target = spade ?? wordmark;
+    const targetRect = target.getBoundingClientRect();
     const cx = window.innerWidth / 2;
     const cy = window.innerHeight / 2;
-    const sx = spadeRect.left + spadeRect.width / 2;
-    const sy = spadeRect.top + spadeRect.height / 2;
+    const sx = targetRect.left + targetRect.width / 2;
+    const sy = targetRect.top + targetRect.height / 2;
     const dx = cx - sx;
     const dy = cy - sy;
-    const spadeIntroScale = Math.min(4.5, Math.max(3.0, window.innerWidth / 260));
+    const introScale = spade
+      ? Math.min(4.5, Math.max(3.0, window.innerWidth / 260))
+      : Math.min(2.8, Math.max(1.8, window.innerWidth / 380));
 
-    // Place ONLY the 2D spade mark in the exact center of viewport with live Grainient active behind
-    gsap.set(wordmark, {
-      x: 0,
-      y: 0,
-      scale: 1,
-      zIndex: 60,
-      autoAlpha: 1,
-    });
-    if (spade) {
-      gsap.set(spade, {
-        x: dx,
-        y: dy,
-        scale: spadeIntroScale,
-        transformOrigin: "50% 50%",
-        autoAlpha: 1,
-      });
-    }
-    if (wordmarkText) {
-      gsap.set(wordmarkText, { autoAlpha: 0, x: -8 });
-    }
-    if (pillBg) {
-      gsap.set(pillBg, { scaleX: 0.08, autoAlpha: 0, transformOrigin: "left center" });
-    }
-    if (pillNav) {
-      gsap.set(pillNav, { autoAlpha: 0, x: -14 });
-    }
-    if (mainContent) {
-      gsap.set(mainContent, { autoAlpha: 0, y: 16 });
-    }
+    // Place the logo mark in the exact center of viewport with live Grainient active behind
+    void import("gsap").then(({ gsap }) => {
+      if (cancelled || !rootRef.current) return;
 
-    // Beat 1: Brief beat (100ms pause) so only the centered spade mark is seen clearly over Grainient
-    timers.resting = window.setTimeout(() => {
-      if (cancelled) {
-        finishIntro();
-        return;
-      }
-
-      const tl = gsap.timeline({
-        onComplete: () => {
-          finishIntro();
-        },
-      });
-      activeTimeline = tl;
-
-      // 1. Only the 2D spade mark glides smoothly from center to its final header position
       if (spade) {
-        tl.to(
-          spade,
-          {
-            x: 0,
-            y: 0,
-            scale: 1,
-            duration: 0.85,
-            ease: "power2.inOut",
-          },
-          0,
-        );
+        gsap.set(wordmark, {
+          x: 0,
+          y: 0,
+          scale: 1,
+          zIndex: 60,
+          autoAlpha: 1,
+        });
+        gsap.set(spade, {
+          x: dx,
+          y: dy,
+          scale: introScale,
+          transformOrigin: "50% 50%",
+          autoAlpha: 1,
+        });
+        if (wordmarkText) {
+          gsap.set(wordmarkText, { autoAlpha: 0, x: -8 });
+        }
+      } else {
+        gsap.set(wordmark, {
+          x: dx,
+          y: dy,
+          scale: introScale,
+          transformOrigin: "50% 50%",
+          zIndex: 60,
+          autoAlpha: 1,
+        });
       }
-
-      // 2. As the spade arrives in the header lockup, the wordmark text reveals right beside it
-      if (wordmarkText) {
-        tl.to(
-          wordmarkText,
-          {
-            autoAlpha: 1,
-            x: 0,
-            duration: 0.36,
-            ease: "power2.out",
-          },
-          0.48,
-        );
-      }
-
-      // 3. Form the navigation pill capsule around the arriving logo
       if (pillBg) {
-        tl.to(
-          pillBg,
-          {
-            scaleX: 1,
-            autoAlpha: 1,
-            duration: 0.44,
-            ease: "power2.out",
-          },
-          0.52,
-        );
+        gsap.set(pillBg, { scaleX: 0.08, autoAlpha: 0, transformOrigin: "left center" });
       }
-
-      // 4. Reveal navigation links and controls in sequence as the pill expands
       if (pillNav) {
-        tl.to(
-          pillNav,
-          {
-            autoAlpha: 1,
-            x: 0,
-            duration: 0.32,
-            ease: "power2.out",
-          },
-          0.64,
-        );
+        gsap.set(pillNav, { autoAlpha: 0, x: -14 });
       }
-
-      // 5. Fade out skip button
-      if (skipBtn) {
-        tl.to(
-          skipBtn,
-          {
-            autoAlpha: 0,
-            duration: 0.18,
-            ease: "power2.out",
-          },
-          0.76,
-        );
-      }
-
-      // 6. Once the pill settles, reveal homepage content
       if (mainContent) {
-        tl.to(
-          mainContent,
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.45,
-            ease: "power2.out",
-          },
-          0.82,
-        );
+        gsap.set(mainContent, { autoAlpha: 0, y: 16 });
       }
 
-      // 7. Dispatch scene reveal event for 3D card table scene
-      tl.add(() => {
-        window.dispatchEvent(new CustomEvent("ikka:scene-reveal"));
-      }, 0.85);
-    }, 100);
+      // Beat 1: Brief beat (100ms pause) so only the centered mark is seen clearly over Grainient
+      timers.resting = window.setTimeout(() => {
+        if (cancelled) {
+          finishIntro();
+          return;
+        }
+
+        const tl = gsap.timeline({
+          onComplete: () => {
+            finishIntro();
+          },
+        });
+        activeTimeline = tl;
+
+        // 1. Mark glides smoothly from center to its final header position
+        if (spade) {
+          tl.to(
+            spade,
+            {
+              x: 0,
+              y: 0,
+              scale: 1,
+              duration: 0.85,
+              ease: "power2.inOut",
+            },
+            0,
+          );
+          if (wordmarkText) {
+            tl.to(
+              wordmarkText,
+              {
+                autoAlpha: 1,
+                x: 0,
+                duration: 0.36,
+                ease: "power2.out",
+              },
+              0.48,
+            );
+          }
+        } else {
+          tl.to(
+            wordmark,
+            {
+              x: 0,
+              y: 0,
+              scale: 1,
+              duration: 0.85,
+              ease: "power2.inOut",
+            },
+            0,
+          );
+        }
+
+        // 3. Form the navigation pill capsule around the arriving logo
+        if (pillBg) {
+          tl.to(
+            pillBg,
+            {
+              scaleX: 1,
+              autoAlpha: 1,
+              duration: 0.44,
+              ease: "power2.out",
+            },
+            0.52,
+          );
+        }
+
+        // 4. Reveal navigation links and controls in sequence as the pill expands
+        if (pillNav) {
+          tl.to(
+            pillNav,
+            {
+              autoAlpha: 1,
+              x: 0,
+              duration: 0.32,
+              ease: "power2.out",
+            },
+            0.64,
+          );
+        }
+
+        // 5. Fade out skip button
+        if (skipBtn) {
+          tl.to(
+            skipBtn,
+            {
+              autoAlpha: 0,
+              duration: 0.18,
+              ease: "power2.out",
+            },
+            0.76,
+          );
+        }
+
+        // 6. Once the pill settles, reveal homepage content
+        if (mainContent) {
+          tl.to(
+            mainContent,
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.45,
+              ease: "power2.out",
+            },
+            0.82,
+          );
+        }
+
+        // 7. Dispatch scene reveal event for 3D card table scene
+        tl.add(() => {
+          window.dispatchEvent(new CustomEvent("ikka:scene-reveal"));
+        }, 0.85);
+      }, 100);
+    });
 
     // Safety fallback timer if sequence gets blocked
     timers.fallback = window.setTimeout(() => {
@@ -737,6 +753,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
       <SiteHeader />
       <div className="ikka-noise" aria-hidden="true" />
+      <AceCursor />
       {introStage !== "done" && (
         <div className="ikka-intro" role="presentation">
           <button
@@ -766,7 +783,7 @@ export function SectionLabel({
 }) {
   return (
     <p className={`eyebrow ${inverse ? "eyebrow--light" : ""}`} data-reveal>
-      <Spade className="w-2.5 h-2.5 text-[var(--ikka-accent)] shrink-0" />
+      <Spade className="w-3.5 h-3.5 text-[var(--ikka-accent)] shrink-0 transition-transform duration-200 hover:scale-125" />
       <span>{children}</span>
     </p>
   );
