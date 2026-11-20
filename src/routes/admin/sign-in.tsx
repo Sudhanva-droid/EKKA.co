@@ -1,12 +1,11 @@
 import { useState, type FormEvent, useEffect } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Info, LoaderCircle, Lock, ShieldAlert } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spade, IkkaLogo } from "@/components/ikka/site";
-
-const getSupabase = async () => (await import("@/integrations/supabase/client")).supabase;
 
 export const Route = createFileRoute("/admin/sign-in")({
   head: () => ({
@@ -25,7 +24,6 @@ function AdminSignInPage() {
   useEffect(() => {
     // If already logged in as admin, redirect to leads
     async function checkExistingSession() {
-      const supabase = await getSupabase();
       const {
         data: { session },
       } = await supabase.auth.getSession();
@@ -47,7 +45,6 @@ function AdminSignInPage() {
     setBusy(true);
 
     try {
-      const supabase = await getSupabase();
       const { data, error } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,

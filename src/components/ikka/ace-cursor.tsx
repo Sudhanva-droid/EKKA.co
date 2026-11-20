@@ -2,14 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { IKKA_SPADE_PATH } from "./brand-paths";
 
 /**
- * GPU-Locked Elastic Ace Cursor
- * Features:
+ * Elastic Ace Cursor
+ * Replaces default OS pointer with the official IKKA Ace (spade) vector mark:
  * - Natural OS cursor tilt (-22deg) pointing up-left with exact apex hotspot alignment.
- * - (pointer: fine) media query guard: completely unmounts and skips rAF loop on touch devices.
- * - rAF loop exclusively mutates `transform: translate3d(...) rotate(...) scale(...)` with ZERO layout reads.
- * - Elastic trailing inertia with velocity-based squash & stretch and organic sway.
- * - Pure vector graphics with zero blurry drop-shadow glow.
- * - High-contrast theme adaptation between Light and Dark modes.
+ * - Elastic trailing inertia and dynamic squash & stretch physics based on cursor velocity.
+ * - Organic sway and elastic rebound when moving, slowing, or stopping.
+ * - Zero glow: crisp, minimal, and sharp vector typography.
+ * - Clean adaptation between Light (deep obsidian/espresso) and Dark mode (terracotta/amber).
  */
 export function AceCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -23,28 +22,15 @@ export function AceCursor() {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
 
   useEffect(() => {
+    // Only enable on devices with a fine pointer (mouse/trackpad, not touch)
     if (typeof window === "undefined" || !window.matchMedia) return;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (!finePointer) return;
 
-    const finePointerMedia = window.matchMedia("(pointer: fine)");
-    if (!finePointerMedia.matches) {
-      setEnabled(false);
-      return;
-    }
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     setEnabled(true);
     document.documentElement.classList.add("has-custom-cursor");
-
-    const onMediaChange = (e: MediaQueryListEvent) => {
-      setEnabled(e.matches);
-      if (!e.matches) {
-        document.documentElement.classList.remove("has-custom-cursor");
-      } else {
-        document.documentElement.classList.add("has-custom-cursor");
-      }
-    };
-    finePointerMedia.addEventListener("change", onMediaChange);
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // Theme detection
     const getTheme = (): "light" | "dark" => {
@@ -72,7 +58,7 @@ export function AceCursor() {
 
     window.addEventListener("ikka:theme-change", handleThemeChange);
 
-    // Pure numerical physics state (NO layout reads in rAF)
+    // Physics state
     let targetX = -100;
     let targetY = -100;
     let currentX = -100;
@@ -113,19 +99,19 @@ export function AceCursor() {
         currentSway += (targetSway - currentSway) * 0.22;
       }
 
-      // Hotspot positioning: GPU-locked translate3d exclusively
+      // Hotspot positioning: apex is exactly at (0, 0)
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
       }
 
-      // Elastic deformation transform on the spade itself via GPU translate3d, rotate, and scale
+      // Elastic deformation transform on the spade itself
       if (spadeRef.current) {
         const baseAngle = -22;
         const totalAngle = baseAngle + currentSway;
         const stretchY = 1 + currentStretch;
         const stretchX = 1 - currentStretch * 0.45;
 
-        spadeRef.current.style.transform = `translate3d(-11px, 0px, 0) rotate(${totalAngle}deg) scale(${stretchX}, ${stretchY})`;
+        spadeRef.current.style.transform = `translate(-11px, 0px) rotate(${totalAngle}deg) scale(${stretchX}, ${stretchY})`;
       }
 
       rafId = requestAnimationFrame(updatePhysics);
@@ -142,7 +128,7 @@ export function AceCursor() {
         prevTargetX = targetX;
         prevTargetY = targetY;
       }
-      setIsVisible(true);
+      if (!isVisible) setIsVisible(true);
     };
 
     const handleMouseDown = () => setIsPressing(true);
@@ -181,7 +167,6 @@ export function AceCursor() {
     return () => {
       cancelAnimationFrame(rafId);
       document.documentElement.classList.remove("has-custom-cursor");
-      finePointerMedia.removeEventListener("change", onMediaChange);
       observer.disconnect();
       window.removeEventListener("ikka:theme-change", handleThemeChange);
       window.removeEventListener("mousemove", handleMouseMove);
@@ -191,7 +176,7 @@ export function AceCursor() {
       document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mouseenter", handleMouseEnter);
     };
-  }, []);
+  }, [isVisible]);
 
   if (!enabled) return null;
 
@@ -212,7 +197,7 @@ export function AceCursor() {
         }`}
       >
         <div
-          className={`ace-cursor__tilt-wrapper will-change-transform transition-transform duration-200 ease-out ${
+          className={`ace-cursor__tilt-wrapper transition-transform duration-200 ease-out ${
             isPressing ? "scale-95" : isHovering ? "scale-115" : "scale-100"
           }`}
           style={{
@@ -222,12 +207,12 @@ export function AceCursor() {
           <svg
             ref={spadeRef}
             viewBox="0 0 247 285"
-            className={`ace-cursor__svg will-change-transform w-[22px] h-[25.4px] ${
+            className={`ace-cursor__svg w-[22px] h-[25.4px] ${
               isDark ? "ace-cursor--dark" : "ace-cursor--light"
             }`}
             style={{
               transformOrigin: "11px 0px", // Rotates and stretches around the apex
-              transform: "translate3d(-11px, 0px, 0) rotate(-22deg)",
+              transform: "translate(-11px, 0px) rotate(-22deg)",
             }}
             fill="currentColor"
             fillRule="evenodd"

@@ -19,6 +19,7 @@ import {
   Save,
   User,
 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 import { getAdminLeads, updateAdminLead } from "@/lib/ikka.functions";
 import { leadStatuses, type LeadStatus } from "@/lib/ikka-data";
 import { Button } from "@/components/ui/button";
@@ -27,8 +28,6 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Spade, IkkaLogo } from "@/components/ikka/site";
 import type { Tables } from "@/integrations/supabase/types";
-
-const getSupabase = async () => (await import("@/integrations/supabase/client")).supabase;
 
 type Lead = Tables<"project_leads">;
 
@@ -62,7 +61,6 @@ function AdminLeadsDashboard() {
   const loadData = useCallback(async () => {
     setLoading(true);
     try {
-      const supabase = await getSupabase();
       const {
         data: { session },
       } = await supabase.auth.getSession();
@@ -98,7 +96,6 @@ function AdminLeadsDashboard() {
   }, [loadData]);
 
   async function handleSignOut() {
-    const supabase = await getSupabase();
     await supabase.auth.signOut();
     navigate({ to: "/admin/sign-in" });
   }

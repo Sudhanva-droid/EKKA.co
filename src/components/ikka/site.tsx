@@ -1,6 +1,7 @@
-import { forwardRef, useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { forwardRef, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { gsap } from "gsap";
 import { Button } from "@/components/ui/button";
 import { CardDeckLoader } from "./card-deck-loader";
 import { AceCursor } from "./ace-cursor";
@@ -168,9 +169,22 @@ export function SiteHeader() {
       if (event.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let context: { revert: () => void } | undefined;
+    void import("gsap").then(({ gsap }) => {
+      if (media.matches || !menuRef.current) return;
+      context = gsap.context(() => {
+        gsap.fromTo(
+          ".mobile-nav-link",
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: "power2.out" },
+        );
+      }, menuRef);
+    });
     return () => {
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
+      context?.revert();
     };
   }, [open]);
 
@@ -277,7 +291,6 @@ export function SiteHeader() {
               {...("hash" in item ? { hash: item.hash } : {})}
               tabIndex={open ? 0 : -1}
               className="mobile-nav-link"
-              style={{ "--nav-idx": index } as CSSProperties}
             >
               <span>0{index + 1}</span>
               {item.label}
@@ -568,161 +581,157 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       : Math.min(2.8, Math.max(1.8, window.innerWidth / 380));
 
     // Place the logo mark in the exact center of viewport with live Grainient active behind
-    void import("gsap").then(({ gsap }) => {
-      if (cancelled || !rootRef.current) return;
+    if (spade) {
+      gsap.set(wordmark, {
+        x: 0,
+        y: 0,
+        scale: 1,
+        zIndex: 60,
+        autoAlpha: 1,
+      });
+      gsap.set(spade, {
+        x: dx,
+        y: dy,
+        scale: introScale,
+        transformOrigin: "50% 50%",
+        autoAlpha: 1,
+      });
+      if (wordmarkText) {
+        gsap.set(wordmarkText, { autoAlpha: 0, x: -8 });
+      }
+    } else {
+      gsap.set(wordmark, {
+        x: dx,
+        y: dy,
+        scale: introScale,
+        transformOrigin: "50% 50%",
+        zIndex: 60,
+        autoAlpha: 1,
+      });
+    }
+    if (pillBg) {
+      gsap.set(pillBg, { scaleX: 0.08, autoAlpha: 0, transformOrigin: "left center" });
+    }
+    if (pillNav) {
+      gsap.set(pillNav, { autoAlpha: 0, x: -14 });
+    }
+    if (mainContent) {
+      gsap.set(mainContent, { autoAlpha: 0, y: 16 });
+    }
 
+    // Beat 1: Brief beat (100ms pause) so only the centered mark is seen clearly over Grainient
+    timers.resting = window.setTimeout(() => {
+      if (cancelled) {
+        finishIntro();
+        return;
+      }
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          finishIntro();
+        },
+      });
+      activeTimeline = tl;
+
+      // 1. Mark glides smoothly from center to its final header position
       if (spade) {
-        gsap.set(wordmark, {
-          x: 0,
-          y: 0,
-          scale: 1,
-          zIndex: 60,
-          autoAlpha: 1,
-        });
-        gsap.set(spade, {
-          x: dx,
-          y: dy,
-          scale: introScale,
-          transformOrigin: "50% 50%",
-          autoAlpha: 1,
-        });
+        tl.to(
+          spade,
+          {
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration: 0.85,
+            ease: "power2.inOut",
+          },
+          0,
+        );
         if (wordmarkText) {
-          gsap.set(wordmarkText, { autoAlpha: 0, x: -8 });
+          tl.to(
+            wordmarkText,
+            {
+              autoAlpha: 1,
+              x: 0,
+              duration: 0.36,
+              ease: "power2.out",
+            },
+            0.48,
+          );
         }
       } else {
-        gsap.set(wordmark, {
-          x: dx,
-          y: dy,
-          scale: introScale,
-          transformOrigin: "50% 50%",
-          zIndex: 60,
-          autoAlpha: 1,
-        });
-      }
-      if (pillBg) {
-        gsap.set(pillBg, { scaleX: 0.08, autoAlpha: 0, transformOrigin: "left center" });
-      }
-      if (pillNav) {
-        gsap.set(pillNav, { autoAlpha: 0, x: -14 });
-      }
-      if (mainContent) {
-        gsap.set(mainContent, { autoAlpha: 0, y: 16 });
-      }
-
-      // Beat 1: Brief beat (100ms pause) so only the centered mark is seen clearly over Grainient
-      timers.resting = window.setTimeout(() => {
-        if (cancelled) {
-          finishIntro();
-          return;
-        }
-
-        const tl = gsap.timeline({
-          onComplete: () => {
-            finishIntro();
+        tl.to(
+          wordmark,
+          {
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration: 0.85,
+            ease: "power2.inOut",
           },
-        });
-        activeTimeline = tl;
+          0,
+        );
+      }
 
-        // 1. Mark glides smoothly from center to its final header position
-        if (spade) {
-          tl.to(
-            spade,
-            {
-              x: 0,
-              y: 0,
-              scale: 1,
-              duration: 0.85,
-              ease: "power2.inOut",
-            },
-            0,
-          );
-          if (wordmarkText) {
-            tl.to(
-              wordmarkText,
-              {
-                autoAlpha: 1,
-                x: 0,
-                duration: 0.36,
-                ease: "power2.out",
-              },
-              0.48,
-            );
-          }
-        } else {
-          tl.to(
-            wordmark,
-            {
-              x: 0,
-              y: 0,
-              scale: 1,
-              duration: 0.85,
-              ease: "power2.inOut",
-            },
-            0,
-          );
-        }
+      // 3. Form the navigation pill capsule around the arriving logo
+      if (pillBg) {
+        tl.to(
+          pillBg,
+          {
+            scaleX: 1,
+            autoAlpha: 1,
+            duration: 0.44,
+            ease: "power2.out",
+          },
+          0.52,
+        );
+      }
 
-        // 3. Form the navigation pill capsule around the arriving logo
-        if (pillBg) {
-          tl.to(
-            pillBg,
-            {
-              scaleX: 1,
-              autoAlpha: 1,
-              duration: 0.44,
-              ease: "power2.out",
-            },
-            0.52,
-          );
-        }
+      // 4. Reveal navigation links and controls in sequence as the pill expands
+      if (pillNav) {
+        tl.to(
+          pillNav,
+          {
+            autoAlpha: 1,
+            x: 0,
+            duration: 0.32,
+            ease: "power2.out",
+          },
+          0.64,
+        );
+      }
 
-        // 4. Reveal navigation links and controls in sequence as the pill expands
-        if (pillNav) {
-          tl.to(
-            pillNav,
-            {
-              autoAlpha: 1,
-              x: 0,
-              duration: 0.32,
-              ease: "power2.out",
-            },
-            0.64,
-          );
-        }
+      // 5. Fade out skip button
+      if (skipBtn) {
+        tl.to(
+          skipBtn,
+          {
+            autoAlpha: 0,
+            duration: 0.18,
+            ease: "power2.out",
+          },
+          0.76,
+        );
+      }
 
-        // 5. Fade out skip button
-        if (skipBtn) {
-          tl.to(
-            skipBtn,
-            {
-              autoAlpha: 0,
-              duration: 0.18,
-              ease: "power2.out",
-            },
-            0.76,
-          );
-        }
+      // 6. Once the pill settles, reveal homepage content
+      if (mainContent) {
+        tl.to(
+          mainContent,
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.45,
+            ease: "power2.out",
+          },
+          0.82,
+        );
+      }
 
-        // 6. Once the pill settles, reveal homepage content
-        if (mainContent) {
-          tl.to(
-            mainContent,
-            {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.45,
-              ease: "power2.out",
-            },
-            0.82,
-          );
-        }
-
-        // 7. Dispatch scene reveal event for 3D card table scene
-        tl.add(() => {
-          window.dispatchEvent(new CustomEvent("ikka:scene-reveal"));
-        }, 0.85);
-      }, 100);
-    });
+      // 7. Dispatch scene reveal event for 3D card table scene
+      tl.add(() => {
+        window.dispatchEvent(new CustomEvent("ikka:scene-reveal"));
+      }, 0.85);
+    }, 100);
 
     // Safety fallback timer if sequence gets blocked
     timers.fallback = window.setTimeout(() => {
