@@ -171,7 +171,7 @@ export function HeroFeaturedCarousel({
       {/* ── 1. Top Header Line: Slide Counter + Category (Left) and Nav Controls (Right) ── */}
       <div className="flex items-center justify-between px-1 select-none">
         <div className="flex items-center gap-6 sm:gap-8">
-          <span className="font-mono text-sm sm:text-base font-bold tracking-widest text-[var(--ikka-ink)]">
+          <span className="font-mono tabular-nums text-sm sm:text-base font-bold tracking-widest text-[var(--ikka-ink)]">
             0{active + 1} / 0{total}
           </span>
           <span className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--ikka-accent)]">

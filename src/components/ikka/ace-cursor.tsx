@@ -68,14 +68,19 @@ export function AceCursor() {
 
     let currentStretch = 0;
     let currentSway = 0;
+    let currentBaseAngle = -22;
+    let isHoveringInteractive = false;
     let rafId = 0;
 
     const updatePhysics = () => {
+      const targetBaseAngle = isHoveringInteractive ? -8 : -22;
+
       if (reducedMotion) {
         currentX = targetX;
         currentY = targetY;
         currentStretch = 0;
         currentSway = 0;
+        currentBaseAngle = targetBaseAngle;
       } else {
         // 1. Elastic spring trailing interpolation
         const lerpFactor = 0.42;
@@ -94,9 +99,12 @@ export function AceCursor() {
         const targetStretch = Math.min(speed * 0.009, 0.28);
         currentStretch += (targetStretch - currentStretch) * 0.28;
 
-        // 4. Flexible tilt sway (sways into horizontal curves and rebounds to -22deg)
+        // 4. Flexible tilt sway (sways into horizontal curves and rebounds)
         const targetSway = Math.max(-12, Math.min(12, vx * 0.28));
         currentSway += (targetSway - currentSway) * 0.22;
+
+        // 5. Smooth alignment from -22deg toward -8deg on interactive hover
+        currentBaseAngle += (targetBaseAngle - currentBaseAngle) * 0.18;
       }
 
       // Hotspot positioning: apex is exactly at (0, 0)
@@ -106,8 +114,7 @@ export function AceCursor() {
 
       // Elastic deformation transform on the spade itself
       if (spadeRef.current) {
-        const baseAngle = -22;
-        const totalAngle = baseAngle + currentSway;
+        const totalAngle = currentBaseAngle + currentSway;
         const stretchY = 1 + currentStretch;
         const stretchX = 1 - currentStretch * 0.45;
 
@@ -139,8 +146,9 @@ export function AceCursor() {
       if (!target) return;
 
       const interactive = target.closest(
-        'a, button, [role="button"], input, textarea, select, [tabindex="0"], label, .cursor-pointer, [data-interactive]',
+        'a, button, [role="button"], input, textarea, select, [tabindex="0"], label, .cursor-pointer, [data-interactive], [data-cursor="card"]',
       );
+      isHoveringInteractive = !!interactive;
       setIsHovering(!!interactive);
 
       const isText = target.closest('input, textarea, [contenteditable="true"]');
@@ -148,6 +156,7 @@ export function AceCursor() {
     };
 
     const handleMouseLeave = () => {
+      isHoveringInteractive = false;
       setIsVisible(false);
       setIsHovering(false);
       setIsPressing(false);

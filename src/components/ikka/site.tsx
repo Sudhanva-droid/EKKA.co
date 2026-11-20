@@ -1,6 +1,6 @@
 import { forwardRef, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
 import { gsap } from "gsap";
 import { Button } from "@/components/ui/button";
 import { CardDeckLoader } from "./card-deck-loader";
@@ -96,8 +96,49 @@ export const IkkaLogo = forwardRef<SVGSVGElement, { className?: string }>(functi
   );
 });
 
+export function playCardSnapSound() {
+  if (typeof window === "undefined") return;
+  try {
+    const isMuted = window.localStorage.getItem("ikka-sound") === "false";
+    if (isMuted) return;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    // Tactile card-snap / brass-click synthesis
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(820, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.045);
+
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.05);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime + 0.055);
+  } catch {
+    // Fail silently in SSR, restricted browser contexts, or headless tests
+  }
+}
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        return window.localStorage.getItem("ikka-sound") !== "false";
+      } catch {
+        return true;
+      }
+    }
+    return true;
+  });
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     if (typeof document !== "undefined") {
       if (document.documentElement.dataset["ikkaTheme"] === "light") return "light";
@@ -160,6 +201,36 @@ export function SiteHeader() {
   }, [theme]);
 
   const toggleTheme = () => setTheme((current) => (current === "light" ? "dark" : "light"));
+
+  const toggleSound = () => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem("ikka-sound", next ? "true" : "false");
+      } catch {
+        // ignore
+      }
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("ikka:sound-change", { detail: { enabled: next } }));
+      }
+      if (next) playCardSnapSound();
+      return next;
+    });
+  };
+
+  const handleMagneticMove = (e: React.PointerEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const relX = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+    const relY = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+    const pullX = Math.max(-3, Math.min(3, relX * 3));
+    const pullY = Math.max(-3, Math.min(3, relY * 3));
+    e.currentTarget.style.transform = `translate3d(${pullX}px, ${pullY}px, 0)`;
+  };
+
+  const handleMagneticLeave = (e: React.PointerEvent<HTMLElement>) => {
+    e.currentTarget.style.transform = "";
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -230,11 +301,26 @@ export function SiteHeader() {
                     to={item.to}
                     {...("hash" in item ? { hash: item.hash } : {})}
                     className="nav-link"
+                    onPointerMove={handleMagneticMove}
+                    onPointerLeave={handleMagneticLeave}
                   >
                     <span className="nav-link__label">{item.label}</span>
                   </Link>
                 ))}
               </nav>
+              <button
+                className="theme-toggle"
+                type="button"
+                onClick={toggleSound}
+                aria-label={soundEnabled ? "Mute tactile sound" : "Enable tactile sound"}
+                title={soundEnabled ? "Mute tactile sound" : "Enable tactile sound"}
+              >
+                {soundEnabled ? (
+                  <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
+              </button>
               <button
                 className="theme-toggle"
                 type="button"
@@ -244,7 +330,12 @@ export function SiteHeader() {
               >
                 {theme === "light" ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
               </button>
-              <Button asChild className="nav-cta">
+              <Button
+                asChild
+                className="nav-cta"
+                onPointerMove={handleMagneticMove}
+                onPointerLeave={handleMagneticLeave}
+              >
                 <Link to="/contact">
                   Let’s talk <ArrowUpRight />
                 </Link>

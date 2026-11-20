@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import * as THREE from "three";
-import { Spade } from "./site";
+import { Spade, playCardSnapSound } from "./site";
 import { IKKA_SPADE_PATH } from "./brand-paths";
 
 interface MinimalTableSceneProps {
@@ -519,23 +519,38 @@ export function MinimalTableScene({
             frontMat.map = targetTex;
             frontMat.needsUpdate = true;
           }
+          playCardSnapSound();
           if (!isReducedMotion) {
             flipStartTime = now;
             isFlipping = true;
           }
         }
 
-        // Card flip animation on slide transition
+        // Card flip animation on slide transition: two-phase physical deal curve
         let flipYaw = 0;
         let flipLift = 0;
         if (isFlipping && !isReducedMotion) {
           const elapsed = now - flipStartTime;
-          const progress = Math.min(1, elapsed / 440);
-          const ease = Math.sin(progress * Math.PI);
-          flipYaw = ease * 0.38;
-          flipLift = ease * 0.08;
-          if (progress >= 1) {
+          if (elapsed < 60) {
+            // Phase 1: 60ms anticipation wind-up with -0.06 rad counter-rotation
+            const t1 = elapsed / 60;
+            const easeAnticipation = Math.sin(t1 * Math.PI * 0.5);
+            flipYaw = -0.06 * easeAnticipation;
+            flipLift = 0.02 * easeAnticipation;
+          } else if (elapsed < 440) {
+            // Phase 2: Overdamped spring snap into place with micro-settle and 0.11 lift arc
+            const t2 = (elapsed - 60) / 380;
+            const liftProgress = elapsed / 440;
+            flipLift = 0.11 * Math.sin(liftProgress * Math.PI);
+
+            // Overdamped spring equation: quick positive swing decaying smoothly to zero
+            const springProgress = t2 * Math.PI * 1.5;
+            const decay = Math.exp(-t2 * 4.2);
+            flipYaw = 0.44 * Math.sin(springProgress) * decay;
+          } else {
             isFlipping = false;
+            flipYaw = 0;
+            flipLift = 0;
           }
         }
 

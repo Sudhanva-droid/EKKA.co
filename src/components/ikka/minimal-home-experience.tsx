@@ -93,7 +93,7 @@ export function MinimalHomeExperience() {
       <section
         id="hero"
         aria-label="Studio Overview"
-        className="relative w-full min-h-[88dvh] flex items-center pt-28 sm:pt-32 md:pt-32 pb-16 sm:pb-24 overflow-hidden"
+        className="relative w-full min-h-[100svh] flex items-center justify-center pt-24 sm:pt-28 md:pt-28 pb-12 sm:pb-16 overflow-hidden"
       >
         {/* Ambient hero atmospheric illumination */}
         <div className="hero-glow pointer-events-none" aria-hidden="true" />
@@ -114,10 +114,10 @@ export function MinimalHomeExperience() {
               <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ikka-accent)] opacity-70 group-hover:opacity-100 transition-opacity duration-200" />
             </Link>
 
-            {/* High-Contrast Main Headline in Extra-Bold Inter */}
-            <h1 className="text-3xl sm:text-4xl md:text-[2.65rem] lg:text-[2.85rem] xl:text-[3.15rem] font-extrabold tracking-tight text-[var(--ikka-ink)] leading-[1.12] max-w-3xl overflow-wrap-break-word min-w-0">
+            {/* High-Contrast Main Headline with Editorial Serif Emphasis */}
+            <h1 className="text-3xl sm:text-4xl md:text-[2.65rem] lg:text-[2.85rem] xl:text-[3.15rem] font-extrabold tracking-[-0.035em] text-[var(--ikka-ink)] leading-[1.12] max-w-3xl overflow-wrap-break-word min-w-0">
               We build platforms, brands, and content{" "}
-              <span className="text-[var(--ikka-accent)] font-black whitespace-nowrap">
+              <span className="font-editorial text-[1.14em] text-[var(--ikka-accent)] font-normal whitespace-nowrap ml-1">
                 that convert.
               </span>
             </h1>
@@ -153,9 +153,11 @@ export function MinimalHomeExperience() {
             </div>
           </div>
 
-          {/* ── Right 5 Cols: Hero Featured Carousel Integrated Seamlessly ── */}
+          {/* ── Right 5 Cols: Hero Featured Carousel Integrated with Machined Specular Shell ── */}
           <div className="lg:col-span-5 xl:col-span-5 relative flex flex-col items-center justify-center z-10 w-full overflow-visible">
-            <HeroFeaturedCarousel className="w-full" />
+            <div className="hero-carousel-shell relative w-full max-w-[540px] rounded-[32px] p-5 sm:p-7 backdrop-blur-xl">
+              <HeroFeaturedCarousel className="w-full" />
+            </div>
           </div>
         </div>
 
@@ -173,8 +175,9 @@ export function MinimalHomeExperience() {
         <div className="max-w-[1440px] mx-auto relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
             <div className="space-y-3 max-w-2xl">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--ikka-ink)] overflow-wrap-break-word min-w-0">
-                Selected platforms, identities, and content
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] text-[var(--ikka-ink)] overflow-wrap-break-word min-w-0">
+                Selected platforms, identities, and{" "}
+                <span className="font-editorial text-[1.1em] font-normal">content</span>
               </h2>
               <p className="text-base sm:text-lg text-[var(--ikka-muted)] leading-relaxed">
                 Platforms, digital flagships, and community content built for hospitality, travel, and
@@ -215,8 +218,9 @@ export function MinimalHomeExperience() {
         <div className="max-w-[1440px] mx-auto relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
             <div className="space-y-3 max-w-2xl">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--ikka-ink)] overflow-wrap-break-word min-w-0">
-                Six core disciplines. One senior team.
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] text-[var(--ikka-ink)] overflow-wrap-break-word min-w-0">
+                Six core disciplines.{" "}
+                <span className="font-editorial text-[1.1em] font-normal">One senior team.</span>
               </h2>
               <p className="text-base sm:text-lg text-[var(--ikka-muted)] leading-relaxed">
                 Direct partnership without middle layers or account managers. We execute technical builds

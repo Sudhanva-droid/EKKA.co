@@ -27,8 +27,9 @@
   --color-accent: var(--ikka-orange);
   --color-accent-ink: var(--ikka-accent-contrast);
   --color-focus: var(--ikka-accent);
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-outlier: var(--font-body);
   --radius-card: 1rem;
   --radius-pill: 999px;

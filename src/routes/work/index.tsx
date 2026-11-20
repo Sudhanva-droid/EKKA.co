@@ -51,9 +51,9 @@ function ProjectCardVisual({ project, isFirst }: { project: Project; isFirst: bo
 
   if (!imgSrc || hasError) {
     return (
-      <div className="relative aspect-video w-full rounded-xl mb-6 bg-[var(--ikka-surface-muted)] text-[var(--ikka-ink)] flex flex-col justify-center items-center p-6 text-center border border-[var(--ikka-line)] shadow-inner">
+      <div className="relative aspect-[16/10] w-full rounded-2xl mb-6 bg-[var(--ikka-surface-muted)] text-[var(--ikka-ink)] flex flex-col justify-center items-center p-6 text-center border border-[var(--ikka-line)] shadow-inner">
         <Spade className="w-10 h-10 text-[var(--ikka-accent)] mb-2.5 drop-shadow-sm" />
-        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ikka-accent)]">
+        <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--ikka-accent)]">
           {project.category}
         </p>
         <h4 className="text-lg font-bold mt-1 text-[var(--ikka-ink)]">{project.title}</h4>
@@ -62,15 +62,17 @@ function ProjectCardVisual({ project, isFirst }: { project: Project; isFirst: bo
   }
 
   return (
-    <div className="relative aspect-video w-full rounded-xl overflow-hidden mb-6 bg-[var(--ikka-surface-muted)] border border-[var(--ikka-line)] flex items-center justify-center">
-      <img
-        src={imgSrc}
-        alt={project.imageAlt || project.title}
-        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-        loading={isFirst ? "eager" : "lazy"}
-        {...(isFirst ? { fetchPriority: "high" as const } : {})}
-        onError={handleError}
-      />
+    <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden mb-6 bg-[var(--ikka-surface-muted)] border border-[var(--ikka-line)] p-1 flex items-center justify-center">
+      <div className="w-full h-full rounded-xl overflow-hidden relative">
+        <img
+          src={imgSrc}
+          alt={project.imageAlt || project.title}
+          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          loading={isFirst ? "eager" : "lazy"}
+          {...(isFirst ? { fetchPriority: "high" as const } : {})}
+          onError={handleError}
+        />
+      </div>
     </div>
   );
 }
@@ -94,8 +96,11 @@ function WorkPage() {
               <Spade className="w-3.5 h-3.5" />
               <span>Selected portfolio</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-[var(--ikka-ink)] mb-4 overflow-wrap-break-word min-w-0">
-              Case studies & shipped work.
+            <h1 className="text-4xl md:text-6xl font-extrabold tracking-[-0.035em] text-[var(--ikka-ink)] mb-4 overflow-wrap-break-word min-w-0">
+              Case studies &{" "}
+              <span className="font-editorial text-[1.12em] font-normal text-[var(--ikka-accent)]">
+                shipped work.
+              </span>
             </h1>
             <p className="text-lg text-[var(--ikka-muted)] leading-relaxed">
               Every business has its own edge. Here is how we helped travel platforms, literary
@@ -152,10 +157,15 @@ function WorkPage() {
               >
                 <div>
                   <div className="flex items-center justify-between text-xs font-medium text-[var(--ikka-muted)] mb-4">
-                    <span className="px-2.5 py-1 rounded bg-[var(--ikka-surface-muted)] text-[11px] font-semibold text-[var(--ikka-ink)] border border-[var(--ikka-line)]">
-                      {project.category}
-                    </span>
-                    <span className="text-[var(--ikka-muted)]">{project.descriptor}</span>
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono tabular-nums text-sm font-bold text-[var(--ikka-brass)]">
+                        0{idx + 1}
+                      </span>
+                      <span className="px-2.5 py-1 rounded bg-[var(--ikka-surface-muted)] text-[11px] font-mono font-semibold text-[var(--ikka-ink)] border border-[var(--ikka-line)]">
+                        {project.category}
+                      </span>
+                    </div>
+                    <span className="font-mono text-xs text-[var(--ikka-muted)]">{project.descriptor}</span>
                   </div>
 
                   <ProjectCardVisual project={project} isFirst={idx === 0} />
@@ -172,7 +182,7 @@ function WorkPage() {
                     {project.highlights.map((highlight) => (
                       <span
                         key={highlight}
-                        className="inline-block px-3 py-1 rounded-full bg-[var(--ikka-surface-muted)] border border-[var(--ikka-line)] text-xs font-medium text-[var(--ikka-ink)]"
+                        className="inline-block px-3 py-1 rounded-full bg-[var(--ikka-surface-muted)] border border-[var(--ikka-line)] text-xs font-mono tabular-nums font-medium text-[var(--ikka-ink)]"
                       >
                         {highlight}
                       </span>
@@ -194,7 +204,7 @@ function WorkPage() {
                       href={project.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-medium text-[var(--ikka-muted)] hover:text-[var(--ikka-accent)] inline-flex items-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)] rounded-md outline-none"
+                      className="text-xs font-mono font-medium text-[var(--ikka-muted)] hover:text-[var(--ikka-accent)] inline-flex items-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)] rounded-md outline-none"
                     >
                       Visit live site <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
