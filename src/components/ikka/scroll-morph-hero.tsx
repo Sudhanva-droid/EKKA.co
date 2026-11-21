@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Spade } from "./site";
@@ -136,130 +136,72 @@ export const DECK_CARDS: DeckCard[] = [
     slug: "kings-coffee-co",
     image: "/projects/kings-coffee-co/IMG_8550.jpg",
   },
-  {
-    id: 17,
-    title: "Artisan Brews",
-    category: "HOSPITALITY",
-    slug: "kings-coffee-co",
-    image: "/projects/kings-coffee-co/drinks_paired.jpg",
-  },
-  {
-    id: 18,
-    title: "Kannada Heritage",
-    category: "HOSPITALITY",
-    slug: "kings-coffee-co",
-    image: "/projects/kings-coffee-co/IMG_8552(1).jpg",
-  },
-  {
-    id: 19,
-    title: "Copper Identity",
-    category: "STUDIO",
-    slug: "kings-coffee-co",
-    image: "/brand/png/3d/Ikka_3D_spade_copper.png",
-    isEmblem: true,
-  },
-  {
-    id: 20,
-    title: "Signature Deck",
-    category: "STUDIO",
-    slug: "memora-vacations",
-    image: "/brand/png/cards/Ikka_Card_Back.png",
-    isEmblem: true,
-  },
 ];
 
-const MAX_SCROLL = 2400;
+const TOTAL_CARDS = 16;
 
-interface CardTransform {
+interface FlipCardProps {
+  card: DeckCard;
+  index: number;
   x: number;
   y: number;
   rot: number;
   scale: number;
+  opacity: number;
   zIndex: number;
-}
-
-function computeTransform(
-  i: number,
-  total: number,
-  morph: number,
-  isMobile: boolean,
-): CardTransform {
-  // Deterministic seed calculations (no Math.random() for SSR safety)
-  const seedX = Math.sin((i + 1) * 1.8) * (isMobile ? 120 : 360);
-  const seedY = Math.cos((i + 1) * 2.3) * (isMobile ? 100 : 220);
-  const seedRot = ((i * 47) % 50) - 25;
-  const seedScale = 0.85 + (i % 4) * 0.04;
-
-  // Ring formation (around center display)
-  const angle = (2 * Math.PI * i) / total - Math.PI / 2;
-  const radius = isMobile ? 150 : 320;
-  const circleX = Math.cos(angle) * radius;
-  const circleY = Math.sin(angle) * radius * 0.72; // slight perspective tilt
-  const circleRot = (angle * 180) / Math.PI + 90;
-  const circleScale = 0.88;
-
-  // Bottom fanned arc formation
-  const norm = (i - (total - 1) / 2) / ((total - 1) / 2); // -1 to 1
-  const arcWidth = isMobile ? 300 : 680;
-  const arcX = norm * arcWidth;
-  const arcY = (1 - Math.cos((norm * Math.PI) / 3)) * 70 + (isMobile ? 150 : 210);
-  const arcRot = norm * 24;
-  const arcScale = 1.0 - Math.abs(norm) * 0.12;
-
-  let x: number, y: number, rot: number, scale: number;
-  if (morph <= 0.4) {
-    const t = morph / 0.4;
-    x = seedX + (circleX - seedX) * t;
-    y = seedY + (circleY - seedY) * t;
-    rot = seedRot + (circleRot - seedRot) * t;
-    scale = seedScale + (circleScale - seedScale) * t;
-  } else {
-    const t = (morph - 0.4) / 0.6;
-    x = circleX + (arcX - circleX) * t;
-    y = circleY + (arcY - circleY) * t;
-    rot = circleRot + (arcRot - circleRot) * t;
-    scale = circleScale + (arcScale - circleScale) * t;
-  }
-
-  return {
-    x,
-    y,
-    rot,
-    scale,
-    zIndex: Math.round(10 + (morph > 0.6 ? 20 - Math.abs(norm * 10) : i)),
-  };
-}
-
-interface FlipCardProps {
-  card: DeckCard;
-  transform: CardTransform;
+  isMobile: boolean;
   reducedMotion: boolean;
+  introDone: boolean;
 }
 
-function FlipCard({ card, transform, reducedMotion }: FlipCardProps) {
+function FlipCard({
+  card,
+  index,
+  x,
+  y,
+  rot,
+  scale,
+  opacity,
+  zIndex,
+  isMobile,
+  reducedMotion,
+  introDone,
+}: FlipCardProps) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [imageError, setImageError] = useState(false);
+
+  const cardWidth = isMobile ? 50 : 64;
+  const cardHeight = isMobile ? 70 : 90;
 
   return (
     <motion.div
       className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 cursor-pointer select-none"
       style={{
-        width: "clamp(120px, 14vw, 170px)",
-        height: "clamp(168px, 19.6vw, 238px)",
-        zIndex: transform.zIndex,
+        width: cardWidth,
+        height: cardHeight,
+        zIndex,
         perspective: 1000,
       }}
       animate={{
-        x: transform.x,
-        y: transform.y,
-        rotate: reducedMotion ? 0 : transform.rot,
-        scale: transform.scale,
+        x,
+        y,
+        rotate: reducedMotion ? 0 : rot,
+        scale,
+        opacity,
       }}
-      transition={{
-        type: "spring",
-        stiffness: 40,
-        damping: 15,
-      }}
+      transition={
+        introDone
+          ? {
+              duration: 0.15,
+              ease: "linear",
+            }
+          : {
+              type: "spring",
+              stiffness: 55,
+              damping: 16,
+              delay: reducedMotion ? 0 : index * 0.025,
+            }
+      }
       onMouseEnter={() => !reducedMotion && setIsFlipped(true)}
       onMouseLeave={() => !reducedMotion && setIsFlipped(false)}
       onClick={() => setIsFlipped((prev) => !prev)}
@@ -275,50 +217,44 @@ function FlipCard({ card, transform, reducedMotion }: FlipCardProps) {
           rotateY: isFlipped ? 180 : 0,
         }}
         transition={{
-          duration: 0.5,
+          duration: 0.45,
           ease: [0.22, 1, 0.36, 1],
         }}
       >
         {/* ── FRONT FACE ── */}
         <div
-          className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden shadow-lg border border-[var(--ikka-line)] bg-[var(--ikka-surface)] flex flex-col items-center justify-center p-2.5"
+          className="absolute inset-0 w-full h-full rounded-xl overflow-hidden shadow-md border border-[var(--ikka-line)] bg-[var(--ikka-surface)] flex flex-col items-center justify-center p-1"
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
           }}
         >
           {imageError ? (
-            <div className="w-full h-full rounded-xl bg-gradient-to-br from-[var(--ikka-surface)] to-[var(--ikka-page)] flex flex-col items-center justify-center p-3 text-center border border-[var(--ikka-line)]">
-              <Spade className="w-8 h-8 text-[var(--ikka-accent)] mb-2" />
-              <span className="text-xs font-semibold text-[var(--ikka-ink)] line-clamp-1">
+            <div className="w-full h-full rounded-lg bg-gradient-to-br from-[var(--ikka-surface)] to-[var(--ikka-page)] flex flex-col items-center justify-center p-1 text-center border border-[var(--ikka-line)]">
+              <Spade className="w-4 h-4 text-[var(--ikka-accent)] mb-1" />
+              <span className="text-[8px] font-semibold text-[var(--ikka-ink)] line-clamp-1">
                 {card.title}
-              </span>
-              <span className="text-[10px] font-mono text-[var(--ikka-muted)] tracking-wider mt-1 uppercase">
-                {card.category}
               </span>
             </div>
           ) : (
-            <div className="w-full h-full rounded-xl overflow-hidden relative bg-[var(--ikka-page)] flex items-center justify-center">
+            <div className="w-full h-full rounded-lg overflow-hidden relative bg-[var(--ikka-page)] flex items-center justify-center">
               <img
                 src={card.image}
                 alt={card.title}
                 onError={() => setImageError(true)}
                 className={`w-full h-full ${
-                  card.isEmblem ? "object-contain p-3" : "object-cover"
+                  card.isEmblem ? "object-contain p-1.5" : "object-cover"
                 }`}
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-40 hover:opacity-10 transition-opacity" />
-              <div className="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-xs text-[9px] font-mono text-white/90 uppercase tracking-wider">
-                {card.category}
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-30" />
             </div>
           )}
         </div>
 
         {/* ── BACK FACE (3D Flip) ── */}
         <div
-          className="absolute inset-0 w-full h-full rounded-2xl p-4 flex flex-col justify-between bg-[var(--ikka-surface)] border border-[var(--ikka-line-strong)] text-[var(--ikka-ink)] shadow-2xl"
+          className="absolute inset-0 w-full h-full rounded-xl p-2 flex flex-col justify-between bg-[var(--ikka-surface)] border border-[var(--ikka-line-strong)] text-[var(--ikka-ink)] shadow-xl"
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
@@ -326,31 +262,28 @@ function FlipCard({ card, transform, reducedMotion }: FlipCardProps) {
           }}
         >
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] tracking-wider text-[var(--ikka-accent)] font-semibold uppercase">
+            <span className="font-mono text-[7px] tracking-wider text-[var(--ikka-accent)] font-semibold uppercase">
               {card.category}
             </span>
-            <Spade className="w-3.5 h-3.5 text-[var(--ikka-muted)]" />
+            <Spade className="w-2.5 h-2.5 text-[var(--ikka-muted)]" />
           </div>
 
           <div className="my-auto text-left">
             <h4
-              className="text-sm font-semibold text-[var(--ikka-ink)] line-clamp-2 leading-snug"
+              className="text-[9px] font-semibold text-[var(--ikka-ink)] line-clamp-1 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
               {card.title}
             </h4>
-            <p className="text-[11px] text-[var(--ikka-muted)] mt-1 line-clamp-2">
-              Featured client engagement and digital craft.
-            </p>
           </div>
 
           <Link
             to="/work/$slug"
             params={{ slug: card.slug }}
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--ikka-ink)] hover:text-[var(--ikka-accent)] transition-colors pt-2 border-t border-[var(--ikka-line)] group"
+            className="inline-flex items-center gap-0.5 text-[7px] font-medium text-[var(--ikka-ink)] hover:text-[var(--ikka-accent)] transition-colors pt-1 border-t border-[var(--ikka-line)] group"
           >
-            <span>View case</span>
-            <ArrowUpRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <span>View</span>
+            <ArrowUpRight className="w-2 h-2 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
       </motion.div>
@@ -358,155 +291,224 @@ function FlipCard({ card, transform, reducedMotion }: FlipCardProps) {
   );
 }
 
-export function ScrollMorphHero() {
-  const [virtualScroll, setVirtualScroll] = useState(0);
+export interface ScrollMorphHeroProps {
+  targetRef?: React.RefObject<HTMLElement | null>;
+}
+
+export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
+  const [containerSize, setContainerSize] = useState({ width: 1200, height: 800 });
   const [isMobile, setIsMobile] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const touchStartYRef = useRef(0);
+  const [isDealt, setIsDealt] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
+  const [scrollYProgressVal, setScrollYProgressVal] = useState(0);
 
-  // Responsive and motion preference checks
+  const fallbackRef = useRef<HTMLDivElement>(null);
+  const scrollTarget = targetRef || fallbackRef;
+
+  const { scrollYProgress } = useScroll({
+    target: scrollTarget as React.RefObject<HTMLElement>,
+    offset: ["start start", "end end"],
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    setScrollYProgressVal(latest);
+  });
+
+  // Responsive & container size tracking
   useEffect(() => {
-    const checkViewport = () => {
-      setIsMobile(window.innerWidth < 768);
-      setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const updateSize = () => {
+      if (typeof window !== "undefined") {
+        setContainerSize({
+          width: window.innerWidth,
+          height: window.innerHeight,
+        });
+        setIsMobile(window.innerWidth < 768);
+        setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      }
     };
-    checkViewport();
-    window.addEventListener("resize", checkViewport);
-    return () => window.removeEventListener("resize", checkViewport);
+    updateSize();
+    window.addEventListener("resize", updateSize);
+    return () => window.removeEventListener("resize", updateSize);
   }, []);
 
-  // Smooth virtual scroll with seamless Lenis handoff
-  const handleWheel = useCallback((e: React.WheelEvent) => {
-    // Top handoff: if at top and user scrolls up, let page scroll up naturally
-    if (virtualScroll <= 0 && e.deltaY < 0) {
-      return;
-    }
-    // Bottom handoff: if at max and user scrolls down, let page scroll down to #selected-work
-    if (virtualScroll >= MAX_SCROLL && e.deltaY > 0) {
-      return;
-    }
+  // Crisp Intro Deal Sequence:
+  // Starts stacked tightly at center (x: 0, y: 0, scale: 0.4, opacity: 0) for 120ms,
+  // then spring-deals directly into the wide circle ring.
+  useEffect(() => {
+    const dealTimer = setTimeout(() => {
+      setIsDealt(true);
+    }, 120);
 
-    // Within bounds: consume virtual scroll
-    e.preventDefault();
-    setVirtualScroll((prev) => {
-      const next = prev + e.deltaY * 1.15;
-      return Math.max(0, Math.min(MAX_SCROLL, next));
-    });
-  }, [virtualScroll]);
+    const doneTimer = setTimeout(() => {
+      setIntroDone(true);
+    }, 900);
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    const touch = e.touches[0];
-    if (touch) {
-      touchStartYRef.current = touch.clientY;
+    return () => {
+      clearTimeout(dealTimer);
+      clearTimeout(doneTimer);
+    };
+  }, []);
+
+  // Wide Circle Radius (Zero Text Overlap)
+  const circleRadius = isMobile
+    ? Math.min(containerSize.width * 0.38, 175)
+    : Math.min(Math.max(containerSize.width * 0.31, 310), containerSize.height * 0.41, 410);
+
+  // Scroll Morphing:
+  // 0.0 -> 0.45: morphs from circle ring (0) into fanned bottom arc (1)
+  const morphValue = reducedMotion
+    ? 1.0
+    : Math.min(1, Math.max(0, scrollYProgressVal / 0.45));
+
+  // 0.45 -> 1.0: rotates/shuffles the fanned bottom arc
+  const shuffleProgress = Math.min(1, Math.max(0, (scrollYProgressVal - 0.45) / 0.55));
+
+  // Headings & CTA Opacity bindings:
+  // Headline in circle ring fades out from 0.0 -> 0.25
+  const ringOpacity = Math.max(0, 1 - scrollYProgressVal / 0.25);
+  const ringScale = 1 - scrollYProgressVal * 0.12;
+
+  // Fanned-arc sub-hero fades in from 0.35 -> 0.55
+  const subHeroOpacity = Math.min(1, Math.max(0, (scrollYProgressVal - 0.35) / 0.2));
+
+  // Smooth scroll down trigger for the "Scroll to explore" cue
+  const handleScrollCue = () => {
+    if (typeof window !== "undefined") {
+      window.scrollBy({ top: window.innerHeight * 1.1, behavior: "smooth" });
     }
   };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    const touch = e.touches[0];
-    if (!touch) return;
-    const currentY = touch.clientY;
-    const deltaY = touchStartYRef.current - currentY;
-
-    if (virtualScroll <= 0 && deltaY < 0) return;
-    if (virtualScroll >= MAX_SCROLL && deltaY > 0) return;
-
-    e.preventDefault();
-    touchStartYRef.current = currentY;
-    setVirtualScroll((prev) => {
-      const next = prev + deltaY * 1.6;
-      return Math.max(0, Math.min(MAX_SCROLL, next));
-    });
-  };
-
-  const morphValue = reducedMotion ? 1.0 : virtualScroll / MAX_SCROLL;
-  const isRingState = morphValue < 0.55;
-  const isArcState = morphValue > 0.45;
 
   return (
     <div
-      ref={containerRef}
-      onWheel={handleWheel}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      className="relative w-full min-h-[100svh] h-[100svh] flex items-center justify-center overflow-hidden bg-transparent select-none touch-none"
+      ref={fallbackRef}
+      className="sticky top-0 w-full h-[100svh] flex items-center justify-center overflow-hidden bg-transparent select-none"
       style={{ perspective: 1200 }}
       role="region"
       aria-label="Interactive Card Deck Hero"
     >
-      {/* ── 20-Card Morphing Stage ── */}
+      {/* ── 16-Card Morphing Stage ── */}
       <div className="absolute inset-0 pointer-events-auto">
         {DECK_CARDS.map((card, index) => {
-          const transform = computeTransform(index, DECK_CARDS.length, morphValue, isMobile);
+          // 1. Circle Ring geometry
+          const angle = (2 * Math.PI * index) / TOTAL_CARDS - Math.PI / 2;
+          const circleX = Math.cos(angle) * circleRadius;
+          const circleY = Math.sin(angle) * circleRadius * 0.88;
+          const circleRot = (angle * 180) / Math.PI + 90;
+          const circleScale = 1.0;
+
+          // 2. Fanned Bottom Arc geometry
+          const norm = (index - (TOTAL_CARDS - 1) / 2) / ((TOTAL_CARDS - 1) / 2); // -1 to 1
+          const arcWidth = isMobile
+            ? containerSize.width * 0.84
+            : Math.min(containerSize.width * 0.72, 780);
+          let arcX = norm * (arcWidth / 2);
+          const arcY =
+            (1 - Math.cos((norm * Math.PI) / 3)) * 60 +
+            (isMobile ? containerSize.height * 0.3 : containerSize.height * 0.32);
+          const baseArcRot = norm * 22;
+          const arcScale = isMobile ? 1.25 : 1.55;
+
+          // Shuffle / rotate offset as user scrolls through 0.45 -> 1.0
+          const boundedRotation =
+            Math.sin(norm * Math.PI + shuffleProgress * Math.PI * 2) * 8 * shuffleProgress;
+          const arcRot = baseArcRot + boundedRotation;
+          arcX += Math.sin(shuffleProgress * Math.PI + index) * 12 * shuffleProgress;
+
+          // Interpolation based on morphValue
+          const targetX = circleX + (arcX - circleX) * morphValue;
+          const targetY = circleY + (arcY - circleY) * morphValue;
+          const targetRot = circleRot + (arcRot - circleRot) * morphValue;
+          const targetScale = circleScale + (arcScale - circleScale) * morphValue;
+
+          // Initial pre-deal state: stacked tightly at center
+          const x = isDealt ? targetX : 0;
+          const y = isDealt ? targetY : 0;
+          const rot = isDealt ? targetRot : 0;
+          const scale = isDealt ? targetScale : 0.4;
+          const opacity = isDealt ? 1 : 0;
+          const zIndex = Math.round(10 + (morphValue > 0.5 ? 20 - Math.abs(norm * 8) : index));
+
           return (
             <FlipCard
               key={card.id}
               card={card}
-              transform={transform}
+              index={index}
+              x={x}
+              y={y}
+              rot={rot}
+              scale={scale}
+              opacity={opacity}
+              zIndex={zIndex}
+              isMobile={isMobile}
               reducedMotion={reducedMotion}
+              introDone={introDone}
             />
           );
         })}
       </div>
 
-      {/* ── State 1: Ring Display Headline & Mono Cue (Visible at morphValue < 0.55) ── */}
+      {/* ── State 1: Wide Circle Ring Center Headline (max-w-[360px] md:max-w-[440px] px-4) ── */}
       <div
-        className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 z-20 pointer-events-none transition-all duration-500 ease-out"
+        className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 z-20 pointer-events-none transition-transform duration-300 ease-out"
         style={{
-          opacity: Math.max(0, 1 - morphValue * 2.2),
-          transform: `translateY(${morphValue * -30}px) scale(${1 - morphValue * 0.1})`,
+          opacity: ringOpacity,
+          transform: `translateY(${scrollYProgressVal * -40}px) scale(${ringScale})`,
+          pointerEvents: ringOpacity > 0.5 ? "auto" : "none",
         }}
       >
-        <h1
-          className="text-4xl sm:text-5xl md:text-[3.75rem] lg:text-[4.35rem] font-normal tracking-[-0.03em] leading-[1.06] text-[var(--ikka-ink)] max-w-3xl overflow-wrap-break-word"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          We build platforms, brands, and content{" "}
-          <span className="font-editorial text-[var(--ikka-accent)]">that convert.</span>
-        </h1>
+        <div className="max-w-[360px] md:max-w-[440px] px-4 flex flex-col items-center">
+          <h1
+            className="text-2xl sm:text-3xl md:text-[2.65rem] font-normal tracking-[-0.03em] leading-[1.08] text-[var(--ikka-ink)] overflow-wrap-break-word"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            We build platforms, brands, and content{" "}
+            <span className="font-editorial text-[var(--ikka-accent)]">that convert.</span>
+          </h1>
 
-        <button
-          type="button"
-          onClick={() => setVirtualScroll(MAX_SCROLL)}
-          className="mt-8 pointer-events-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--ikka-surface)]/80 backdrop-blur-md border border-[var(--ikka-line)] text-xs font-mono tracking-widest text-[var(--ikka-ink)] uppercase shadow-sm hover:border-[var(--ikka-accent)] transition-all cursor-pointer"
-        >
-          <span>Scroll to explore</span>
-          <ArrowDown className="w-3.5 h-3.5 animate-bounce text-[var(--ikka-accent)]" />
-        </button>
+          <button
+            type="button"
+            onClick={handleScrollCue}
+            className="mt-6 sm:mt-7 pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--ikka-surface)]/80 backdrop-blur-md border border-[var(--ikka-line)] text-[11px] font-mono tracking-widest text-[var(--ikka-ink)] uppercase shadow-xs hover:border-[var(--ikka-accent)] transition-all cursor-pointer"
+          >
+            <span>Scroll to explore</span>
+            <ArrowDown className="w-3 h-3 animate-bounce text-[var(--ikka-accent)]" />
+          </button>
+        </div>
       </div>
 
-      {/* ── State 2: Fanned Arc Sub-Hero & Dual CTAs (Visible at morphValue > 0.45) ── */}
+      {/* ── State 2: Fanned Arc Sub-Hero & Dual CTAs (Visible as morphValue -> 1) ── */}
       <div
-        className="absolute inset-x-0 top-[18%] sm:top-[22%] flex flex-col items-center justify-center text-center px-4 sm:px-6 z-20 transition-all duration-500 ease-out"
+        className="absolute inset-x-0 top-[12%] sm:top-[16%] flex flex-col items-center justify-center text-center px-4 sm:px-6 z-20 transition-all duration-300 ease-out"
         style={{
-          opacity: Math.max(0, Math.min(1, (morphValue - 0.45) / 0.35)),
-          transform: `translateY(${(1 - morphValue) * 30}px)`,
-          pointerEvents: morphValue > 0.7 ? "auto" : "none",
+          opacity: subHeroOpacity,
+          transform: `translateY(${(1 - morphValue) * 24}px)`,
+          pointerEvents: subHeroOpacity > 0.6 ? "auto" : "none",
         }}
       >
-        <div className="text-xs sm:text-sm font-mono tracking-widest text-[var(--ikka-accent)] uppercase mb-3 font-medium">
+        <div className="text-xs sm:text-sm font-mono tracking-widest text-[var(--ikka-accent)] uppercase mb-2 font-medium">
           Shipped platforms &amp; standout brands.
         </div>
 
         <h2
-          className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-normal tracking-[-0.03em] leading-[1.12] text-[var(--ikka-ink)] max-w-2xl overflow-wrap-break-word"
+          className="text-2xl sm:text-3xl md:text-4xl font-normal tracking-[-0.03em] leading-[1.12] text-[var(--ikka-ink)] max-w-2xl overflow-wrap-break-word"
           style={{ fontFamily: "var(--font-display)" }}
         >
           Partnering with ambitious founders to engineer high-performance platforms and enduring identities.
         </h2>
 
-        <p className="max-w-xl mx-auto text-sm sm:text-base text-[var(--ikka-muted)] leading-relaxed mt-4 mb-7">
+        <p className="max-w-xl mx-auto text-xs sm:text-sm text-[var(--ikka-muted)] leading-relaxed mt-3 mb-6">
           A technology, digital, and creative studio partnering with ambitious founders and legacy operators to craft exceptional digital experiences.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3.5 pointer-events-auto">
+        <div className="flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
           <Button
             asChild
             size="lg"
-            className="h-12 sm:h-13 rounded-full bg-[var(--ikka-accent)] text-[var(--ikka-accent-contrast)] hover:bg-[var(--ikka-accent)]/90 font-semibold px-8 text-sm sm:text-base shadow-lg hover:shadow-xl transition-all duration-200"
+            className="h-11 sm:h-12 rounded-full bg-[var(--ikka-accent)] text-[var(--ikka-accent-contrast)] hover:bg-[var(--ikka-accent)]/90 font-semibold px-7 text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-200"
           >
             <a href="#selected-work">
-              Explore our work <ArrowDown className="ml-1 w-4 h-4" />
+              Explore our work <ArrowDown className="ml-1 w-3.5 h-3.5" />
             </a>
           </Button>
 
@@ -514,54 +516,13 @@ export function ScrollMorphHero() {
             asChild
             variant="outline"
             size="lg"
-            className="h-12 sm:h-13 rounded-full border-[var(--ikka-line)] bg-[var(--ikka-surface)]/80 hover:bg-[var(--ikka-surface)] text-[var(--ikka-ink)] font-semibold px-8 text-sm sm:text-base hover:border-[var(--ikka-accent)] transition-all duration-200"
+            className="h-11 sm:h-12 rounded-full border-[var(--ikka-line)] bg-[var(--ikka-surface)]/80 hover:bg-[var(--ikka-surface)] text-[var(--ikka-ink)] font-semibold px-7 text-xs sm:text-sm hover:border-[var(--ikka-accent)] transition-all duration-200"
           >
             <Link to="/contact">
-              Start a project <ArrowUpRight className="ml-1 w-4 h-4" />
+              Start a project <ArrowUpRight className="ml-1 w-3.5 h-3.5" />
             </Link>
           </Button>
         </div>
-      </div>
-
-      {/* ── Virtual Scroll Progress Rail ── */}
-      <div
-        className="absolute bottom-5 sm:bottom-8 inset-x-0 flex justify-center items-center gap-3 z-30 pointer-events-auto px-4"
-        aria-hidden="true"
-      >
-        <button
-          type="button"
-          onClick={() => setVirtualScroll(0)}
-          className={`text-[10px] font-mono uppercase tracking-wider transition-colors ${
-            morphValue < 0.5 ? "text-[var(--ikka-accent)] font-semibold" : "text-[var(--ikka-muted)] hover:text-[var(--ikka-ink)]"
-          }`}
-        >
-          Formation
-        </button>
-
-        <div
-          className="w-24 sm:w-36 h-1 rounded-full bg-[var(--ikka-line)] overflow-hidden cursor-pointer"
-          onClick={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            const clickX = e.clientX - rect.left;
-            const progress = Math.max(0, Math.min(1, clickX / rect.width));
-            setVirtualScroll(progress * MAX_SCROLL);
-          }}
-        >
-          <div
-            className="h-full bg-[var(--ikka-accent)] transition-all duration-150 rounded-full"
-            style={{ width: `${Math.round(morphValue * 100)}%` }}
-          />
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setVirtualScroll(MAX_SCROLL)}
-          className={`text-[10px] font-mono uppercase tracking-wider transition-colors ${
-            morphValue >= 0.5 ? "text-[var(--ikka-accent)] font-semibold" : "text-[var(--ikka-muted)] hover:text-[var(--ikka-ink)]"
-          }`}
-        >
-          Fanned Deck
-        </button>
       </div>
     </div>
   );

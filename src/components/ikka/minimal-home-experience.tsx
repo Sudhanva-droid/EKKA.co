@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,7 @@ export const ikkaGridItems: GridMotionItem[] = [
 
 export function MinimalHomeExperience() {
   const [isRevealed, setIsRevealed] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     try {
@@ -71,16 +72,17 @@ export function MinimalHomeExperience() {
         Skip card table experience and jump to page overview
       </a>
 
-      {/* ── 1. HERO SECTION: Full-Bleed Interactive ScrollMorphHero Deck ── */}
+      {/* ── 1. HERO SECTION: 240vh Scroll Track with Sticky Stage ── */}
       <section
         id="hero"
+        ref={heroRef}
         aria-label="Studio Overview"
-        className="relative w-full overflow-hidden"
+        className="relative w-full h-[240vh]"
       >
         {/* Ambient hero atmospheric illumination */}
         <div className="hero-glow pointer-events-none" aria-hidden="true" />
 
-        <ScrollMorphHero />
+        <ScrollMorphHero targetRef={heroRef} />
 
         {/* Page Overview Anchor for accessibility */}
         <div id="page-overview" tabIndex={-1} className="outline-none sr-only" />
