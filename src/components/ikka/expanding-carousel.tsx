@@ -40,18 +40,6 @@ export const defaultIKKASlides: CarouselSlide[] = [
     metricsPill: "20 Destinations · WhatsApp Lead Flow",
   },
   {
-    id: "under25-svu",
-    title: "Under25 SVU",
-    category: "Campus community · Viral social engine",
-    description:
-      "A campus creator community built through a steady stream of social media content, live events, and viral reels.",
-    image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Preview of Under25 SVU campus creator community",
-    link: "/work/under25-svu",
-    stats: "7.7M top reel views · 937+ followers",
-    metricsPill: "1.4M+ Organic Reach · 3,200+ Attendees",
-  },
-  {
     id: "nayak-labs",
     title: "Nayak Labs",
     category: "AI venture studio · Platform engineering",

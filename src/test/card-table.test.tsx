@@ -76,7 +76,7 @@ describe("MinimalHomeExperience (Minimal Signature Homepage)", () => {
       0,
     );
     expect(screen.getAllByText(/Specialty café · Interior storytelling/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Campus community · Viral social engine/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/AI venture studio · Platform engineering/i).length).toBeGreaterThan(0);
 
     // Caveat note from ikka-data
     expect(screen.getByText(new RegExp(projectFactsNote, "i"))).toBeInTheDocument();

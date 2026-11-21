@@ -94,7 +94,7 @@ describe("FounderHomeExperience (Framer Founder-Focused Studio Page)", () => {
     render(<ExpandingCarousel slides={defaultIKKASlides} />);
 
     expect(screen.getByRole("tab", { name: /Memora Vacations/i })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: /Under25 SVU/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Nayak Labs/i })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: /Kings Coffee Co\./i })).toBeInTheDocument();
   });
 
