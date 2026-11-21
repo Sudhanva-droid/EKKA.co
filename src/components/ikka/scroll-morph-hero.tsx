@@ -22,7 +22,7 @@ export const DECK_CARDS: DeckCard[] = [
     title: "Memora Vacations",
     category: "TRAVEL",
     slug: "memora-vacations",
-    image: "/brand/png/cards/Ikka_Card_Ace_of_Build.png",
+    image: "/brand/png/cards/Ikka_Card_Back.png",
     fallbackText: "Memora Vacations",
   },
   {
@@ -38,15 +38,14 @@ export const DECK_CARDS: DeckCard[] = [
     title: "Booking Engine",
     category: "TRAVEL",
     slug: "memora-vacations",
-    image: "/brand/png/cards/Ikka_Card_Ace_of_Build.png",
+    image: "/brand/png/cards/Ikka_Card_Back.png",
   },
   {
     id: 4,
     title: "Ace of Build",
     category: "FOUNDATION",
     slug: "memora-vacations",
-    image: "/brand/png/cards/Ikka_Card_Ace_of_Build.png",
-    isEmblem: true,
+    image: "/brand/png/cards/Ikka_Card_Back.png",
   },
 
   // ── 2. Under25 SVU (Content) ──
@@ -55,7 +54,7 @@ export const DECK_CARDS: DeckCard[] = [
     title: "Under25 SVU",
     category: "CONTENT",
     slug: "under25-svu",
-    image: "/brand/png/cards/Ikka_Card_King_of_Growth.png",
+    image: "/brand/png/cards/Ikka_Card_Back.png",
     fallbackText: "Under25 SVU",
   },
   {
@@ -63,7 +62,7 @@ export const DECK_CARDS: DeckCard[] = [
     title: "Campus Engine",
     category: "CONTENT",
     slug: "under25-svu",
-    image: "/brand/png/cards/Ikka_Card_King_of_Growth.png",
+    image: "/brand/png/cards/Ikka_Card_Back.png",
   },
   {
     id: 7,
@@ -77,8 +76,7 @@ export const DECK_CARDS: DeckCard[] = [
     title: "King of Growth",
     category: "VELOCITY",
     slug: "under25-svu",
-    image: "/brand/png/cards/Ikka_Card_King_of_Growth.png",
-    isEmblem: true,
+    image: "/brand/png/cards/Ikka_Card_Back.png",
   },
 
   // ── 3. Nayak Labs (Platforms) ──
@@ -87,7 +85,7 @@ export const DECK_CARDS: DeckCard[] = [
     title: "Nayak Labs",
     category: "PLATFORMS",
     slug: "nayak-labs",
-    image: "/brand/png/cards/Ikka_Card_Queen_of_Automation.png",
+    image: "/brand/png/cards/Ikka_Card_Back.png",
     fallbackText: "Nayak Labs",
   },
   {
@@ -95,7 +93,7 @@ export const DECK_CARDS: DeckCard[] = [
     title: "Autonomous Workflows",
     category: "PLATFORMS",
     slug: "nayak-labs",
-    image: "/brand/png/cards/Ikka_Card_Queen_of_Automation.png",
+    image: "/brand/png/cards/Ikka_Card_Back.png",
   },
   {
     id: 11,
@@ -109,8 +107,7 @@ export const DECK_CARDS: DeckCard[] = [
     title: "Queen of Automation",
     category: "INTELLIGENCE",
     slug: "nayak-labs",
-    image: "/brand/png/cards/Ikka_Card_Queen_of_Automation.png",
-    isEmblem: true,
+    image: "/brand/png/cards/Ikka_Card_Back.png",
   },
 
   // ── 4. Kings Coffee Co. (Hospitality) ──
@@ -119,28 +116,28 @@ export const DECK_CARDS: DeckCard[] = [
     title: "Arched Window Bar",
     category: "HOSPITALITY",
     slug: "kings-coffee-co",
-    image: "/projects/kings-coffee-co/IMG_8551.jpg",
+    image: "/brand/png/cards/Ikka_Card_Back.png",
   },
   {
     id: 14,
     title: "Main Dining Room",
     category: "HOSPITALITY",
     slug: "kings-coffee-co",
-    image: "/projects/kings-coffee-co/IMG_8550.jpg",
+    image: "/brand/png/cards/Ikka_Card_Back.png",
   },
   {
     id: 15,
     title: "Heritage Arches",
     category: "HOSPITALITY",
     slug: "kings-coffee-co",
-    image: "/projects/kings-coffee-co/IMG_8552(1).jpg",
+    image: "/brand/png/cards/Ikka_Card_Back.png",
   },
   {
     id: 16,
     title: "Signature Pairings",
     category: "HOSPITALITY",
     slug: "kings-coffee-co",
-    image: "/projects/kings-coffee-co/drinks_paired.jpg",
+    image: "/brand/png/cards/Ikka_Card_Back.png",
   },
 ];
 
@@ -259,15 +256,13 @@ function FlipCard({
           ) : (
             <div className="w-full h-full rounded-xl overflow-hidden relative bg-[var(--ikka-page)] flex items-center justify-center">
               <img
-                src={card.image}
+                src={card.image || "/brand/png/cards/Ikka_Card_Back.png"}
                 alt={card.title}
                 onError={() => setImageError(true)}
-                className={`w-full h-full ${
-                  card.isEmblem ? "object-contain p-2" : "object-cover"
-                }`}
+                className="w-full h-full object-cover"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-30" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-25 pointer-events-none" />
             </div>
           )}
         </div>
