@@ -183,10 +183,7 @@ function FlipCard({
   const cardWidth = isMobile ? 88 : CARD_WIDTH;
   const cardHeight = isMobile ? 124 : CARD_HEIGHT;
 
-  const ringBase = isDark ? 0.46 : 0.78;
-  const arcBase = isDark ? 0.90 : 0.95;
-  const baseOpacity = ringBase + (arcBase - ringBase) * morphValue;
-  const finalOpacity = opacity === 0 ? 0 : isHovered ? 1.0 : baseOpacity;
+  const finalOpacity = opacity === 0 ? 0 : 1.0;
 
   return (
     <motion.div
@@ -244,21 +241,21 @@ function FlipCard({
       >
         {/* ── FRONT FACE ── */}
         <div
-          className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden shadow-[0_14px_34px_-10px_rgba(20,20,19,0.22)] dark:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.65)] border border-black/15 dark:border-white/15 bg-[var(--ikka-surface)] flex flex-col items-center justify-center p-1.5"
+          className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden shadow-[0_14px_34px_-10px_rgba(0,0,0,0.45)] dark:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.65)] border border-black/25 dark:border-white/15 bg-[#141210] flex flex-col items-center justify-center p-1.5"
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
           }}
         >
           {imageError ? (
-            <div className="w-full h-full rounded-xl bg-gradient-to-br from-[var(--ikka-surface)] to-[var(--ikka-page)] flex flex-col items-center justify-center p-2 text-center border border-[var(--ikka-line)]">
+            <div className="w-full h-full rounded-xl bg-gradient-to-br from-[#1c1917] to-[#12100e] flex flex-col items-center justify-center p-2 text-center border border-white/10">
               <Spade className="w-5 h-5 text-[var(--ikka-accent)] mb-1.5" />
-              <span className="text-xs font-semibold text-[var(--ikka-ink)] line-clamp-1">
+              <span className="text-xs font-semibold text-white line-clamp-1">
                 {card.title}
               </span>
             </div>
           ) : (
-            <div className="w-full h-full rounded-xl overflow-hidden relative bg-[var(--ikka-page)] flex items-center justify-center">
+            <div className="w-full h-full rounded-xl overflow-hidden relative bg-[#141210] flex items-center justify-center">
               <img
                 src={card.image || "/brand/png/cards/Ikka_Card_Back.png"}
                 alt={card.title}
@@ -266,14 +263,14 @@ function FlipCard({
                 className="w-full h-full object-cover"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-25 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-20 pointer-events-none" />
             </div>
           )}
         </div>
 
         {/* ── BACK FACE (3D Flip) ── */}
         <div
-          className="absolute inset-0 w-full h-full rounded-2xl p-3 flex flex-col justify-between bg-[var(--ikka-surface)] border border-black/15 dark:border-white/15 text-[var(--ikka-ink)] shadow-[0_14px_34px_-10px_rgba(20,20,19,0.22)] dark:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.65)]"
+          className="absolute inset-0 w-full h-full rounded-2xl p-3 flex flex-col justify-between bg-[#141210] border border-black/25 dark:border-white/15 text-white shadow-[0_14px_34px_-10px_rgba(0,0,0,0.45)] dark:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.65)]"
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
@@ -284,12 +281,12 @@ function FlipCard({
             <span className="font-mono text-[9px] sm:text-[10px] tracking-wider text-[var(--ikka-accent)] font-semibold uppercase">
               {card.category}
             </span>
-            <Spade className="w-3 h-3 text-[var(--ikka-muted)]" />
+            <Spade className="w-3 h-3 text-white/40" />
           </div>
 
           <div className="my-auto text-left">
             <h4
-              className="text-xs sm:text-sm font-semibold text-[var(--ikka-ink)] line-clamp-2 leading-tight"
+              className="text-xs sm:text-sm font-semibold text-white line-clamp-2 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
               {card.title}
@@ -299,7 +296,7 @@ function FlipCard({
           <Link
             to="/work/$slug"
             params={{ slug: card.slug }}
-            className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-medium text-[var(--ikka-ink)] hover:text-[var(--ikka-accent)] transition-colors pt-1.5 border-t border-[var(--ikka-line)] group"
+            className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-medium text-white/90 hover:text-[var(--ikka-accent)] transition-colors pt-1.5 border-t border-white/15 group"
           >
             <span>View project</span>
             <ArrowUpRight className="w-2.5 h-2.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -332,7 +329,7 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
     offset: ["start start", "end end"],
   });
 
-  const exitFade = useTransform(scrollYProgress, [0.88, 1.0], [1, 0.15]);
+  const exitFade = useTransform(scrollYProgress, [0.88, 1.0], [1, 1]);
   const exitDrop = useTransform(scrollYProgress, [0.88, 1.0], [0, 24]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
@@ -556,7 +553,7 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
           pointerEvents: ringOpacity > 0.5 ? "auto" : "none",
         }}
       >
-        <div className="max-w-[460px] md:max-w-[540px] px-6 py-6 sm:py-8 rounded-3xl bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--ikka-page)_78%,transparent)_0%,transparent_68%)] flex flex-col items-center">
+        <div className="max-w-[460px] md:max-w-[540px] px-6 py-6 sm:py-8 rounded-3xl flex flex-col items-center">
           <h1
             className="text-3xl sm:text-4xl md:text-[3.35rem] font-normal tracking-[-0.03em] leading-[1.05] text-[var(--ikka-ink)] overflow-wrap-break-word"
             style={{ fontFamily: "var(--font-display)" }}

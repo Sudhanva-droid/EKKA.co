@@ -601,7 +601,7 @@ export function ExpandingCarousel({
               tabIndex={0}
               aria-expanded={isOpen}
               onClick={() => setActive(isOpen ? -1 : i)}
-              className={`relative w-full rounded-[22px] overflow-hidden bg-[var(--ikka-surface)] backdrop-blur-md border border-white/12 transition-[border-color,box-shadow,opacity] duration-300 shadow-md ${
+              className={`relative w-full rounded-[22px] overflow-hidden bg-[#141210] backdrop-blur-md border border-white/12 transition-[border-color,box-shadow,opacity] duration-300 shadow-md ${
                 isOpen
                   ? "border-[var(--ikka-accent)] shadow-xl"
                   : "border-white/12 opacity-90"
@@ -625,8 +625,8 @@ export function ExpandingCarousel({
 
               {/* Mobile Card Details (expanded when selected) */}
               {isOpen && (
-                <div className="p-5 flex flex-col gap-3 bg-[var(--ikka-surface)] border-t border-[var(--ikka-line)]">
-                  <p className="text-sm text-[var(--ikka-muted)] leading-relaxed font-light">
+                <div className="p-5 flex flex-col gap-3 bg-[#171513] border-t border-white/10 text-white">
+                  <p className="text-sm text-white/80 leading-relaxed font-light">
                     {slide.description}
                   </p>
                   {slide.stats && (
