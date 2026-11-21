@@ -4,11 +4,14 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { ReactLenis, useLenis } from "lenis/react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -173,15 +176,87 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function usePrefersReducedMotion() {
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return undefined;
+    let cleanup: (() => void) | undefined;
+    try {
+      const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      setReducedMotion(mediaQuery.matches);
+      const listener = (event: MediaQueryListEvent) => {
+        setReducedMotion(event.matches);
+      };
+      mediaQuery.addEventListener("change", listener);
+      cleanup = () => mediaQuery.removeEventListener("change", listener);
+    } catch {
+      // Fallback for older browsers
+    }
+    return cleanup;
+  }, []);
+
+  return reducedMotion;
+}
+
+function RouteScrollReset() {
+  const lenis = useLenis();
+  let pathname = "/";
+  try {
+    pathname = useRouterState({ select: (s) => s.location.pathname });
+  } catch {
+    try {
+      const loc = useLocation();
+      pathname = loc.pathname;
+    } catch {
+      if (typeof window !== "undefined") {
+        pathname = window.location.pathname;
+      }
+    }
+  }
+
+  useEffect(() => {
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true });
+    } else if (typeof window !== "undefined") {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, lenis]);
+
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const prefersReducedMotion = usePrefersReducedMotion();
 
-  return (
-    <QueryClientProvider client={queryClient}>
+  const content = (
+    <>
+      <RouteScrollReset />
       {/* Shared fixed full-viewport WebGL Grainient background mounted once globally */}
       <GlobalGrainientBackground />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+    </>
+  );
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      {prefersReducedMotion ? (
+        content
+      ) : (
+        <ReactLenis
+          root
+          options={{
+            lerp: 0.085,
+            duration: 1.15,
+            smoothWheel: true,
+            wheelMultiplier: 0.95,
+          }}
+        >
+          {content}
+        </ReactLenis>
+      )}
     </QueryClientProvider>
   );
 }

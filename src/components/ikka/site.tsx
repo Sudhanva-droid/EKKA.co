@@ -370,6 +370,7 @@ export function SiteHeader() {
         id="mobile-menu"
         className={`mobile-menu ${open ? "mobile-menu--open" : ""}`}
         aria-hidden={!open}
+        data-lenis-prevent
       >
         <div className="mobile-menu__top">
           <span>MENU</span>

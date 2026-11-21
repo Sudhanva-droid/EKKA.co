@@ -3,11 +3,30 @@
  * axes: light/grotesk-sans/warm · posture: Settled · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V5 · weakest: H, hero and sections recomposed to eliminate all dividing lines and infuse ekka logo directly into grainient shader */
 /* waive: 58 verbatim headline preserved from brief */
+@import "lenis/dist/lenis.css";
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 @import "./tokens.css";
 @import "./base.css" layer(base);
+
+/* Lenis smooth scrolling rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
 
 @custom-variant dark (&:is(.dark *));
 
