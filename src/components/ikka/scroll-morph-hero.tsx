@@ -136,9 +136,41 @@ export const DECK_CARDS: DeckCard[] = [
     slug: "kings-coffee-co",
     image: "/projects/kings-coffee-co/IMG_8550.jpg",
   },
+  {
+    id: 17,
+    title: "Artisan Brews",
+    category: "HOSPITALITY",
+    slug: "kings-coffee-co",
+    image: "/projects/kings-coffee-co/drinks_paired.jpg",
+  },
+  {
+    id: 18,
+    title: "Kannada Heritage",
+    category: "HOSPITALITY",
+    slug: "kings-coffee-co",
+    image: "/projects/kings-coffee-co/IMG_8552(1).jpg",
+  },
+  {
+    id: 19,
+    title: "Copper Identity",
+    category: "STUDIO",
+    slug: "kings-coffee-co",
+    image: "/brand/png/3d/Ikka_3D_spade_copper.png",
+    isEmblem: true,
+  },
+  {
+    id: 20,
+    title: "Signature Deck",
+    category: "STUDIO",
+    slug: "memora-vacations",
+    image: "/brand/png/cards/Ikka_Card_Back.png",
+    isEmblem: true,
+  },
 ];
 
-const TOTAL_CARDS = 16;
+const TOTAL_CARDS = 20;
+const CARD_WIDTH = 60;
+const CARD_HEIGHT = 85;
 
 interface FlipCardProps {
   card: DeckCard;
@@ -170,8 +202,8 @@ function FlipCard({
   const [isFlipped, setIsFlipped] = useState(false);
   const [imageError, setImageError] = useState(false);
 
-  const cardWidth = isMobile ? 50 : 64;
-  const cardHeight = isMobile ? 70 : 90;
+  const cardWidth = isMobile ? 50 : CARD_WIDTH;
+  const cardHeight = isMobile ? 70 : CARD_HEIGHT;
 
   return (
     <motion.div
@@ -302,6 +334,7 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
   const [isDealt, setIsDealt] = useState(false);
   const [introDone, setIntroDone] = useState(false);
   const [scrollYProgressVal, setScrollYProgressVal] = useState(0);
+  const [mouseX, setMouseX] = useState(0);
 
   const fallbackRef = useRef<HTMLDivElement>(null);
   const scrollTarget = targetRef || fallbackRef;
@@ -350,10 +383,33 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
     };
   }, []);
 
-  // Wide Circle Radius (Zero Text Overlap)
+  // Mouse horizontal parallax tracking on the fanned arc
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (fallbackRef.current) {
+      const rect = fallbackRef.current.getBoundingClientRect();
+      const norm = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 to 0.5
+      setMouseX(norm);
+    }
+  };
+
+  // 1. Wide Circle Ring Radius (Zero Text Overlap, scale = 1)
   const circleRadius = isMobile
     ? Math.min(containerSize.width * 0.38, 175)
-    : Math.min(Math.max(containerSize.width * 0.31, 310), containerSize.height * 0.41, 410);
+    : Math.min(Math.max(containerSize.width * 0.31, 315), containerSize.height * 0.42, 415);
+
+  // 2. Exact Original Bottom-Arc Scale & Arch Geometry
+  const baseRadius = Math.min(containerSize.width, containerSize.height * 1.5);
+  const arcRadius = baseRadius * (isMobile ? 1.4 : 1.1);
+  const arcApexY = containerSize.height * (isMobile ? 0.36 : 0.28);
+  const arcCenterY = arcApexY + arcRadius;
+  const spreadAngle = isMobile ? 100 : 130;
+  const startAngle = -90 - spreadAngle / 2;
+  const step = spreadAngle / (TOTAL_CARDS - 1);
+  const maxRotation = spreadAngle * 0.55;
+
+  // Scroll sweep through 0.40 -> 1.0
+  const sweepFactor = Math.min(1, Math.max(0, (scrollYProgressVal - 0.4) / 0.6));
+  const scrollRotation = (sweepFactor - 0.5) * maxRotation;
 
   // Scroll Morphing:
   // 0.0 -> 0.45: morphs from circle ring (0) into fanned bottom arc (1)
@@ -361,8 +417,8 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
     ? 1.0
     : Math.min(1, Math.max(0, scrollYProgressVal / 0.45));
 
-  // 0.45 -> 1.0: rotates/shuffles the fanned bottom arc
-  const shuffleProgress = Math.min(1, Math.max(0, (scrollYProgressVal - 0.45) / 0.55));
+  // Parallax active on fanned arc
+  const parallaxValue = mouseX * (isMobile ? 24 : 50) * morphValue;
 
   // Headings & CTA Opacity bindings:
   // Headline in circle ring fades out from 0.0 -> 0.25
@@ -382,43 +438,31 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
   return (
     <div
       ref={fallbackRef}
+      onMouseMove={handleMouseMove}
       className="sticky top-0 w-full h-[100svh] flex items-center justify-center overflow-hidden bg-transparent select-none"
       style={{ perspective: 1200 }}
       role="region"
       aria-label="Interactive Card Deck Hero"
     >
-      {/* ── 16-Card Morphing Stage ── */}
+      {/* ── 20-Card Morphing Stage ── */}
       <div className="absolute inset-0 pointer-events-auto">
         {DECK_CARDS.map((card, index) => {
-          // 1. Circle Ring geometry
-          const angle = (2 * Math.PI * index) / TOTAL_CARDS - Math.PI / 2;
-          const circleX = Math.cos(angle) * circleRadius;
-          const circleY = Math.sin(angle) * circleRadius * 0.88;
-          const circleRot = (angle * 180) / Math.PI + 90;
+          // A. Circle Ring geometry (scale: 1, distributed in 360 circle)
+          const circleAngle = (2 * Math.PI * index) / TOTAL_CARDS - Math.PI / 2;
+          const circleX = Math.cos(circleAngle) * circleRadius;
+          const circleY = Math.sin(circleAngle) * circleRadius * 0.88;
+          const circleRot = (circleAngle * 180) / Math.PI + 90;
           const circleScale = 1.0;
 
-          // 2. Fanned Bottom Arc geometry
-          const norm = (index - (TOTAL_CARDS - 1) / 2) / ((TOTAL_CARDS - 1) / 2); // -1 to 1
-          const arcWidth = isMobile
-            ? containerSize.width * 0.84
-            : Math.min(containerSize.width * 0.72, 780);
-          let arcX = norm * (arcWidth / 2);
+          // B. Fanned Bottom Arc geometry (1.8x scale on desktop, 1.4x on mobile)
+          const currentAngle = startAngle + index * step + scrollRotation;
+          const arcRad = (currentAngle * Math.PI) / 180;
+          const arcX = Math.cos(arcRad) * arcRadius + parallaxValue;
+          const arcY = Math.sin(arcRad) * arcRadius + arcCenterY;
+          const arcRot = currentAngle + 90;
+          const arcScale = isMobile ? 1.4 : 1.8;
 
-          const arcApexY = isMobile
-            ? containerSize.height * 0.16
-            : containerSize.height * 0.10;
-          const arcY = (1 - Math.cos((norm * Math.PI) / 3)) * 60 + arcApexY;
-
-          const spreadAngle = 22;
-          const maxRotation = spreadAngle * 0.42;
-          const boundedRotation =
-            Math.sin(norm * Math.PI + shuffleProgress * Math.PI) * maxRotation * shuffleProgress;
-          const arcRot = norm * spreadAngle + boundedRotation;
-          arcX += Math.sin(shuffleProgress * Math.PI + index * 0.2) * 8 * shuffleProgress;
-
-          const arcScale = isMobile ? 1.25 : 1.5;
-
-          // Interpolation based on morphValue
+          // Interpolation based on morphValue (Circle -> Arc)
           const targetX = circleX + (arcX - circleX) * morphValue;
           const targetY = circleY + (arcY - circleY) * morphValue;
           const targetRot = circleRot + (arcRot - circleRot) * morphValue;
@@ -430,7 +474,11 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
           const rot = isDealt ? targetRot : 0;
           const scale = isDealt ? targetScale : 0.4;
           const opacity = isDealt ? 1 : 0;
-          const zIndex = Math.round(10 + (morphValue > 0.5 ? 20 - Math.abs(norm * 8) : index));
+
+          const distFromApex = Math.abs(currentAngle - -90);
+          const zIndex = Math.round(
+            10 + (morphValue > 0.5 ? Math.max(1, 35 - Math.round(distFromApex * 0.3)) : index),
+          );
 
           return (
             <FlipCard

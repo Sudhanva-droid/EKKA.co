@@ -90,12 +90,12 @@ describe("MinimalHomeExperience (Minimal Signature Homepage)", () => {
   it("renders the interactive ScrollMorphHero deck and Selected-work expanding carousel", () => {
     render(<MinimalHomeExperience />);
 
-    // 1. Interactive 16-card ScrollMorphHero deck
+    // 1. Interactive 20-card ScrollMorphHero deck
     expect(
       screen.getByRole("region", { name: /interactive card deck hero/i }),
     ).toBeInTheDocument();
     const deckCards = screen.getAllByRole("article");
-    expect(deckCards.length).toBe(16);
+    expect(deckCards.length).toBe(20);
 
     // 2. Selected-Work Expanding Carousel (below hero)
     const portfolioTabs = screen.getAllByRole("tablist", { name: /selected ekka projects/i });
