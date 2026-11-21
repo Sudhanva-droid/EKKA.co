@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Clock, Mail, ShieldCheck, Sparkles, MessageSquare } from "lucide-react";
 import { SiteLayout } from "@/components/ikka/site";
 import { ContactForm } from "@/components/ikka/contact-form";
+import { EditorialReveal } from "@/components/ikka/editorial-reveal";
 
 type ContactSearch = {
   service?: string | undefined;
@@ -40,7 +41,8 @@ function ContactPage() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mb-16">
             <span className="eyebrow">START A PROJECT</span>
-            <h1
+            <EditorialReveal
+              as="h1"
               className="text-4xl sm:text-6xl font-normal tracking-[-0.025em] text-[var(--ikka-ink)] mb-6 overflow-wrap-break-word min-w-0"
               style={{ fontFamily: "var(--font-display)" }}
             >
@@ -48,7 +50,7 @@ function ContactPage() {
               <span className="font-editorial text-[1.08em] font-normal text-[var(--ikka-accent)]">
                 vision.
               </span>
-            </h1>
+            </EditorialReveal>
             <p className="text-lg text-[var(--ikka-muted)] leading-relaxed font-normal">
               Whether you need a high-performance web build, viral video production, a brand
               refresh, or paid campaign orchestration, tell us where you want to go.

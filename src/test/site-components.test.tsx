@@ -222,8 +222,8 @@ describe("SiteLayout and ACE Intro Sequence", () => {
     // 3. Next navigation
     fireEvent.click(nextBtn);
     expect(screen.getByText("02 / 04")).toBeInTheDocument();
-    expect(screen.getByText("HOSPITALITY")).toBeInTheDocument();
-    expect(screen.getByText("Dyu Art Cafe")).toBeInTheDocument();
+    expect(screen.getByText("CONTENT")).toBeInTheDocument();
+    expect(screen.getByText("Under25 SVU")).toBeInTheDocument();
 
     // 4. Previous navigation
     fireEvent.click(prevBtn);
@@ -234,7 +234,7 @@ describe("SiteLayout and ACE Intro Sequence", () => {
     const jumpToSlide3 = screen.getByLabelText(/jump to slide 3/i);
     fireEvent.click(jumpToSlide3);
     expect(screen.getByText("03 / 04")).toBeInTheDocument();
-    expect(screen.getByText("Cafe Here & Now")).toBeInTheDocument();
+    expect(screen.getByText("Nayak Labs")).toBeInTheDocument();
 
     // 6. Play button toggle
     fireEvent.click(playBtn);

@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef, useCallback } from "react";
 import { Link } from "@tanstack/react-router";
+import NumberFlow from "@number-flow/react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -11,8 +12,6 @@ import {
 } from "lucide-react";
 import { Spade } from "./site";
 import memoraCover from "@/assets/projects/memora.webp.asset.json";
-import dyuCover from "@/assets/projects/dyu-art-cafe.webp.asset.json";
-import cafeCover from "@/assets/projects/cafe-here-now.webp.asset.json";
 
 export interface CarouselSlide {
   id: string;
@@ -38,36 +37,37 @@ export const defaultIKKASlides: CarouselSlide[] = [
     stats: "20 destination pages · 4 service lines",
   },
   {
-    id: "dyu-art-cafe",
-    title: "Dyu Art Cafe",
-    category: "Café website · Koramangala",
+    id: "under25-svu",
+    title: "Under25 SVU",
+    category: "Campus community · Viral social engine",
     description:
-      "A flagship café website bringing the live menu, art gallery, Google rating, guest count, and directions together.",
-    image: dyuCover.url,
-    imageAlt: "Preview of the Dyu Art Cafe website",
-    link: "/work/dyu-art-cafe",
-    stats: "Menu with prices · Art gallery · Google rating",
-  },
-  {
-    id: "cafe-here-now",
-    title: "Cafe Here & Now",
-    category: "Literary café · HSR Layout",
-    description:
-      "A multi-page café website celebrating food, community, an on-site library, opening hours, and visit details.",
-    image: cafeCover.url,
-    imageAlt: "Preview of the Cafe Here & Now website",
-    link: "/work/cafe-here-and-now",
-    stats: "Story & library · Menu · Koramangala",
+      "A campus creator community built through a steady stream of social media content, live events, and viral reels.",
+    image: "/brand/png/cards/Ikka_Card_King_of_Growth.png",
+    imageAlt: "Preview of Under25 SVU campus creator community",
+    link: "/work/under25-svu",
+    stats: "7.7M top reel views · 937+ followers",
   },
   {
     id: "nayak-labs",
-    title: "Nayak Labs & Under25",
-    category: "Social Media · Reels",
+    title: "Nayak Labs",
+    category: "AI venture studio · Platform engineering",
     description:
-      "Strategic reel planning, shooting, editing, and community growth reaching millions of engaged viewers.",
-    imageAlt: "Editorial preview for social media and reels production",
-    link: "/work",
-    stats: "7.7M top reel views · Steady publishing",
+      "AI-native venture studio building intelligent platforms, automated systems, and high-fidelity technical storytelling.",
+    image: "/brand/png/cards/Ikka_Card_Queen_of_Automation.png",
+    imageAlt: "Preview of Nayak Labs platform",
+    link: "/work/nayak-labs",
+    stats: "AI platform engineering · 6K views/reel",
+  },
+  {
+    id: "kings-coffee-co",
+    title: "Kings Coffee Co.",
+    category: "Specialty café · Interior storytelling",
+    description:
+      "Specialty café brand identity, interior visual storytelling, digital menu architecture, and local discovery experience.",
+    image: "/projects/kings-coffee-co/IMG_8551.jpg",
+    imageAlt: "Preview of Kings Coffee Co. specialty café interior",
+    link: "/work/kings-coffee-co",
+    stats: "Signature crown wall · Arched timber bar · Heritage",
   },
 ];
 
@@ -207,9 +207,11 @@ export function ExpandingCarousel({
       {/* ── Sub-header Toolbar: Slide Navigation & Counter ── */}
       <div className="flex items-center justify-between mb-4 px-1">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-mono font-bold tracking-widest text-[var(--ikka-muted)]">
-            0{active + 1} / 0{total}
-          </span>
+          <div className="flex items-center gap-1 text-xs font-mono font-bold tracking-widest text-[var(--ikka-muted)]">
+            <NumberFlow value={active + 1} format={{ minimumIntegerDigits: 2 }} />
+            <span>/</span>
+            <span>0{total}</span>
+          </div>
           <span className="hidden sm:inline text-xs text-[var(--ikka-muted)] font-mono">
             — {slides[active]?.title}
           </span>

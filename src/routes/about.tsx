@@ -4,6 +4,7 @@ import { SiteLayout, Spade } from "@/components/ikka/site";
 import { Button } from "@/components/ui/button";
 import { FaqAccordion, defaultIKKAFaqs } from "@/components/ikka/faq-accordion";
 import { processSteps } from "@/lib/ikka-data";
+import { EditorialReveal } from "@/components/ikka/editorial-reveal";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -78,7 +79,8 @@ function AboutPage() {
               <Spade className="w-3.5 h-3.5" />
               <span>Studio manifesto & craft</span>
             </div>
-            <h1
+            <EditorialReveal
+              as="h1"
               className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-normal tracking-[-0.025em] text-[var(--ikka-ink)] leading-[1.08] mb-6 overflow-wrap-break-word min-w-0"
               style={{ fontFamily: "var(--font-display)" }}
             >
@@ -86,7 +88,7 @@ function AboutPage() {
               <span className="font-editorial text-[1.08em] font-normal text-[var(--ikka-accent)]">
                 care about craft.
               </span>
-            </h1>
+            </EditorialReveal>
             <p className="text-lg md:text-xl text-[var(--ikka-muted)] leading-relaxed max-w-2xl font-normal">
               ekka was founded on a simple observation: ambitious founders spend too much time
               managing bloated agencies and not enough time shipping standout work. We operate as

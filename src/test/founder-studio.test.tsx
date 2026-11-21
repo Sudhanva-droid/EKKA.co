@@ -94,8 +94,8 @@ describe("FounderHomeExperience (Framer Founder-Focused Studio Page)", () => {
     render(<ExpandingCarousel slides={defaultIKKASlides} />);
 
     expect(screen.getByRole("tab", { name: /Memora Vacations/i })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: /Dyu Art Cafe/i })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: /Cafe Here & Now/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Under25 SVU/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Kings Coffee Co\./i })).toBeInTheDocument();
   });
 
   it("renders the FaqAccordion with all 5 verified questions and interactive toggle", () => {

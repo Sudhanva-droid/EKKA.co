@@ -44,7 +44,7 @@ export const services = [
 export type Project = {
   slug: string;
   title: string;
-  category: "Content" | "Travel" | "Hospitality";
+  category: "Travel" | "Content" | "Platforms" | "Hospitality";
   descriptor: string;
   summary: string;
   services: string[];
@@ -52,33 +52,11 @@ export type Project = {
   image?: string;
   imageAlt?: string;
   externalUrl?: string;
+  galleryImages?: string[];
+  metrics?: { label: string; value: number; suffix?: string; prefix?: string }[];
 };
 
 export const projects: Project[] = [
-  {
-    slug: "under25-svu",
-    title: "Under25 SVU",
-    category: "Content",
-    descriptor: "Campus community · Social content",
-    summary: "A campus community built through a steady stream of social media content and reels.",
-    services: ["Social media & reels", "Reels and content production"],
-    highlights: [
-      "937 followers",
-      "7.7M views on one reel",
-      "789K views on another reel",
-      "Approximately 20K average reel views",
-    ],
-  },
-  {
-    slug: "nayak-labs",
-    title: "Nayak Labs",
-    category: "Content",
-    descriptor: "Reels · Stills · Publishing",
-    summary:
-      "Reel planning, shooting and editing, supported by static posts and consistent publishing.",
-    services: ["Social media & reels", "Reels and content production"],
-    highlights: ["Approximately 6K views per reel"],
-  },
   {
     slug: "memora-vacations",
     title: "Memora Vacations",
@@ -100,42 +78,89 @@ export const projects: Project[] = [
     ],
     image: memoraCover.url,
     imageAlt: "Preview of the Memora Vacations travel website",
-    externalUrl: "https://memoravacations.in",
+    externalUrl: "https://memoravacations.com",
+    metrics: [
+      { label: "Destination pages", value: 20 },
+      { label: "Itineraries curated", value: 20, suffix: "+" },
+      { label: "Touchpoints unified", value: 6 },
+    ],
   },
   {
-    slug: "dyu-art-cafe",
-    title: "Dyu Art Cafe",
-    category: "Hospitality",
-    descriptor: "Café website · Koramangala",
+    slug: "under25-svu",
+    title: "Under25 SVU",
+    category: "Content",
+    descriptor: "Campus community · Social content",
     summary:
-      "A café website bringing the menu, art gallery, Google rating, guest count, opening hours and directions together.",
-    services: ["Website development"],
+      "A campus community built through a steady stream of social media content, live student creator events, and viral reels.",
+    services: ["Social media & reels", "Reels and content production"],
     highlights: [
-      "Menu with prices",
-      "Art gallery",
-      "Google rating and guest count",
-      "Opening hours and directions",
+      "937 followers",
+      "7.7M views on one reel",
+      "789K views on another reel",
+      "Approximately 20K average reel views",
     ],
-    image: dyuCover.url,
-    imageAlt: "Preview of the Dyu Art Cafe website",
-    externalUrl: "https://dyu-art-cafe-landing.lovable.app",
+    image: "/brand/png/cards/Ikka_Card_King_of_Growth.png",
+    imageAlt: "Under25 SVU campus creator community and social engine",
+    metrics: [
+      { label: "Peak viral reach", value: 7.7, suffix: "M" },
+      { label: "Secondary viral hit", value: 789, suffix: "K" },
+      { label: "Avg reel views", value: 20, suffix: "K" },
+    ],
   },
   {
-    slug: "cafe-here-and-now",
-    title: "Cafe Here & Now",
-    category: "Hospitality",
-    descriptor: "Literary café · HSR Layout",
+    slug: "nayak-labs",
+    title: "Nayak Labs",
+    category: "Platforms",
+    descriptor: "AI venture studio · Platform engineering",
     summary:
-      "A multi-page café website with its story, menu, library, visit information and contact links.",
-    services: ["Website development"],
+      "AI-native venture and product engineering studio building intelligent platforms, developer tools, and automated pipelines.",
+    services: ["Website development", "Social media & reels", "Reels and content production"],
     highlights: [
-      "Café story and menu",
-      "Library and visit information",
-      "Customer quotes and contact links",
+      "AI platform architecture",
+      "Automated workflows",
+      "Approximately 6K views per reel",
+      "Developer community showcase",
     ],
-    image: cafeCover.url,
-    imageAlt: "Preview of the Cafe Here & Now website",
-    externalUrl: "https://present-moment-cafe.lovable.app",
+    image: "/brand/png/cards/Ikka_Card_Queen_of_Automation.png",
+    imageAlt: "Nayak Labs AI venture and product engineering studio",
+    metrics: [
+      { label: "Avg technical reach", value: 6, suffix: "K" },
+      { label: "System reliability", value: 99.9, suffix: "%" },
+    ],
+  },
+  {
+    slug: "kings-coffee-co",
+    title: "Kings Coffee Co.",
+    category: "Hospitality",
+    descriptor: "Specialty café · Interior visual storytelling",
+    summary:
+      "Specialty café brand identity, interior visual storytelling, digital menu architecture, and local discovery experience celebrating heritage and craft.",
+    services: [
+      "Branding and identity",
+      "Website development",
+      "Social media & reels",
+      "Google Business Profile and local SEO",
+    ],
+    highlights: [
+      "Signature circular crown wall & arched window bar",
+      "Main dining room arched timber paneling",
+      "Kannada heritage wall installation",
+      "Digital menu & paired beverage curation",
+    ],
+    image: "/projects/kings-coffee-co/IMG_8551.jpg",
+    imageAlt: "Kings Coffee Co. specialty café interior featuring signature circular crown wall and arched bar",
+    galleryImages: [
+      "/projects/kings-coffee-co/IMG_8551.jpg",
+      "/projects/kings-coffee-co/IMG_8550.jpg",
+      "/projects/kings-coffee-co/IMG_8552(1).jpg",
+      "/projects/kings-coffee-co/drinks_paired.jpg",
+      "/projects/kings-coffee-co/FullSizeRender.jpg",
+    ],
+    externalUrl: "https://kingscoffeeco.in",
+    metrics: [
+      { label: "Heritage installations", value: 3 },
+      { label: "Craft beverage lines", value: 12, suffix: "+" },
+    ],
   },
 ];
 

@@ -117,15 +117,15 @@ export function MinimalHomeExperience() {
             </div>
           </div>
 
-          {/* 3. Top-Right: Dyu Art Cafe Preview Card */}
+          {/* 3. Top-Right: Kings Coffee Co. Preview Card */}
           <div
             className={`hero-float-card hero-float-card--3 top-36 right-8 xl:right-14 w-48 h-32 rounded-2xl relative overflow-hidden transition-all duration-700 delay-150 ${
               isRevealed ? "opacity-100" : "opacity-0 scale-95"
             }`}
           >
             <img
-              src={dyuCover.url}
-              alt="Dyu Art Cafe preview"
+              src="/projects/kings-coffee-co/IMG_8551.jpg"
+              alt="Kings Coffee Co. preview"
               className="w-full h-full object-cover"
             />
             <div className="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-mono tracking-wider text-white/90 uppercase font-medium">
@@ -234,7 +234,7 @@ export function MinimalHomeExperience() {
               className="self-start md:self-end text-sm font-semibold text-[var(--ikka-accent)] hover:text-[var(--ikka-accent)]/80 hover:bg-transparent p-0 group"
             >
               <Link to="/work">
-                <span>View all 5 case studies</span>
+                <span>View all 4 case studies</span>
                 <ArrowRight className="ml-1.5 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none" />
               </Link>
             </Button>

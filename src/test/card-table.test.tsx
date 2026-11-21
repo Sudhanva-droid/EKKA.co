@@ -68,21 +68,21 @@ describe("MinimalHomeExperience (Minimal Signature Homepage)", () => {
 
     // Verify real case studies from ikka-data across carousels
     expect(screen.getAllByRole("heading", { name: "Memora Vacations" }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("heading", { name: "Dyu Art Cafe" }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("heading", { name: "Cafe Here & Now" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("heading", { name: "Kings Coffee Co." }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("heading", { name: "Under25 SVU" }).length).toBeGreaterThan(0);
 
     // Descriptors from ikka-data
     expect(screen.getAllByText(/Identity · Website · Digital marketing/i).length).toBeGreaterThan(
       0,
     );
-    expect(screen.getAllByText(/Café website · Koramangala/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Literary café · HSR Layout/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Specialty café · Interior storytelling/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Campus community · Viral social engine/i).length).toBeGreaterThan(0);
 
     // Caveat note from ikka-data
     expect(screen.getByText(new RegExp(projectFactsNote, "i"))).toBeInTheDocument();
 
     // View all case studies link to /work
-    const allWorkLink = screen.getByRole("link", { name: /view all 5 case studies/i });
+    const allWorkLink = screen.getByRole("link", { name: /view all 4 case studies/i });
     expect(allWorkLink).toBeInTheDocument();
     expect(allWorkLink).toHaveAttribute("href", "/work");
   });
@@ -93,7 +93,7 @@ describe("MinimalHomeExperience (Minimal Signature Homepage)", () => {
     // 1. Floating peripheral cards
     expect(screen.getByAltText(/Ace of Build card/i)).toBeInTheDocument();
     expect(screen.getByAltText(/Memora Vacations preview/i)).toBeInTheDocument();
-    expect(screen.getByAltText(/Dyu Art Cafe preview/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/Kings Coffee Co. preview/i)).toBeInTheDocument();
     expect(screen.getByAltText(/3D Copper Spade emblem/i)).toBeInTheDocument();
 
     // 2. Selected-Work Expanding Carousel (below hero)

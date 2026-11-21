@@ -28,6 +28,17 @@ html.lenis body {
   overflow: hidden;
 }
 
+/* Editorial Line Mask Typography Reveal */
+.editorial-line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.editorial-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*

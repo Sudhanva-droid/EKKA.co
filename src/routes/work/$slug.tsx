@@ -1,4 +1,5 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import NumberFlow from "@number-flow/react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -170,6 +171,27 @@ function CaseStudyPage() {
                 </div>
               )}
 
+              {/* Key Metric Counters (NumberFlow Mechanical Transitions) */}
+              {project.metrics && project.metrics.length > 0 && (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                  {project.metrics.map((metric) => (
+                    <div
+                      key={metric.label}
+                      className="p-5 sm:p-6 rounded-2xl bg-[var(--ikka-surface)] border border-[var(--ikka-line)] shadow-xs flex flex-col justify-between"
+                    >
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ikka-muted)] block mb-2 font-semibold">
+                        {metric.label}
+                      </span>
+                      <div className="text-3xl sm:text-4xl font-extrabold text-[var(--ikka-accent)] flex items-baseline gap-0.5 tracking-tight">
+                        {metric.prefix && <span>{metric.prefix}</span>}
+                        <NumberFlow value={metric.value} />
+                        {metric.suffix && <span>{metric.suffix}</span>}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               {/* Key Outcomes & Highlights Card */}
               <div className="ikka-card bg-[var(--ikka-surface)] p-8 sm:p-10 rounded-2xl border border-[var(--ikka-line)] shadow-sm">
                 <h2 className="text-xl font-extrabold text-[var(--ikka-ink)] mb-6 flex items-center gap-2.5">
@@ -185,6 +207,36 @@ function CaseStudyPage() {
                   ))}
                 </ul>
               </div>
+
+              {/* Multi-Image Gallery Showcase */}
+              {project.galleryImages && project.galleryImages.length > 0 && (
+                <div className="space-y-6 pt-4">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-[var(--ikka-brass)]" />
+                    <h2 className="text-xl font-extrabold text-[var(--ikka-ink)]">
+                      Interior &amp; Visual Storytelling Gallery
+                    </h2>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {project.galleryImages.map((img, i) => (
+                      <div
+                        key={img + i}
+                        className={`rounded-2xl overflow-hidden border border-[var(--ikka-line)] bg-[var(--ikka-surface)] shadow-md group ${
+                          i === 0 ? "sm:col-span-2 aspect-[16/10]" : "aspect-[4/3]"
+                        }`}
+                      >
+                        <img
+                          src={img}
+                          alt={`${project.title} photographic detail ${i + 1}`}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="p-4 rounded-xl bg-[var(--ikka-surface-muted)] border border-[var(--ikka-line)] text-xs text-[var(--ikka-muted)] italic">
                 * {projectFactsNote}

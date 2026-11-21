@@ -4,6 +4,7 @@ import { ArrowRight, Film, Image as ImageIcon, Sparkles } from "lucide-react";
 import { SiteLayout, Spade } from "@/components/ikka/site";
 import { Button } from "@/components/ui/button";
 import { services, reelStyles, staticStyles } from "@/lib/ikka-data";
+import { EditorialReveal } from "@/components/ikka/editorial-reveal";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -131,7 +132,8 @@ function ServicesPage() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mb-16">
             <span className="eyebrow">CAPABILITIES</span>
-            <h1
+            <EditorialReveal
+              as="h1"
               className="text-4xl md:text-6xl font-normal tracking-[-0.025em] text-[var(--ikka-ink)] mb-6 overflow-wrap-break-word min-w-0"
               style={{ fontFamily: "var(--font-display)" }}
             >
@@ -139,7 +141,7 @@ function ServicesPage() {
               <span className="font-editorial text-[1.08em] font-normal text-[var(--ikka-accent)]">
                 customer conversion.
               </span>
-            </h1>
+            </EditorialReveal>
             <p className="text-lg text-[var(--ikka-muted)] leading-relaxed font-normal">
               Whether launching a new hospitality venue, scaling a travel agency, or establishing
               consistent campus buzz, we bring technical rigor and creative flair to every output.

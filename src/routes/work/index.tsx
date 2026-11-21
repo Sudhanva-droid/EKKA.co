@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Play, Sparkles } from "lucide-react";
+import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { SiteLayout, Spade } from "@/components/ikka/site";
 import { GridMotion } from "@/components/ikka/grid-motion";
 import { ikkaGridItems } from "@/components/ikka/minimal-home-experience";
 import { projects, projectFactsNote, type Project } from "@/lib/ikka-data";
+import { EditorialReveal } from "@/components/ikka/editorial-reveal";
 import memoraCover from "@/assets/projects/memora.webp.asset.json";
-import dyuCover from "@/assets/projects/dyu-art-cafe.webp.asset.json";
-import cafeCover from "@/assets/projects/cafe-here-now.webp.asset.json";
 
 export const Route = createFileRoute("/work/")({
   head: () => ({
@@ -31,10 +31,9 @@ export const Route = createFileRoute("/work/")({
 
 const PROJECT_BRAND_FALLBACKS: Record<string, string> = {
   "memora-vacations": "/brand/png/cards/Ikka_Card_Ace_of_Build.png",
-  "dyu-art-cafe": "/brand/png/cards/Ikka_Card_King_of_Growth.png",
-  "cafe-here-and-now": "/brand/png/cards/Ikka_Card_Queen_of_Automation.png",
-  "nayak-labs": "/brand/png/3d/Ikka_3D_spade_copper.png",
-  "under25-universe": "/brand/png/cards/Ikka_Card_Back.png",
+  "under25-svu": "/brand/png/cards/Ikka_Card_King_of_Growth.png",
+  "nayak-labs": "/brand/png/cards/Ikka_Card_Queen_of_Automation.png",
+  "kings-coffee-co": "/brand/png/3d/Ikka_3D_spade_copper.png",
 };
 
 const FLOATING_PREVIEWS = [
@@ -47,27 +46,27 @@ const FLOATING_PREVIEWS = [
     placement: "top-6 left-2 xl:left-8 -rotate-3",
   },
   {
-    slug: "dyu-art-cafe",
-    title: "Dyu Art Cafe",
-    discipline: "HOSPITALITY",
-    subtitle: "Digital Flagship & Menu",
-    image: dyuCover.url,
+    slug: "under25-svu",
+    title: "Under25 SVU",
+    discipline: "CAMPUS COMMUNITY",
+    subtitle: "7.7M+ Organic Viral Views",
+    image: "/brand/png/cards/Ikka_Card_King_of_Growth.png",
     placement: "bottom-4 left-6 xl:left-12 rotate-2",
   },
   {
-    slug: "cafe-here-and-now",
-    title: "Cafe Here & Now",
-    discipline: "LITERARY CAFE",
-    subtitle: "Story & Cultural Hub",
-    image: cafeCover.url,
+    slug: "nayak-labs",
+    title: "Nayak Labs",
+    discipline: "AI VENTURE STUDIO",
+    subtitle: "Platform & Tool Engineering",
+    image: "/brand/png/cards/Ikka_Card_Queen_of_Automation.png",
     placement: "top-8 right-2 xl:right-8 rotate-3",
   },
   {
-    slug: "under25-svu",
-    title: "Under25 SVU",
-    discipline: "CREATIVE & COMMUNITY",
-    subtitle: "1.8M+ Organic Views",
-    image: "/brand/png/cards/Ikka_Card_Back.png",
+    slug: "kings-coffee-co",
+    title: "Kings Coffee Co.",
+    discipline: "HOSPITALITY",
+    subtitle: "Specialty Café & Heritage",
+    image: "/projects/kings-coffee-co/IMG_8551.jpg",
     placement: "bottom-6 right-6 xl:right-12 -rotate-2",
   },
 ];
@@ -117,8 +116,12 @@ function ProjectCardVisual({ project, isFirst }: { project: Project; isFirst: bo
 
 function WorkPage() {
   const [filter, setFilter] = useState<string>("All");
+  const [gridRef] = useAutoAnimate<HTMLDivElement>({
+    duration: 320,
+    easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+  });
 
-  const categories = ["All", "Hospitality", "Travel", "Content"] as const;
+  const categories = ["All", "Travel", "Content", "Platforms", "Hospitality"] as const;
 
   const filtered =
     filter === "All"
@@ -171,7 +174,8 @@ function WorkPage() {
             <span>Selected work & proof of craft</span>
           </div>
 
-          <h1
+          <EditorialReveal
+            as="h1"
             className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-normal tracking-[-0.025em] text-[var(--ikka-ink)] mb-5 leading-[1.08] overflow-wrap-break-word min-w-0"
             style={{ fontFamily: "var(--font-display)" }}
           >
@@ -179,7 +183,7 @@ function WorkPage() {
             <span className="font-editorial text-[1.08em] font-normal text-[var(--ikka-accent)]">
               standout brands.
             </span>
-          </h1>
+          </EditorialReveal>
 
           <p className="text-base sm:text-lg md:text-xl text-[var(--ikka-muted)] leading-relaxed max-w-2xl mx-auto mb-10 font-normal">
             We partner directly with ambitious founders to engineer high-converting digital platforms,
@@ -230,7 +234,7 @@ function WorkPage() {
       {/* ── 3. High-Contrast Case Study Grid ── */}
       <section className="pb-24 md:pb-32">
         <div className="max-w-6xl mx-auto px-6 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+          <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
             {filtered.map((project: Project, idx: number) => (
               <article
                 key={project.slug}

@@ -11,21 +11,20 @@ import {
 } from "@/lib/ikka-data";
 
 describe("IKKA portfolio data integrity", () => {
-  it("contains all 5 supplied case studies with valid properties", () => {
-    expect(projects).toHaveLength(5);
+  it("contains all 4 supplied case studies with valid properties", () => {
+    expect(projects).toHaveLength(4);
 
     const slugs = projects.map((p) => p.slug);
     expect(slugs).toEqual([
+      "memora-vacations",
       "under25-svu",
       "nayak-labs",
-      "memora-vacations",
-      "dyu-art-cafe",
-      "cafe-here-and-now",
+      "kings-coffee-co",
     ]);
 
     projects.forEach((project) => {
       expect(project.title).toBeTruthy();
-      expect(project.category).toMatch(/^(Content|Travel|Hospitality)$/);
+      expect(project.category).toMatch(/^(Content|Travel|Platforms|Hospitality)$/);
       expect(project.summary.length).toBeGreaterThan(10);
       expect(project.highlights.length).toBeGreaterThan(0);
       expect(project.services.length).toBeGreaterThan(0);
