@@ -117,8 +117,8 @@ export const DECK_CARDS: DeckCard[] = [
 ];
 
 const TOTAL_CARDS = 12;
-const CARD_WIDTH = 128;
-const CARD_HEIGHT = 180;
+const CARD_WIDTH = 132;
+const CARD_HEIGHT = 186;
 
 interface FlipCardProps {
   card: DeckCard;
@@ -153,10 +153,10 @@ function FlipCard({
   const [isHovered, setIsHovered] = useState(false);
   const [imageError, setImageError] = useState(false);
 
-  const cardWidth = isMobile ? 86 : CARD_WIDTH;
-  const cardHeight = isMobile ? 122 : CARD_HEIGHT;
+  const cardWidth = isMobile ? 84 : CARD_WIDTH;
+  const cardHeight = isMobile ? 118 : CARD_HEIGHT;
 
-  const baseOpacity = 0.36 + (0.85 - 0.36) * morphValue;
+  const baseOpacity = 0.34 + (0.48 - 0.34) * morphValue;
   const finalOpacity = opacity === 0 ? 0 : isHovered ? 1.0 : baseOpacity;
 
   return (
@@ -352,47 +352,35 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
     }
   };
 
-  // 1. Wide Background Ring Radius (Zero Text Overlap, scale = 1)
-  const circleRadius = isMobile
-    ? Math.min(containerSize.width * 0.44, 230)
-    : Math.min(Math.max(containerSize.width * 0.40, 440), containerSize.height * 0.46, 560);
-  const circleCenterOffsetY = isMobile ? 12 : 18;
+  // 1. Edge-Hugging Elliptical Perimeter Frame
+  const radiusX = isMobile
+    ? containerSize.width * 0.44
+    : Math.max(containerSize.width * 0.45, 520);
+  const radiusY = isMobile
+    ? containerSize.height * 0.40
+    : Math.max(containerSize.height * 0.43, 360);
 
-  // 2. Exact Original Bottom-Arc Scale & Arch Geometry
-  const baseRadius = Math.min(containerSize.width, containerSize.height * 1.5);
-  const arcRadius = baseRadius * (isMobile ? 1.4 : 1.1);
-  const arcApexY = containerSize.height * (isMobile ? 0.22 : 0.18);
-  const arcCenterY = arcApexY + arcRadius;
-  const spreadAngle = isMobile ? 95 : 115;
-  const startAngle = -90 - spreadAngle / 2;
-  const step = spreadAngle / (TOTAL_CARDS - 1);
-  const maxRotation = spreadAngle * 0.45;
-
-  // Scroll sweep through 0.40 -> 1.0
-  const sweepFactor = Math.min(1, Math.max(0, (scrollYProgressVal - 0.4) / 0.6));
-  const scrollRotation = (sweepFactor - 0.5) * maxRotation;
-
-  // Scroll Morphing:
-  // 0.0 -> 0.45: morphs from circle ring (0) into fanned bottom arc (1)
+  // Scroll Morphing (0.0 -> 0.65: parts smoothly into side columns)
   const morphValue = reducedMotion
     ? 1.0
-    : Math.min(1, Math.max(0, scrollYProgressVal / 0.45));
+    : Math.min(1, Math.max(0, scrollYProgressVal / 0.65));
 
-  // Parallax active on fanned arc
-  const parallaxValue = mouseX * (isMobile ? 24 : 50) * morphValue;
+  // Parallax active on side columns
+  const parallaxValue = mouseX * (isMobile ? 12 : 24) * morphValue;
 
-  // Headings & CTA Opacity bindings:
-  // Headline in circle ring fades out from 0.0 -> 0.25
-  const ringOpacity = Math.max(0, 1 - scrollYProgressVal / 0.25);
-  const ringScale = 1 - scrollYProgressVal * 0.12;
-
-  // Fanned-arc sub-hero fades in from 0.35 -> 0.55
-  const subHeroOpacity = Math.min(1, Math.max(0, (scrollYProgressVal - 0.35) / 0.2));
+  // Center Headline Opacity: fades out cleanly as scroll begins (0.0 -> 0.35)
+  const ringOpacity = Math.max(0, 1 - scrollYProgressVal / 0.35);
+  const ringScale = 1 - scrollYProgressVal * 0.08;
 
   // Smooth scroll down trigger for the "Scroll to explore" cue
   const handleScrollCue = () => {
     if (typeof window !== "undefined") {
-      window.scrollBy({ top: window.innerHeight * 1.1, behavior: "smooth" });
+      const el = document.getElementById("selected-work");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.scrollBy({ top: window.innerHeight, behavior: "smooth" });
+      }
     }
   };
 
@@ -405,33 +393,37 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
       role="region"
       aria-label="Interactive Card Deck Hero"
     >
-      {/* ── 12-Card Morphing Stage (Layered softly in background at z-0) ── */}
-      <div
-        className={`absolute inset-0 z-0 transition-opacity duration-300 ${
-          morphValue > 0.7 ? "pointer-events-auto" : "pointer-events-none"
-        }`}
-      >
+      {/* ── 12-Card Morphing Stage (Layered strictly in background at z-0, pointer-events-none) ── */}
+      <div className="absolute inset-0 pointer-events-none z-0">
         {DECK_CARDS.map((card, index) => {
-          // A. Circle Ring geometry (scale: 1, distributed evenly in 360 circle)
-          const circleAngle = (2 * Math.PI * index) / TOTAL_CARDS - Math.PI / 2;
-          const circleX = Math.cos(circleAngle) * circleRadius;
-          const circleY = Math.sin(circleAngle) * circleRadius * 0.88 + circleCenterOffsetY;
-          const circleRot = (circleAngle * 180) / Math.PI + 90;
-          const circleScale = 1.0;
+          // A. Elliptical Edge Perimeter Frame (morphValue = 0)
+          const rad = (2 * Math.PI * index) / TOTAL_CARDS - Math.PI / 2;
+          const ellipseX = Math.cos(rad) * radiusX;
+          const ellipseY = Math.sin(rad) * radiusY + 14;
+          const ellipseRot =
+            Math.atan2(Math.sin(rad) * radiusY, Math.cos(rad) * radiusX) * (180 / Math.PI) + 90;
+          const ellipseScale = 1.0;
 
-          // B. Fanned Bottom Arc geometry (1.55x scale on desktop, 1.2x on mobile)
-          const currentAngle = startAngle + index * step + scrollRotation;
-          const arcRad = (currentAngle * Math.PI) / 180;
-          const arcX = Math.cos(arcRad) * arcRadius + parallaxValue;
-          const arcY = Math.sin(arcRad) * arcRadius + arcCenterY;
-          const arcRot = currentAngle + 90;
-          const arcScale = isMobile ? 1.2 : 1.55;
+          // B. Balanced Left/Right Vertical Side Rails (morphValue = 1)
+          const isLeft = index >= 6;
+          const railIndex = isLeft ? 11 - index : index; // 0..5 for each side, ordered top to bottom
+          const sideX = (isLeft ? -1 : 1) * (containerSize.width * 0.46) + (isLeft ? -parallaxValue : parallaxValue);
+          const railStartY = containerSize.height * (isMobile ? -0.30 : -0.35);
+          const railSpacing = isMobile ? containerSize.height * 0.14 : containerSize.height * 0.15;
+          const sideY = railStartY + railIndex * railSpacing + 14;
+          const sideRot = isLeft ? -4 : 4;
+          const sideScale = isMobile ? 0.95 : 1.05;
 
-          // Interpolation based on morphValue (Circle -> Arc)
-          const targetX = circleX + (arcX - circleX) * morphValue;
-          const targetY = circleY + (arcY - circleY) * morphValue;
-          const targetRot = circleRot + (arcRot - circleRot) * morphValue;
-          const targetScale = circleScale + (arcScale - circleScale) * morphValue;
+          // Shortest-path angle interpolation to prevent 360-degree rotation flips
+          let diffRot = (sideRot - ellipseRot) % 360;
+          if (diffRot > 180) diffRot -= 360;
+          if (diffRot < -180) diffRot += 360;
+          const targetRot = ellipseRot + diffRot * morphValue;
+
+          // Interpolation based on morphValue (Ellipse -> Side Rails)
+          const targetX = ellipseX + (sideX - ellipseX) * morphValue;
+          const targetY = ellipseY + (sideY - ellipseY) * morphValue;
+          const targetScale = ellipseScale + (sideScale - ellipseScale) * morphValue;
 
           // Initial pre-deal state: stacked tightly at center
           const x = isDealt ? targetX : 0;
@@ -440,10 +432,7 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
           const scale = isDealt ? targetScale : 0.4;
           const opacity = isDealt ? 1 : 0;
 
-          const distFromApex = Math.abs(currentAngle - -90);
-          const zIndex = Math.round(
-            10 + (morphValue > 0.5 ? Math.max(1, 25 - Math.round(distFromApex * 0.3)) : index),
-          );
+          const zIndex = Math.round(10 + (isLeft ? railIndex : (5 - railIndex)));
 
           return (
             <FlipCard
@@ -465,12 +454,12 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
         })}
       </div>
 
-      {/* ── State 1: Wide Circle Ring Center Headline (max-w-[460px] md:max-w-[540px] px-4, z-20) ── */}
+      {/* ── Center Headline (max-w-[460px] md:max-w-[540px] px-4, z-20) ── */}
       <div
         className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 z-20 pointer-events-none transition-transform duration-300 ease-out"
         style={{
           opacity: ringOpacity,
-          transform: `translateY(${circleCenterOffsetY + scrollYProgressVal * -40}px) scale(${ringScale})`,
+          transform: `translateY(${scrollYProgressVal * -40}px) scale(${ringScale})`,
           pointerEvents: ringOpacity > 0.5 ? "auto" : "none",
         }}
       >
@@ -518,54 +507,6 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
             <span>Scroll to explore</span>
             <ArrowDown className="w-3 h-3 animate-bounce text-[var(--ikka-accent)]" />
           </button>
-        </div>
-      </div>
-
-      {/* ── State 2: Fanned Arc Sub-Hero & Dual CTAs (Visible as morphValue -> 1, z-20) ── */}
-      <div
-        className="absolute inset-x-0 top-[16%] md:top-[18%] flex flex-col items-center justify-center text-center px-4 sm:px-6 z-20 transition-all duration-300 ease-out"
-        style={{
-          opacity: subHeroOpacity,
-          transform: `translateY(${(1 - morphValue) * 20}px)`,
-          pointerEvents: subHeroOpacity > 0.6 ? "auto" : "none",
-        }}
-      >
-        <div className="text-xs sm:text-sm font-mono tracking-widest text-[var(--ikka-accent)] uppercase mb-2 font-medium">
-          Shipped platforms &amp; standout brands.
-        </div>
-
-        <h2
-          className="text-2xl sm:text-3xl md:text-4xl font-normal tracking-[-0.03em] leading-[1.12] text-[var(--ikka-ink)] max-w-2xl overflow-wrap-break-word"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          Partnering with ambitious founders to engineer high-performance platforms and enduring identities.
-        </h2>
-
-        <p className="max-w-xl mx-auto text-xs sm:text-sm text-[var(--ikka-muted)] leading-relaxed mt-3 mb-6">
-          A technology, digital, and creative studio partnering with ambitious founders and legacy operators to craft exceptional digital experiences.
-        </p>
-
-        <div className="flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
-          <Button
-            asChild
-            size="lg"
-            className="h-11 sm:h-12 rounded-full bg-[var(--ikka-accent)] text-[var(--ikka-accent-contrast)] hover:bg-[var(--ikka-accent)]/90 font-semibold px-7 text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-200"
-          >
-            <a href="#selected-work">
-              Explore our work <ArrowDown className="ml-1 w-3.5 h-3.5" />
-            </a>
-          </Button>
-
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="h-11 sm:h-12 rounded-full border-[var(--ikka-line)] bg-[var(--ikka-surface)]/80 hover:bg-[var(--ikka-surface)] text-[var(--ikka-ink)] font-semibold px-7 text-xs sm:text-sm hover:border-[var(--ikka-accent)] transition-all duration-200"
-          >
-            <Link to="/contact">
-              Start a project <ArrowUpRight className="ml-1 w-3.5 h-3.5" />
-            </Link>
-          </Button>
         </div>
       </div>
     </div>
