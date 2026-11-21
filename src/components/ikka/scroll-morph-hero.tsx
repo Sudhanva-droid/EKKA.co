@@ -117,8 +117,8 @@ export const DECK_CARDS: DeckCard[] = [
 ];
 
 const TOTAL_CARDS = 12;
-const CARD_WIDTH = 64;
-const CARD_HEIGHT = 92;
+const CARD_WIDTH = 128;
+const CARD_HEIGHT = 180;
 
 interface FlipCardProps {
   card: DeckCard;
@@ -153,10 +153,10 @@ function FlipCard({
   const [isHovered, setIsHovered] = useState(false);
   const [imageError, setImageError] = useState(false);
 
-  const cardWidth = isMobile ? 48 : CARD_WIDTH;
-  const cardHeight = isMobile ? 68 : CARD_HEIGHT;
+  const cardWidth = isMobile ? 86 : CARD_WIDTH;
+  const cardHeight = isMobile ? 122 : CARD_HEIGHT;
 
-  const baseOpacity = 0.58 + (0.78 - 0.58) * morphValue;
+  const baseOpacity = 0.36 + (0.85 - 0.36) * morphValue;
   const finalOpacity = opacity === 0 ? 0 : isHovered ? 1.0 : baseOpacity;
 
   return (
@@ -215,27 +215,27 @@ function FlipCard({
       >
         {/* ── FRONT FACE ── */}
         <div
-          className="absolute inset-0 w-full h-full rounded-xl overflow-hidden shadow-md border border-[var(--ikka-line)] bg-[var(--ikka-surface)] flex flex-col items-center justify-center p-1"
+          className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden shadow-lg border border-[var(--ikka-line)] bg-[var(--ikka-surface)] flex flex-col items-center justify-center p-1.5"
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
           }}
         >
           {imageError ? (
-            <div className="w-full h-full rounded-lg bg-gradient-to-br from-[var(--ikka-surface)] to-[var(--ikka-page)] flex flex-col items-center justify-center p-1 text-center border border-[var(--ikka-line)]">
-              <Spade className="w-4 h-4 text-[var(--ikka-accent)] mb-1" />
-              <span className="text-[8px] font-semibold text-[var(--ikka-ink)] line-clamp-1">
+            <div className="w-full h-full rounded-xl bg-gradient-to-br from-[var(--ikka-surface)] to-[var(--ikka-page)] flex flex-col items-center justify-center p-2 text-center border border-[var(--ikka-line)]">
+              <Spade className="w-5 h-5 text-[var(--ikka-accent)] mb-1.5" />
+              <span className="text-xs font-semibold text-[var(--ikka-ink)] line-clamp-1">
                 {card.title}
               </span>
             </div>
           ) : (
-            <div className="w-full h-full rounded-lg overflow-hidden relative bg-[var(--ikka-page)] flex items-center justify-center">
+            <div className="w-full h-full rounded-xl overflow-hidden relative bg-[var(--ikka-page)] flex items-center justify-center">
               <img
                 src={card.image}
                 alt={card.title}
                 onError={() => setImageError(true)}
                 className={`w-full h-full ${
-                  card.isEmblem ? "object-contain p-1.5" : "object-cover"
+                  card.isEmblem ? "object-contain p-2" : "object-cover"
                 }`}
                 loading="lazy"
               />
@@ -246,7 +246,7 @@ function FlipCard({
 
         {/* ── BACK FACE (3D Flip) ── */}
         <div
-          className="absolute inset-0 w-full h-full rounded-xl p-2 flex flex-col justify-between bg-[var(--ikka-surface)] border border-[var(--ikka-line-strong)] text-[var(--ikka-ink)] shadow-xl"
+          className="absolute inset-0 w-full h-full rounded-2xl p-3 flex flex-col justify-between bg-[var(--ikka-surface)] border border-[var(--ikka-line-strong)] text-[var(--ikka-ink)] shadow-xl"
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
@@ -254,15 +254,15 @@ function FlipCard({
           }}
         >
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[7px] tracking-wider text-[var(--ikka-accent)] font-semibold uppercase">
+            <span className="font-mono text-[9px] sm:text-[10px] tracking-wider text-[var(--ikka-accent)] font-semibold uppercase">
               {card.category}
             </span>
-            <Spade className="w-2.5 h-2.5 text-[var(--ikka-muted)]" />
+            <Spade className="w-3 h-3 text-[var(--ikka-muted)]" />
           </div>
 
           <div className="my-auto text-left">
             <h4
-              className="text-[9px] font-semibold text-[var(--ikka-ink)] line-clamp-1 leading-tight"
+              className="text-xs sm:text-sm font-semibold text-[var(--ikka-ink)] line-clamp-2 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
               {card.title}
@@ -272,10 +272,10 @@ function FlipCard({
           <Link
             to="/work/$slug"
             params={{ slug: card.slug }}
-            className="inline-flex items-center gap-0.5 text-[7px] font-medium text-[var(--ikka-ink)] hover:text-[var(--ikka-accent)] transition-colors pt-1 border-t border-[var(--ikka-line)] group"
+            className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-medium text-[var(--ikka-ink)] hover:text-[var(--ikka-accent)] transition-colors pt-1.5 border-t border-[var(--ikka-line)] group"
           >
-            <span>View</span>
-            <ArrowUpRight className="w-2 h-2 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <span>View project</span>
+            <ArrowUpRight className="w-2.5 h-2.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
       </motion.div>
@@ -352,16 +352,16 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
     }
   };
 
-  // 1. Wide Circle Ring Radius (Zero Text Overlap, scale = 1)
+  // 1. Wide Background Ring Radius (Zero Text Overlap, scale = 1)
   const circleRadius = isMobile
-    ? Math.min(containerSize.width * 0.42, 200)
-    : Math.min(Math.max(containerSize.width * 0.38, 360), containerSize.height * 0.45, 490);
-  const circleCenterOffsetY = isMobile ? 10 : 20;
+    ? Math.min(containerSize.width * 0.44, 230)
+    : Math.min(Math.max(containerSize.width * 0.40, 440), containerSize.height * 0.46, 560);
+  const circleCenterOffsetY = isMobile ? 12 : 18;
 
   // 2. Exact Original Bottom-Arc Scale & Arch Geometry
   const baseRadius = Math.min(containerSize.width, containerSize.height * 1.5);
   const arcRadius = baseRadius * (isMobile ? 1.4 : 1.1);
-  const arcApexY = containerSize.height * (isMobile ? 0.24 : 0.22);
+  const arcApexY = containerSize.height * (isMobile ? 0.22 : 0.18);
   const arcCenterY = arcApexY + arcRadius;
   const spreadAngle = isMobile ? 95 : 115;
   const startAngle = -90 - spreadAngle / 2;
@@ -405,8 +405,12 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
       role="region"
       aria-label="Interactive Card Deck Hero"
     >
-      {/* ── 12-Card Morphing Stage (Layered strictly behind foreground editorial at z-0) ── */}
-      <div className="absolute inset-0 pointer-events-auto z-0">
+      {/* ── 12-Card Morphing Stage (Layered softly in background at z-0) ── */}
+      <div
+        className={`absolute inset-0 z-0 transition-opacity duration-300 ${
+          morphValue > 0.7 ? "pointer-events-auto" : "pointer-events-none"
+        }`}
+      >
         {DECK_CARDS.map((card, index) => {
           // A. Circle Ring geometry (scale: 1, distributed evenly in 360 circle)
           const circleAngle = (2 * Math.PI * index) / TOTAL_CARDS - Math.PI / 2;
@@ -415,13 +419,13 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
           const circleRot = (circleAngle * 180) / Math.PI + 90;
           const circleScale = 1.0;
 
-          // B. Fanned Bottom Arc geometry (1.45x scale on desktop, 1.25x on mobile)
+          // B. Fanned Bottom Arc geometry (1.55x scale on desktop, 1.2x on mobile)
           const currentAngle = startAngle + index * step + scrollRotation;
           const arcRad = (currentAngle * Math.PI) / 180;
           const arcX = Math.cos(arcRad) * arcRadius + parallaxValue;
           const arcY = Math.sin(arcRad) * arcRadius + arcCenterY;
           const arcRot = currentAngle + 90;
-          const arcScale = isMobile ? 1.25 : 1.45;
+          const arcScale = isMobile ? 1.2 : 1.55;
 
           // Interpolation based on morphValue (Circle -> Arc)
           const targetX = circleX + (arcX - circleX) * morphValue;
@@ -470,7 +474,7 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
           pointerEvents: ringOpacity > 0.5 ? "auto" : "none",
         }}
       >
-        <div className="max-w-[460px] md:max-w-[540px] px-4 flex flex-col items-center">
+        <div className="max-w-[460px] md:max-w-[540px] px-6 py-6 sm:py-8 rounded-3xl bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--ikka-page)_78%,transparent)_0%,transparent_68%)] flex flex-col items-center">
           <h1
             className="text-3xl sm:text-4xl md:text-[3.35rem] font-normal tracking-[-0.03em] leading-[1.05] text-[var(--ikka-ink)] overflow-wrap-break-word"
             style={{ fontFamily: "var(--font-display)" }}
