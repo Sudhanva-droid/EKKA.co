@@ -415,10 +415,10 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
     }
   };
 
-  // 1. True Perfect Circle Radius (Equal X/Y, tighter radius framing center headline)
+  // 1. True Perfect Circle Radius (Equal X/Y, middle sweet spot framing center headline)
   const perfectCircleRadius = isMobile
-    ? Math.min(containerSize.width * 0.41, 205)
-    : Math.min(Math.max(containerSize.width * 0.36, 420), containerSize.height * 0.45, 510);
+    ? Math.min(containerSize.width * 0.43, 225)
+    : Math.min(Math.max(containerSize.width * 0.39, 480), containerSize.height * 0.52, 600);
 
   // 2. Fanned Horizontal Bottom Arc Geometry (morphValue = 1)
   const baseRadius = Math.min(containerSize.width, containerSize.height * 1.5);
