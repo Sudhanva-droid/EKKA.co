@@ -378,11 +378,6 @@ export function MinimalTableScene({
       isDark,
       "ACE OF BUILD",
     );
-    const cardBackTexture = loadCardTextureWithPlaceholder(
-      "/brand/png/cards/Ikka_Card_Back.png",
-      isDark,
-      "EKKA",
-    );
     const cardKingTexture = loadCardTextureWithPlaceholder(
       "/brand/png/cards/Ikka_Card_King_of_Growth.png",
       isDark,
@@ -393,12 +388,22 @@ export function MinimalTableScene({
       isDark,
       "QUEEN OF AUTO",
     );
+    const cardKingsCoffeeTexture = loadCardTextureWithPlaceholder(
+      "/projects/kings-coffee-co/IMG_8551.jpg",
+      isDark,
+      "KINGS COFFEE",
+    );
+    const cardBackTexture = loadCardTextureWithPlaceholder(
+      "/brand/png/cards/Ikka_Card_Back.png",
+      isDark,
+      "EKKA",
+    );
 
     const projectCardTextures = [
       cardAceTexture,
       cardKingTexture,
       cardQueenTexture,
-      cardBackTexture,
+      cardKingsCoffeeTexture,
     ];
 
     const createCardEdgeMat = () =>
@@ -739,7 +744,7 @@ export function StaticTableFallback({
     "/brand/png/cards/Ikka_Card_Ace_of_Build.png",
     "/brand/png/cards/Ikka_Card_King_of_Growth.png",
     "/brand/png/cards/Ikka_Card_Queen_of_Automation.png",
-    "/brand/png/cards/Ikka_Card_Back.png",
+    "/projects/kings-coffee-co/IMG_8551.jpg",
   ];
   const activeImage = fallbackCardImages[activeSlideIndex % fallbackCardImages.length];
 
