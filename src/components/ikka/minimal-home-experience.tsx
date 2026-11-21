@@ -126,20 +126,6 @@ export function MinimalHomeExperience() {
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-center relative z-10">
           {/* ── Studio Hero Typography (Left 7 Cols) ── */}
           <div className="lg:col-span-7 xl:col-span-7 z-10 flex flex-col items-start justify-center relative">
-            {/* Linked Announcement with ekka Brand Motto (Gate 54 Compliant) */}
-            <Link
-              to="/contact"
-              className={`hero-infused-badge mb-5 sm:mb-6 group transition-all duration-700 ease-out ${
-                isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              }`}
-            >
-              <Spade className="w-3.5 h-3.5 text-[var(--ikka-accent)] shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-[var(--ikka-ink)]">
-                Your Ace in Business
-              </span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ikka-accent)] opacity-70 group-hover:opacity-100 transition-opacity duration-200" />
-            </Link>
-
             {/* High-Contrast Main Headline with Editorial Serif Emphasis */}
             <h1
               className={`text-3xl sm:text-4xl md:text-[2.85rem] lg:text-[3.25rem] xl:text-[3.65rem] font-normal tracking-[-0.025em] text-[var(--ikka-ink)] leading-[1.08] max-w-3xl overflow-wrap-break-word min-w-0 transition-all duration-700 delay-[70ms] ease-out ${

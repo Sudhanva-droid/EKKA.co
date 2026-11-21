@@ -625,8 +625,9 @@
   position: relative;
   display: flex;
   min-height: 3.25rem;
-  width: max-content;
-  max-width: min(720px, 94vw);
+  width: min(760px, 94vw);
+  max-width: 760px;
+  justify-content: space-between;
   align-items: center;
   gap: 1.35rem;
   padding: 0.35rem 0.75rem 0.35rem 1.35rem;
@@ -636,9 +637,11 @@
 
 @media (min-width: 1024px) {
   .site-header__pill {
-    max-width: min(660px, 92vw);
+    width: min(840px, 94vw);
+    max-width: 840px;
+    justify-content: space-between;
     gap: 1.65rem;
-    padding: 0.35rem 0.85rem 0.35rem 1.45rem;
+    padding: 0.4rem 0.65rem 0.4rem 1.75rem;
   }
 }
 
@@ -935,16 +938,19 @@
   }
 }
 
+html[data-ikka-intro-pending="true"] .site-header__pill-bg,
 .ikka-site--intro .site-header__pill-bg {
   transform: scaleX(0.08);
   opacity: 0;
 }
 
+html[data-ikka-intro-pending="true"] .site-header__pill-nav,
 .ikka-site--intro .site-header__pill-nav {
   opacity: 0;
   pointer-events: none;
 }
 
+html[data-ikka-intro-pending="true"] main,
 .ikka-site--intro main {
   opacity: 0;
 }

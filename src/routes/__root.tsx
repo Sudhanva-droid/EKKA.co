@@ -151,6 +151,16 @@ function RootShell({ children }: { children: ReactNode }) {
                   document.documentElement.dataset.ikkaTheme = 'dark';
                 }
               } catch(e){}
+              try {
+                if (
+                  window.location.pathname === "/" &&
+                  sessionStorage.getItem("ikka-intro-seen") !== "1" &&
+                  !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+                  !/[?&](nointro|skip)(?:[=&]|$)/i.test(window.location.search)
+                ) {
+                  document.documentElement.dataset.ikkaIntroPending = "true";
+                }
+              } catch(e){}
             })()`,
           }}
         />

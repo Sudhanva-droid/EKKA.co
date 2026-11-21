@@ -51,7 +51,6 @@ describe("MinimalHomeExperience (Minimal Signature Homepage)", () => {
         name: /we build platforms, brands, and content that convert/i,
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Your Ace in Business/i)).toBeInTheDocument();
     expect(screen.queryByText(/Tech · Digital · Creative Studio/i)).not.toBeInTheDocument();
 
     // Two prominent actions

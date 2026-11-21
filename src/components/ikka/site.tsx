@@ -309,7 +309,7 @@ export function SiteHeader() {
               <span className="sr-only">ekka</span>
             </Link>
             <div className="site-header__pill-nav" data-pill-nav>
-              <nav className="desktop-nav flex items-center gap-6" aria-label="Main navigation">
+              <nav className="desktop-nav flex items-center gap-8" aria-label="Main navigation">
                 {navItems.map((item) => (
                   <Link
                     key={item.label}
@@ -465,7 +465,7 @@ export function SiteFooter() {
           )}
           <span>{soundEnabled ? "Tactile Sound: On" : "Tactile Sound: Muted"}</span>
         </button>
-        <span>YOUR ACE IN BUSINESS</span>
+        <span>BENGALURU · STUDIO</span>
       </div>
     </footer>
   );
@@ -531,10 +531,6 @@ export function GlobalGrainientBackground() {
         className="w-full h-full"
         intro={false}
       />
-      {/* Blend only the official ekka Ace/spade symbol as a subtle watermark */}
-      <div className="grainient-watermark pointer-events-none" aria-hidden="true">
-        <Spade className="grainient-watermark__spade" />
-      </div>
     </div>
   );
 }
@@ -574,13 +570,30 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("ikka:theme-change", onThemeChange);
   }, [theme]);
 
-  const [introStage, setIntroStage] = useState<IntroStage>("done");
+  const [introStage, setIntroStage] = useState<IntroStage>(() => {
+    if (
+      typeof document !== "undefined" &&
+      document.documentElement.dataset["ikkaIntroPending"] === "true"
+    ) {
+      return "resting";
+    }
+    return "done";
+  });
 
   useEffect(() => {
-    if (typeof window === "undefined" || location.pathname !== "/") return;
+    if (typeof window === "undefined" || location.pathname !== "/") {
+      delete document.documentElement.dataset["ikkaIntroPending"];
+      return;
+    }
     const search = window.location.search || "";
-    if (/[?&](nointro|skip)(?:[=&]|$)/i.test(search)) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (/[?&](nointro|skip)(?:[=&]|$)/i.test(search)) {
+      delete document.documentElement.dataset["ikkaIntroPending"];
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      delete document.documentElement.dataset["ikkaIntroPending"];
+      return;
+    }
 
     const hasForceQuery = /[?&](intro|replay|force)(?:[=&]|$)/i.test(search);
     if (hasForceQuery) {
@@ -588,6 +601,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         window.sessionStorage.removeItem("ikka-intro-seen");
         delete document.documentElement.dataset["ikkaIntroSeen"];
       } catch {}
+      document.documentElement.dataset["ikkaIntroPending"] = "true";
       setIntroStage("resting");
       return;
     }
@@ -602,11 +616,15 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     }
 
     if (!seen) {
+      document.documentElement.dataset["ikkaIntroPending"] = "true";
       setIntroStage("resting");
+    } else {
+      delete document.documentElement.dataset["ikkaIntroPending"];
     }
   }, [location.pathname, introKey]);
 
   const finishIntro = useCallback(() => {
+    delete document.documentElement.dataset["ikkaIntroPending"];
     setIntroStage("done");
     resetIntroAnimationStyles(rootRef.current);
     document.documentElement.dataset["ikkaIntroSeen"] = "true";
@@ -622,6 +640,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onReplay = () => {
+      document.documentElement.dataset["ikkaIntroPending"] = "true";
       setIntroKey((k) => k + 1);
       setIntroStage("resting");
     };
@@ -738,6 +757,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
     // Beat 1: Smooth spade glide starting at t = 0.05s with single continuous expo.inOut
     timers.resting = window.setTimeout(() => {
+      delete document.documentElement.dataset["ikkaIntroPending"];
       if (cancelled) {
         finishIntro();
         return;
