@@ -403,17 +403,20 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
             ? containerSize.width * 0.84
             : Math.min(containerSize.width * 0.72, 780);
           let arcX = norm * (arcWidth / 2);
-          const arcY =
-            (1 - Math.cos((norm * Math.PI) / 3)) * 60 +
-            (isMobile ? containerSize.height * 0.3 : containerSize.height * 0.32);
-          const baseArcRot = norm * 22;
-          const arcScale = isMobile ? 1.25 : 1.55;
 
-          // Shuffle / rotate offset as user scrolls through 0.45 -> 1.0
+          const arcApexY = isMobile
+            ? containerSize.height * 0.16
+            : containerSize.height * 0.10;
+          const arcY = (1 - Math.cos((norm * Math.PI) / 3)) * 60 + arcApexY;
+
+          const spreadAngle = 22;
+          const maxRotation = spreadAngle * 0.42;
           const boundedRotation =
-            Math.sin(norm * Math.PI + shuffleProgress * Math.PI * 2) * 8 * shuffleProgress;
-          const arcRot = baseArcRot + boundedRotation;
-          arcX += Math.sin(shuffleProgress * Math.PI + index) * 12 * shuffleProgress;
+            Math.sin(norm * Math.PI + shuffleProgress * Math.PI) * maxRotation * shuffleProgress;
+          const arcRot = norm * spreadAngle + boundedRotation;
+          arcX += Math.sin(shuffleProgress * Math.PI + index * 0.2) * 8 * shuffleProgress;
+
+          const arcScale = isMobile ? 1.25 : 1.5;
 
           // Interpolation based on morphValue
           const targetX = circleX + (arcX - circleX) * morphValue;
@@ -479,10 +482,10 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
 
       {/* ── State 2: Fanned Arc Sub-Hero & Dual CTAs (Visible as morphValue -> 1) ── */}
       <div
-        className="absolute inset-x-0 top-[12%] sm:top-[16%] flex flex-col items-center justify-center text-center px-4 sm:px-6 z-20 transition-all duration-300 ease-out"
+        className="absolute inset-x-0 top-[14%] md:top-[16%] flex flex-col items-center justify-center text-center px-4 sm:px-6 z-20 transition-all duration-300 ease-out"
         style={{
           opacity: subHeroOpacity,
-          transform: `translateY(${(1 - morphValue) * 24}px)`,
+          transform: `translateY(${(1 - morphValue) * 20}px)`,
           pointerEvents: subHeroOpacity > 0.6 ? "auto" : "none",
         }}
       >
