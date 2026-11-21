@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { motion, useScroll, useMotionValueEvent, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Spade } from "./site";
@@ -332,6 +332,9 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
     offset: ["start start", "end end"],
   });
 
+  const exitFade = useTransform(scrollYProgress, [0.82, 1.0], [1, 0]);
+  const exitDrop = useTransform(scrollYProgress, [0.82, 1.0], [0, 48]);
+
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     setScrollYProgressVal(latest);
   });
@@ -423,7 +426,7 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
   // 2. Fanned Horizontal Bottom Arc Geometry (morphValue = 1)
   const baseRadius = Math.min(containerSize.width, containerSize.height * 1.5);
   const arcRadius = baseRadius * (isMobile ? 1.35 : 1.15);
-  const arcApexY = containerSize.height * (isMobile ? 0.22 : 0.18);
+  const arcApexY = containerSize.height * (isMobile ? 0.24 : 0.20);
   const arcCenterY = arcApexY + arcRadius;
   const spreadAngle = isMobile ? 100 : 128;
   const startAngle = -90 - spreadAngle / 2;
@@ -467,11 +470,19 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
       role="region"
       aria-label="Interactive Card Deck Hero"
     >
-      {/* ── 16-Card Morphing Stage (Layered strictly in background at z-0) ── */}
-      <div
+      {/* ── 16-Card Morphing Stage (Soft gradient mask + exit dissolve) ── */}
+      <motion.div
         className={`absolute inset-0 z-0 transition-opacity duration-300 ${
           morphValue > 0.6 ? "pointer-events-auto" : "pointer-events-none"
         }`}
+        style={{
+          opacity: exitFade,
+          y: exitDrop,
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, black 10%, black 82%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, black 10%, black 82%, transparent 100%)",
+        }}
       >
         {DECK_CARDS.map((card, index) => {
           // A. True Perfect Circle geometry (Equal X/Y radius)
@@ -482,13 +493,13 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
           const circleRot = angle + 90;
           const circleScale = 1.0;
 
-          // B. Fanned Horizontal Bottom Arc geometry (1.35x scale on desktop, 1.15x on mobile)
+          // B. Fanned Horizontal Bottom Arc geometry (1.32x scale on desktop, 1.15x on mobile)
           const currentAngle = startAngle + index * step + scrollRotation;
           const arcRad = (currentAngle * Math.PI) / 180;
           const arcX = Math.cos(arcRad) * arcRadius + parallaxValue;
           const arcY = Math.sin(arcRad) * arcRadius + arcCenterY;
           const arcRot = currentAngle + 90;
-          const arcScale = isMobile ? 1.15 : 1.35;
+          const arcScale = isMobile ? 1.15 : 1.32;
 
           // Shortest-path angle interpolation to prevent 360-degree rotation flips
           let diffRot = (arcRot - circleRot) % 360;
@@ -532,7 +543,7 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
             />
           );
         })}
-      </div>
+      </motion.div>
 
       {/* ── Center Headline (max-w-[460px] md:max-w-[540px] px-4, z-20) ── */}
       <div
