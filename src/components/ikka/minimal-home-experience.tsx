@@ -7,7 +7,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { HeroFeaturedCarousel } from "./hero-featured-carousel";
+import { HalftoneReveal } from "./halftone-reveal";
 import { ExpandingCarousel, defaultIKKASlides } from "./expanding-carousel";
 import { type GridMotionItem } from "./grid-motion";
 import { Spade, IkkaLogo } from "./site";
@@ -44,7 +44,8 @@ export const ikkaGridItems: GridMotionItem[] = [
 ];
 
 export function MinimalHomeExperience() {
-  const [, setCurrentTheme] = useState<"light" | "dark">("dark");
+  const [currentTheme, setCurrentTheme] = useState<"light" | "dark">("dark");
+  const isDark = currentTheme === "dark";
   const [isRevealed, setIsRevealed] = useState(false);
 
   useEffect(() => {
@@ -121,7 +122,10 @@ export function MinimalHomeExperience() {
               className={`text-3xl sm:text-4xl md:text-[2.85rem] lg:text-[3.25rem] xl:text-[3.65rem] font-normal tracking-[-0.025em] text-[var(--ikka-ink)] leading-[1.08] max-w-3xl overflow-wrap-break-word min-w-0 transition-all duration-700 delay-[70ms] ease-out ${
                 isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
-              style={{ fontFamily: "var(--font-display)" }}
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "clamp(2.85rem, 5vw, 4.75rem)",
+              }}
             >
               We build platforms, brands, and content{" "}
               <span className="font-editorial text-[1.08em] text-[var(--ikka-accent)] font-normal whitespace-nowrap ml-1">
@@ -168,14 +172,24 @@ export function MinimalHomeExperience() {
             </div>
           </div>
 
-          {/* ── Right 5 Cols: Hero Featured Carousel Integrated with Machined Specular Shell ── */}
+          {/* ── Right 5 Cols: Interactive HalftoneReveal Ace Emblem Stage ── */}
           <div className="lg:col-span-5 xl:col-span-5 relative flex flex-col items-center justify-center z-10 w-full overflow-visible">
             <div
-              className={`hero-carousel-shell relative w-full max-w-[540px] rounded-[32px] p-5 sm:p-7 backdrop-blur-xl transition-all duration-700 delay-[160ms] ease-out ${
+              className={`w-full max-w-[440px] aspect-square mx-auto relative transition-all duration-700 delay-[160ms] ease-out ${
                 isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
             >
-              <HeroFeaturedCarousel className="w-full" />
+              <HalftoneReveal
+                src="/brand/png/3d/Ikka_3D_spade_copper.png"
+                mode="duotone"
+                cellSize={6}
+                wander={true}
+                clickBurst={true}
+                paperColor={isDark ? "#11100F" : "#FAF8F5"}
+                inkColor={isDark ? "#FAF8F5" : "#141312"}
+                accentColor={isDark ? "#D97757" : "#C96442"}
+                className="w-full h-full"
+              />
             </div>
           </div>
         </div>

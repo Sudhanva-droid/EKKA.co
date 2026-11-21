@@ -87,13 +87,11 @@ describe("MinimalHomeExperience (Minimal Signature Homepage)", () => {
     expect(allWorkLink).toHaveAttribute("href", "/work");
   });
 
-  it("renders both distinct carousels: Hero featured carousel and Selected-work expanding carousel", () => {
+  it("renders the interactive HalftoneReveal Ace emblem and Selected-work expanding carousel", () => {
     render(<MinimalHomeExperience />);
 
-    // 1. Hero Featured Showcase (beside hero copy)
-    const heroShowcase = screen.getByRole("region", { name: /featured ekka projects/i });
-    expect(heroShowcase).toBeInTheDocument();
-    expect(screen.getAllByText(/01 \/ 04/).length).toBeGreaterThan(0);
+    // 1. Hero Ace Emblem (fallback or canvas)
+    expect(screen.getByAltText(/EKKA Ace Emblem/i)).toBeInTheDocument();
 
     // 2. Selected-Work Expanding Carousel (below hero)
     const portfolioTabs = screen.getAllByRole("tablist", { name: /selected ekka projects/i });
