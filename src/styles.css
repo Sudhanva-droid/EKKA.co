@@ -450,7 +450,7 @@
   width: min(56vw, 480px);
   height: min(56vw, 480px);
   color: var(--ikka-accent);
-  opacity: 0.11;
+  opacity: 0.08;
   mix-blend-mode: soft-light;
   transform: translateY(2%);
   filter: drop-shadow(0 0 45px color-mix(in srgb, var(--ikka-accent) 25%, transparent));
@@ -458,7 +458,7 @@
 }
 
 .dark .grainient-watermark__spade {
-  opacity: 0.16;
+  opacity: 0.12;
   mix-blend-mode: screen;
   filter: drop-shadow(0 0 60px color-mix(in srgb, var(--ikka-accent) 35%, transparent));
 }

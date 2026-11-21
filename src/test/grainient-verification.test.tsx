@@ -43,10 +43,10 @@ describe("Global Grainient WebGL2 Background Verification", () => {
     expect(canvas).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("keeps the Grainient background pure and uncluttered with no watermark overlay", () => {
+  it("blends only the official ekka spade symbol as a subtle watermark with no text logo", () => {
     const { container } = render(<GlobalGrainientBackground />);
-    expect(container.querySelector(".grainient-watermark")).not.toBeInTheDocument();
-    expect(container.querySelector(".grainient-watermark__spade")).not.toBeInTheDocument();
+    expect(container.querySelector(".grainient-watermark")).toBeInTheDocument();
+    expect(container.querySelector(".grainient-watermark__spade")).toBeInTheDocument();
     expect(container.querySelector(".grainient-watermark__logo")).not.toBeInTheDocument();
     expect(container.querySelector(".grainient-canvas")).toBeInTheDocument();
   });
@@ -66,7 +66,7 @@ describe("Global Grainient WebGL2 Background Verification", () => {
     expect(container.querySelector(".grainient-canvas")).toBeInTheDocument();
   });
 
-  it("mounts GlobalGrainientBackground at the router root shell level once globally without watermark", () => {
+  it("mounts GlobalGrainientBackground at the router root shell level once globally with watermark", () => {
     const queryClient = new QueryClient();
     const Component = Route.options.component!;
     vi.spyOn(Route, "useRouteContext").mockReturnValue({ queryClient });
@@ -74,7 +74,9 @@ describe("Global Grainient WebGL2 Background Verification", () => {
     const { container } = render(<Component />);
     expect(container.querySelector('[data-testid="global-grainient-bg"]')).toBeInTheDocument();
     expect(container.querySelector(".grainient-canvas")).toBeInTheDocument();
-    expect(container.querySelector(".grainient-watermark")).not.toBeInTheDocument();
+    expect(container.querySelector(".grainient-watermark")).toBeInTheDocument();
+    expect(container.querySelector(".grainient-watermark__spade")).toBeInTheDocument();
+    expect(container.querySelector(".grainient-watermark__logo")).not.toBeInTheDocument();
   });
 
   it("cleans up event listeners and lifecycle resources on unmount", () => {
@@ -113,7 +115,9 @@ describe("Global Grainient WebGL2 Background Verification", () => {
     });
 
     expect(container.querySelector(".grainient-canvas")).toBeInTheDocument();
-    expect(container.querySelector(".grainient-watermark")).not.toBeInTheDocument();
+    expect(container.querySelector(".grainient-watermark")).toBeInTheDocument();
+    expect(container.querySelector(".grainient-watermark__spade")).toBeInTheDocument();
+    expect(container.querySelector(".grainient-watermark__logo")).not.toBeInTheDocument();
 
     await act(async () => {
       document.documentElement.dataset["ikkaTheme"] = "dark";

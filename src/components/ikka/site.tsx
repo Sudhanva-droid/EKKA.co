@@ -539,6 +539,10 @@ export function GlobalGrainientBackground() {
         className="w-full h-full"
         intro={false}
       />
+      {/* Blend only the official ekka Ace/spade symbol as a subtle watermark */}
+      <div className="grainient-watermark pointer-events-none" aria-hidden="true">
+        <Spade className="grainient-watermark__spade" />
+      </div>
     </div>
   );
 }
