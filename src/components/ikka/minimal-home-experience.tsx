@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ExpandingCarousel, defaultIKKASlides } from "./expanding-carousel";
+import { AppleCardsCarousel } from "./apple-cards-carousel";
 import { type GridMotionItem } from "./grid-motion";
 import { Spade } from "./site";
 import { ScrollMorphHero } from "./scroll-morph-hero";
@@ -124,9 +124,9 @@ export function MinimalHomeExperience() {
             </Button>
           </div>
 
-          {/* ── Selected-Work Expanding Carousel ── */}
+          {/* ── Selected-Work AppleCardsCarousel ── */}
           <div className="w-full">
-            <ExpandingCarousel slides={defaultIKKASlides} />
+            <AppleCardsCarousel />
           </div>
 
           {/* Approved Data Caveat Note */}
