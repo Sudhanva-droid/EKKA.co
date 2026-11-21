@@ -87,11 +87,14 @@ describe("MinimalHomeExperience (Minimal Signature Homepage)", () => {
     expect(allWorkLink).toHaveAttribute("href", "/work");
   });
 
-  it("renders the interactive HalftoneReveal Ace emblem and Selected-work expanding carousel", () => {
+  it("renders the floating peripheral cards and Selected-work expanding carousel", () => {
     render(<MinimalHomeExperience />);
 
-    // 1. Hero Ace Emblem (fallback or canvas)
-    expect(screen.getByAltText(/EKKA Ace Emblem/i)).toBeInTheDocument();
+    // 1. Floating peripheral cards
+    expect(screen.getByAltText(/Ace of Build card/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/Memora Vacations preview/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/Dyu Art Cafe preview/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/3D Copper Spade emblem/i)).toBeInTheDocument();
 
     // 2. Selected-Work Expanding Carousel (below hero)
     const portfolioTabs = screen.getAllByRole("tablist", { name: /selected ekka projects/i });

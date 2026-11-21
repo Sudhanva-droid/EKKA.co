@@ -4,13 +4,11 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { HalftoneReveal } from "./halftone-reveal";
 import { ExpandingCarousel, defaultIKKASlides } from "./expanding-carousel";
 import { type GridMotionItem } from "./grid-motion";
-import { Spade, IkkaLogo } from "./site";
+import { Spade } from "./site";
 import {
   projectFactsNote,
 } from "@/lib/ikka-data";
@@ -44,8 +42,6 @@ export const ikkaGridItems: GridMotionItem[] = [
 ];
 
 export function MinimalHomeExperience() {
-  const [currentTheme, setCurrentTheme] = useState<"light" | "dark">("dark");
-  const isDark = currentTheme === "dark";
   const [isRevealed, setIsRevealed] = useState(false);
 
   useEffect(() => {
@@ -71,29 +67,6 @@ export function MinimalHomeExperience() {
     };
   }, []);
 
-  useEffect(() => {
-    const updateThemeColors = () => {
-      if (typeof window === "undefined") return;
-      const isDark =
-        document.documentElement.dataset["ikkaTheme"] === "dark" ||
-        document.documentElement.classList.contains("dark");
-      setCurrentTheme(isDark ? "dark" : "light");
-    };
-
-    updateThemeColors();
-    window.addEventListener("ikka:theme-change", updateThemeColors);
-    const observer = new MutationObserver(updateThemeColors);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class", "data-ikka-theme"],
-    });
-
-    return () => {
-      window.removeEventListener("ikka:theme-change", updateThemeColors);
-      observer.disconnect();
-    };
-  }, []);
-
   return (
     <div className="relative w-full overflow-hidden">
       {/* ── Accessible Skip to Content Link ── */}
@@ -104,93 +77,127 @@ export function MinimalHomeExperience() {
         Skip card table experience and jump to page overview
       </a>
 
-      {/* ── 1. HERO SECTION: Grainient is the Hero with Integrated ekka Watermark ── */}
+      {/* ── 1. HERO SECTION: Centered Editorial Hero with Peripheral Side Motion ── */}
       <section
         id="hero"
         aria-label="Studio Overview"
-        className="relative w-full min-h-[100svh] flex items-center justify-center pt-24 sm:pt-28 md:pt-28 pb-12 sm:pb-16 overflow-hidden"
+        className="relative w-full min-h-[100svh] flex items-center justify-center pt-24 sm:pt-28 md:pt-28 pb-12 sm:pb-16 px-4 sm:px-6 md:px-10 lg:px-12 xl:px-14 overflow-hidden"
       >
         {/* Ambient hero atmospheric illumination */}
         <div className="hero-glow pointer-events-none" aria-hidden="true" />
 
-        {/* Hero Grid Container: Typography + Infused Badge on Left, Featured Showcase on Right */}
-        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-center relative z-10">
-          {/* ── Studio Hero Typography (Left 7 Cols) ── */}
-          <div className="lg:col-span-7 xl:col-span-7 z-10 flex flex-col items-start justify-center relative">
-            {/* High-Contrast Main Headline with Editorial Serif Emphasis */}
-            <h1
-              className={`text-3xl sm:text-4xl md:text-[2.85rem] lg:text-[3.25rem] xl:text-[3.65rem] font-normal tracking-[-0.025em] text-[var(--ikka-ink)] leading-[1.08] max-w-3xl overflow-wrap-break-word min-w-0 transition-all duration-700 delay-[70ms] ease-out ${
-                isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              }`}
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "clamp(2.85rem, 5vw, 4.75rem)",
-              }}
-            >
-              We build platforms, brands, and content{" "}
-              <span className="font-editorial text-[1.08em] text-[var(--ikka-accent)] font-normal whitespace-nowrap ml-1">
-                that convert.
-              </span>
-            </h1>
+        {/* ── Floating Peripheral Side Elements (hidden lg:block pointer-events-none) ── */}
+        <div className="hidden lg:block pointer-events-none absolute inset-0 z-0">
+          {/* 1. Top-Left: Ace of Build Playing Card */}
+          <div
+            className={`hero-float-card hero-float-card--1 top-32 left-8 xl:left-14 w-36 h-44 rounded-2xl transition-all duration-700 delay-100 ${
+              isRevealed ? "opacity-100" : "opacity-0 scale-95"
+            }`}
+          >
+            <img
+              src="/brand/png/cards/Ikka_Card_Ace_of_Build.png"
+              alt="Ace of Build card"
+              className="w-full h-full object-cover"
+            />
+          </div>
 
-            {/* Supporting Statement */}
-            <p
-              className={`text-base sm:text-lg md:text-[1.15rem] text-[var(--ikka-muted)] leading-relaxed max-w-[34rem] sm:max-w-[38rem] mt-5 sm:mt-6 mb-8 sm:mb-9 transition-all duration-700 delay-[140ms] ease-out ${
-                isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              }`}
-            >
-              ekka partners directly with ambitious founders to engineer high-performance web
-              platforms, viral reels, enduring brand identities, and growth campaigns.
-            </p>
-
-            {/* Prominent Actions with Explicit Transitions */}
-            <div
-              className={`flex flex-wrap items-center gap-4 transition-all duration-700 delay-[210ms] ease-out ${
-                isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              }`}
-            >
-              <Button
-                asChild
-                size="lg"
-                className="h-12 sm:h-13 rounded-full bg-[var(--ikka-accent)] text-[var(--ikka-accent-contrast)] hover:bg-[var(--ikka-accent)]/90 disabled:opacity-50 disabled:pointer-events-none font-semibold px-8 text-base shadow-lg hover:shadow-xl transition-colors duration-200 motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.98] motion-reduce:transform-none"
-              >
-                <a href="#selected-work">
-                  Explore our work <ArrowDown className="ml-1 w-4 h-4" />
-                </a>
-              </Button>
-
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="h-12 sm:h-13 rounded-full border-[var(--ikka-line)] bg-[var(--ikka-surface)]/80 hover:bg-[var(--ikka-surface)] disabled:opacity-50 disabled:pointer-events-none text-[var(--ikka-ink)] font-semibold px-8 text-base hover:border-[var(--ikka-accent)] transition-colors duration-200 motion-reduce:transform-none"
-              >
-                <Link to="/contact">
-                  Start a project <ArrowUpRight className="ml-1 w-4 h-4" />
-                </Link>
-              </Button>
+          {/* 2. Bottom-Left: Memora Vacations Preview Card */}
+          <div
+            className={`hero-float-card hero-float-card--2 bottom-20 left-14 xl:left-24 w-48 h-32 rounded-2xl relative overflow-hidden transition-all duration-700 delay-200 ${
+              isRevealed ? "opacity-100" : "opacity-0 scale-95"
+            }`}
+          >
+            <img
+              src={memoraCover.url}
+              alt="Memora Vacations preview"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-mono tracking-wider text-white/90 uppercase font-medium">
+              TRAVEL
             </div>
           </div>
 
-          {/* ── Right 5 Cols: Interactive HalftoneReveal Ace Emblem Stage ── */}
-          <div className="lg:col-span-5 xl:col-span-5 relative flex flex-col items-center justify-center z-10 w-full overflow-visible">
-            <div
-              className={`w-full max-w-[440px] aspect-square mx-auto relative transition-all duration-700 delay-[160ms] ease-out ${
-                isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              }`}
-            >
-              <HalftoneReveal
-                src="/brand/png/3d/Ikka_3D_spade_copper.png"
-                mode="duotone"
-                cellSize={6}
-                wander={true}
-                clickBurst={true}
-                paperColor={isDark ? "#11100F" : "#FAF8F5"}
-                inkColor={isDark ? "#FAF8F5" : "#141312"}
-                accentColor={isDark ? "#D97757" : "#C96442"}
-                className="w-full h-full"
-              />
+          {/* 3. Top-Right: Dyu Art Cafe Preview Card */}
+          <div
+            className={`hero-float-card hero-float-card--3 top-36 right-8 xl:right-14 w-48 h-32 rounded-2xl relative overflow-hidden transition-all duration-700 delay-150 ${
+              isRevealed ? "opacity-100" : "opacity-0 scale-95"
+            }`}
+          >
+            <img
+              src={dyuCover.url}
+              alt="Dyu Art Cafe preview"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-mono tracking-wider text-white/90 uppercase font-medium">
+              HOSPITALITY
             </div>
+          </div>
+
+          {/* 4. Bottom-Right: 3D Copper Spade Tile */}
+          <div
+            className={`hero-float-card hero-float-card--4 bottom-24 right-14 xl:right-24 w-36 h-36 rounded-2xl flex items-center justify-center p-3 transition-all duration-700 delay-300 ${
+              isRevealed ? "opacity-100" : "opacity-0 scale-95"
+            }`}
+          >
+            <img
+              src="/brand/png/3d/Ikka_3D_spade_copper.png"
+              alt="3D Copper Spade emblem"
+              className="w-full h-full object-contain"
+            />
+          </div>
+        </div>
+
+        {/* ── Center Anchor (max-w-3xl mx-auto text-center relative z-10) ── */}
+        <div className="max-w-3xl mx-auto text-center relative z-10 flex flex-col items-center">
+          {/* High-Contrast Main Headline with Editorial Serif Emphasis */}
+          <h1
+            className={`text-4xl sm:text-5xl md:text-[3.75rem] lg:text-[4.35rem] font-normal tracking-[-0.03em] leading-[1.06] text-[var(--ikka-ink)] overflow-wrap-break-word min-w-0 transition-all duration-700 delay-[70ms] ease-out ${
+              isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            We build platforms, brands, and content{" "}
+            <span className="font-editorial text-[var(--ikka-accent)]">
+              that convert.
+            </span>
+          </h1>
+
+          {/* Centered Subtitle */}
+          <p
+            className={`max-w-xl mx-auto text-base sm:text-lg text-[var(--ikka-muted)] leading-relaxed mt-6 mb-9 transition-all duration-700 delay-[140ms] ease-out ${
+              isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+          >
+            ekka partners directly with ambitious founders to engineer high-performance web
+            platforms, viral reels, enduring brand identities, and growth campaigns.
+          </p>
+
+          {/* Centered CTA Row */}
+          <div
+            className={`flex flex-wrap items-center justify-center gap-3.5 transition-all duration-700 delay-[210ms] ease-out ${
+              isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+          >
+            <Button
+              asChild
+              size="lg"
+              className="h-12 sm:h-13 rounded-full bg-[var(--ikka-accent)] text-[var(--ikka-accent-contrast)] hover:bg-[var(--ikka-accent)]/90 disabled:opacity-50 disabled:pointer-events-none font-semibold px-8 text-base shadow-lg hover:shadow-xl transition-all duration-200 motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.98] motion-reduce:transform-none"
+            >
+              <a href="#selected-work">
+                Explore our work <ArrowDown className="ml-1 w-4 h-4" />
+              </a>
+            </Button>
+
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="h-12 sm:h-13 rounded-full border-[var(--ikka-line)] bg-[var(--ikka-surface)]/80 hover:bg-[var(--ikka-surface)] disabled:opacity-50 disabled:pointer-events-none text-[var(--ikka-ink)] font-semibold px-8 text-base hover:border-[var(--ikka-accent)] transition-all duration-200 motion-reduce:transform-none"
+            >
+              <Link to="/contact">
+                Start a project <ArrowUpRight className="ml-1 w-4 h-4" />
+              </Link>
+            </Button>
           </div>
         </div>
 
