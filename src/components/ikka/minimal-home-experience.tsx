@@ -55,6 +55,29 @@ export const ikkaGridItems: GridMotionItem[] = [
 
 export function MinimalHomeExperience() {
   const [, setCurrentTheme] = useState<"light" | "dark">("dark");
+  const [isRevealed, setIsRevealed] = useState(() => {
+    if (typeof window === "undefined") return true;
+    try {
+      return (
+        window.sessionStorage.getItem("ikka-intro-seen") === "1" ||
+        document.documentElement.dataset["ikkaIntroSeen"] === "true" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      );
+    } catch {
+      return true;
+    }
+  });
+
+  useEffect(() => {
+    const handleReveal = () => setIsRevealed(true);
+    const handleReplay = () => setIsRevealed(false);
+    window.addEventListener("ikka:scene-reveal", handleReveal);
+    window.addEventListener("ikka:replay-intro", handleReplay);
+    return () => {
+      window.removeEventListener("ikka:scene-reveal", handleReveal);
+      window.removeEventListener("ikka:replay-intro", handleReplay);
+    };
+  }, []);
 
   useEffect(() => {
     const updateThemeColors = () => {
@@ -105,7 +128,9 @@ export function MinimalHomeExperience() {
             {/* Linked Announcement with ekka Brand Motto (Gate 54 Compliant) */}
             <Link
               to="/contact"
-              className="hero-infused-badge mb-5 sm:mb-6 group"
+              className={`hero-infused-badge mb-5 sm:mb-6 group transition-all duration-700 ease-out ${
+                isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
             >
               <Spade className="w-3.5 h-3.5 text-[var(--ikka-accent)] shrink-0" />
               <span className="text-xs sm:text-sm font-medium text-[var(--ikka-ink)]">
@@ -115,21 +140,34 @@ export function MinimalHomeExperience() {
             </Link>
 
             {/* High-Contrast Main Headline with Editorial Serif Emphasis */}
-            <h1 className="text-3xl sm:text-4xl md:text-[2.65rem] lg:text-[2.85rem] xl:text-[3.15rem] font-extrabold tracking-[-0.035em] text-[var(--ikka-ink)] leading-[1.12] max-w-3xl overflow-wrap-break-word min-w-0">
+            <h1
+              className={`text-3xl sm:text-4xl md:text-[2.85rem] lg:text-[3.25rem] xl:text-[3.65rem] font-normal tracking-[-0.025em] text-[var(--ikka-ink)] leading-[1.08] max-w-3xl overflow-wrap-break-word min-w-0 transition-all duration-700 delay-[70ms] ease-out ${
+                isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
+              style={{ fontFamily: "var(--font-display)" }}
+            >
               We build platforms, brands, and content{" "}
-              <span className="font-editorial text-[1.14em] text-[var(--ikka-accent)] font-normal whitespace-nowrap ml-1">
+              <span className="font-editorial text-[1.08em] text-[var(--ikka-accent)] font-normal whitespace-nowrap ml-1">
                 that convert.
               </span>
             </h1>
 
             {/* Supporting Statement */}
-            <p className="text-base sm:text-lg md:text-[1.15rem] text-[var(--ikka-muted)] leading-relaxed max-w-[34rem] sm:max-w-[38rem] mt-5 sm:mt-6 mb-8 sm:mb-9">
+            <p
+              className={`text-base sm:text-lg md:text-[1.15rem] text-[var(--ikka-muted)] leading-relaxed max-w-[34rem] sm:max-w-[38rem] mt-5 sm:mt-6 mb-8 sm:mb-9 transition-all duration-700 delay-[140ms] ease-out ${
+                isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
+            >
               ekka partners directly with ambitious founders to engineer high-performance web
               platforms, viral reels, enduring brand identities, and growth campaigns.
             </p>
 
             {/* Prominent Actions with Explicit Transitions */}
-            <div className="flex flex-wrap items-center gap-4">
+            <div
+              className={`flex flex-wrap items-center gap-4 transition-all duration-700 delay-[210ms] ease-out ${
+                isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
+            >
               <Button
                 asChild
                 size="lg"
@@ -155,7 +193,11 @@ export function MinimalHomeExperience() {
 
           {/* ── Right 5 Cols: Hero Featured Carousel Integrated with Machined Specular Shell ── */}
           <div className="lg:col-span-5 xl:col-span-5 relative flex flex-col items-center justify-center z-10 w-full overflow-visible">
-            <div className="hero-carousel-shell relative w-full max-w-[540px] rounded-[32px] p-5 sm:p-7 backdrop-blur-xl">
+            <div
+              className={`hero-carousel-shell relative w-full max-w-[540px] rounded-[32px] p-5 sm:p-7 backdrop-blur-xl transition-all duration-700 delay-[160ms] ease-out ${
+                isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
+            >
               <HeroFeaturedCarousel className="w-full" />
             </div>
           </div>
@@ -175,9 +217,12 @@ export function MinimalHomeExperience() {
         <div className="max-w-[1440px] mx-auto relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
             <div className="space-y-3 max-w-2xl">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] text-[var(--ikka-ink)] overflow-wrap-break-word min-w-0">
+              <h2
+                className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.025em] text-[var(--ikka-ink)] overflow-wrap-break-word min-w-0"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
                 Selected platforms, identities, and{" "}
-                <span className="font-editorial text-[1.1em] font-normal">content</span>
+                <span className="font-editorial text-[1.08em] font-normal text-[var(--ikka-accent)]">content</span>
               </h2>
               <p className="text-base sm:text-lg text-[var(--ikka-muted)] leading-relaxed">
                 Platforms, digital flagships, and community content built for hospitality, travel, and
@@ -218,9 +263,12 @@ export function MinimalHomeExperience() {
         <div className="max-w-[1440px] mx-auto relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
             <div className="space-y-3 max-w-2xl">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] text-[var(--ikka-ink)] overflow-wrap-break-word min-w-0">
+              <h2
+                className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.025em] text-[var(--ikka-ink)] overflow-wrap-break-word min-w-0"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
                 Six core disciplines.{" "}
-                <span className="font-editorial text-[1.1em] font-normal">One senior team.</span>
+                <span className="font-editorial text-[1.08em] font-normal text-[var(--ikka-accent)]">One senior team.</span>
               </h2>
               <p className="text-base sm:text-lg text-[var(--ikka-muted)] leading-relaxed">
                 Direct partnership without middle layers or account managers. We execute technical builds

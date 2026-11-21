@@ -93,44 +93,45 @@
 
 :root {
   color-scheme: light;
-  --font-display: "Instrument Serif", Georgia, serif;
+  --font-display: "Newsreader", "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --ikka-cream: #f5eee3;
-  --ikka-espresso: #1b100b;
-  --ikka-orange: #c6531a;
-  --ikka-rust: #87391d;
+  --ikka-cream: #FAF8F5;
+  --ikka-espresso: #141312;
+  --ikka-orange: #C96442;
+  --ikka-rust: #A34E32;
   --ikka-taupe: #806e61;
   --ikka-brass: #D4A359;
   --ikka-brass-soft: rgba(212, 163, 89, 0.28);
-  --ikka-page: #f6efe6;
-  --ikka-surface: #fffaf3;
-  --ikka-surface-muted: #ece0d1;
-  --ikka-ink: #110803;
-  --ikka-ink-soft: #24140b;
-  --ikka-muted: #3a2618;
-  --ikka-line: #dbcaa9;
-  --ikka-accent: #c6531a;
+  --ikka-page: #FAF8F5;
+  --ikka-surface: #FFFFFF;
+  --ikka-surface-muted: #F2EDE4;
+  --ikka-ink: #191816;
+  --ikka-ink-soft: #2E2B27;
+  --ikka-muted: #5C5852;
+  --ikka-line: rgba(25, 24, 22, 0.09);
+  --ikka-line-strong: rgba(25, 24, 22, 0.18);
+  --ikka-accent: #C96442;
   --ikka-accent-contrast: #ffffff;
-  --ikka-ace-face: #fffaf3;
-  --ikka-highlight: #c6531a;
-  --ikka-red: #9e2e1d;
+  --ikka-ace-face: #FFFFFF;
+  --ikka-highlight: #C96442;
+  --ikka-red: #A34E32;
   --ikka-gold: #b56f3a;
-  --ikka-felt: #29180e;
-  --ikka-felt-ink: #fffaf3;
-  --ikka-footer: #f0e6d8;
-  --ikka-footer-ink: #191009;
-  --ikka-footer-muted: #6e5849;
-  --ikka-neutral-50: #fffaf3;
-  --ikka-neutral-100: #f6efe6;
-  --ikka-neutral-200: #ece0d1;
-  --ikka-neutral-300: #dbcaa9;
-  --ikka-neutral-400: #a28974;
-  --ikka-neutral-500: #6e5849;
-  --ikka-neutral-600: #584436;
-  --ikka-neutral-700: #423226;
-  --ikka-neutral-800: #2d2017;
-  --ikka-neutral-900: #191009;
-  --ikka-neutral-950: #c4551b;
+  --ikka-felt: #201E1B;
+  --ikka-felt-ink: #FAF8F5;
+  --ikka-footer: #F2EDE4;
+  --ikka-footer-ink: #191816;
+  --ikka-footer-muted: #5C5852;
+  --ikka-neutral-50: #FFFFFF;
+  --ikka-neutral-100: #FAF8F5;
+  --ikka-neutral-200: #F2EDE4;
+  --ikka-neutral-300: #E6DFD3;
+  --ikka-neutral-400: #8C8479;
+  --ikka-neutral-500: #5C5852;
+  --ikka-neutral-600: #45413B;
+  --ikka-neutral-700: #33302B;
+  --ikka-neutral-800: #24221E;
+  --ikka-neutral-900: #191816;
+  --ikka-neutral-950: #C96442;
   --radius: 0.625rem;
   --background: var(--ikka-page);
   --foreground: var(--ikka-ink);
@@ -169,44 +170,45 @@
 .dark,
 :root[data-ikka-theme="dark"] {
   color-scheme: dark;
-  --font-display: "Instrument Serif", Georgia, serif;
+  --font-display: "Newsreader", "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --ikka-cream: #f5eee3;
-  --ikka-espresso: #1b100b;
-  --ikka-orange: #c6531a;
-  --ikka-rust: #87391d;
+  --ikka-cream: #FAF8F5;
+  --ikka-espresso: #141312;
+  --ikka-orange: #D97757;
+  --ikka-rust: #C96442;
   --ikka-taupe: #806e61;
   --ikka-brass: #D4A359;
   --ikka-brass-soft: rgba(212, 163, 89, 0.28);
-  --ikka-page: #0e0906;
-  --ikka-surface: #18110b;
-  --ikka-surface-muted: #241911;
-  --ikka-ink: #fbf5ed;
-  --ikka-ink-soft: #ecdcc9;
-  --ikka-muted: #a89382;
-  --ikka-line: #3d2719;
-  --ikka-accent: #c6531a;
+  --ikka-page: #141312;
+  --ikka-surface: #1C1B19;
+  --ikka-surface-muted: #252320;
+  --ikka-ink: #F5F2EB;
+  --ikka-ink-soft: #E8E3D8;
+  --ikka-muted: #A69F95;
+  --ikka-line: rgba(245, 242, 235, 0.11);
+  --ikka-line-strong: rgba(245, 242, 235, 0.22);
+  --ikka-accent: #D97757;
   --ikka-accent-contrast: #ffffff;
-  --ikka-ace-face: #fbf5ed;
-  --ikka-highlight: #c6531a;
-  --ikka-red: #a63826;
+  --ikka-ace-face: #1C1B19;
+  --ikka-highlight: #D97757;
+  --ikka-red: #C96442;
   --ikka-gold: #d4884f;
-  --ikka-felt: #1f130b;
-  --ikka-felt-ink: #fbf5ed;
-  --ikka-footer: #080503;
-  --ikka-footer-ink: #fbf5ed;
-  --ikka-footer-muted: #a89382;
-  --ikka-neutral-50: #18110b;
-  --ikka-neutral-100: #241911;
-  --ikka-neutral-200: #332318;
-  --ikka-neutral-300: #4d3525;
-  --ikka-neutral-400: #7e5f48;
-  --ikka-neutral-500: #a89382;
-  --ikka-neutral-600: #c8b3a0;
-  --ikka-neutral-700: #dccebf;
-  --ikka-neutral-800: #ede3d7;
-  --ikka-neutral-900: #f5ede4;
-  --ikka-neutral-950: #fbf5ed;
+  --ikka-felt: #181715;
+  --ikka-felt-ink: #F5F2EB;
+  --ikka-footer: #0E0D0C;
+  --ikka-footer-ink: #F5F2EB;
+  --ikka-footer-muted: #A69F95;
+  --ikka-neutral-50: #1C1B19;
+  --ikka-neutral-100: #252320;
+  --ikka-neutral-200: #33302B;
+  --ikka-neutral-300: #48443D;
+  --ikka-neutral-400: #7A746B;
+  --ikka-neutral-500: #A69F95;
+  --ikka-neutral-600: #C2BBB0;
+  --ikka-neutral-700: #D8D2C7;
+  --ikka-neutral-800: #EAE5DC;
+  --ikka-neutral-900: #F5F2EB;
+  --ikka-neutral-950: #FFFFFF;
   --background: var(--ikka-page);
   --foreground: var(--ikka-ink);
   --card: var(--ikka-surface);
@@ -252,6 +254,7 @@
 
   body {
     font-family: var(
+      --font-body,
       --font-sans,
       "Inter",
       -apple-system,
@@ -267,7 +270,7 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    line-height: 1.6;
+    line-height: 1.65;
     letter-spacing: -0.006em;
   }
 }
@@ -1293,6 +1296,14 @@
   text-transform: uppercase;
   color: var(--ikka-muted);
   margin-bottom: 0.75rem;
+}
+
+.display-heading,
+.hero-editorial-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
 }
 
 .font-editorial,

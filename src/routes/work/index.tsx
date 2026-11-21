@@ -96,9 +96,12 @@ function WorkPage() {
               <Spade className="w-3.5 h-3.5" />
               <span>Selected portfolio</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-[-0.035em] text-[var(--ikka-ink)] mb-4 overflow-wrap-break-word min-w-0">
+            <h1
+              className="text-4xl md:text-6xl font-normal tracking-[-0.025em] text-[var(--ikka-ink)] mb-4 overflow-wrap-break-word min-w-0"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
               Case studies &{" "}
-              <span className="font-editorial text-[1.12em] font-normal text-[var(--ikka-accent)]">
+              <span className="font-editorial text-[1.08em] font-normal text-[var(--ikka-accent)]">
                 shipped work.
               </span>
             </h1>
@@ -108,28 +111,30 @@ function WorkPage() {
               audience.
             </p>
           </div>
+        </div>
 
-          {/* ── Standout Work Showcase Carousel: Smaller Frames, Zero Fades, 100% Sharp & High Contrast ── */}
-          <div
-            className="w-full h-[260px] sm:h-[300px] md:h-[340px] rounded-3xl overflow-hidden border border-[var(--ikka-line)]/60 shadow-xl relative mb-12 bg-[var(--ikka-surface)]/80 backdrop-blur-md"
-            aria-label="Interactive Project Showcase Carousel"
-          >
-            <GridMotion
-              items={ikkaGridItems}
-              rows={5}
-              aspectRatio={1.2}
-              gap={10}
-              angle={-4}
-              tilt={0}
-              speed={9}
-              dim={0}
-              grayscale={false}
-              spotlight={0.2}
-              fade={0}
-              className="w-full h-full"
-            />
-          </div>
+        {/* ── Standout Work Showcase Carousel: Full Page-Wide 100vw Showcase ── */}
+        <div
+          className="w-full relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] h-[340px] sm:h-[400px] md:h-[460px] border-y border-[var(--ikka-line)] bg-[var(--ikka-surface)]/60 backdrop-blur-md my-12 overflow-hidden select-none"
+          aria-label="Interactive Project Showcase Carousel"
+        >
+          <GridMotion
+            items={ikkaGridItems}
+            rows={5}
+            aspectRatio={1.2}
+            gap={10}
+            angle={-4}
+            tilt={0}
+            speed={9}
+            dim={0}
+            grayscale={false}
+            spotlight={0.2}
+            fade={0}
+            className="w-full h-full"
+          />
+        </div>
 
+        <div className="max-w-6xl mx-auto px-6 relative z-10">
           {/* Filter Pills with Specific Transitions & High Contrast */}
           <div className="flex flex-wrap items-center gap-2 mb-12">
             {categories.map((cat) => (

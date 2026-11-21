@@ -131,9 +131,12 @@ function ServicesPage() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="max-w-3xl mb-16">
             <span className="eyebrow">CAPABILITIES</span>
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-[-0.035em] text-[var(--ikka-ink)] mb-6 overflow-wrap-break-word min-w-0">
+            <h1
+              className="text-4xl md:text-6xl font-normal tracking-[-0.025em] text-[var(--ikka-ink)] mb-6 overflow-wrap-break-word min-w-0"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
               Services tailored for{" "}
-              <span className="font-editorial text-[1.12em] font-normal text-[var(--ikka-accent)]">
+              <span className="font-editorial text-[1.08em] font-normal text-[var(--ikka-accent)]">
                 customer conversion.
               </span>
             </h1>
