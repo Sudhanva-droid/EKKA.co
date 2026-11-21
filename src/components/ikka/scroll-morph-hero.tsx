@@ -332,8 +332,8 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
     offset: ["start start", "end end"],
   });
 
-  const exitFade = useTransform(scrollYProgress, [0.82, 1.0], [1, 0]);
-  const exitDrop = useTransform(scrollYProgress, [0.82, 1.0], [0, 48]);
+  const exitFade = useTransform(scrollYProgress, [0.88, 1.0], [1, 0.15]);
+  const exitDrop = useTransform(scrollYProgress, [0.88, 1.0], [0, 24]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     setScrollYProgressVal(latest);
@@ -449,6 +449,12 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
   const ringOpacity = Math.max(0, 1 - scrollYProgressVal / 0.28);
   const ringScale = 1 - scrollYProgressVal * 0.10;
 
+  // Fanned-arc editorial block: fades in smoothly from morphValue 0.55 -> 0.85, stays 1 through scrollYProgress 0.90
+  const fannedIn = Math.min(1, Math.max(0, (morphValue - 0.55) / 0.30));
+  const fannedOut =
+    scrollYProgressVal > 0.90 ? Math.max(0, 1 - (scrollYProgressVal - 0.90) / 0.10) : 1;
+  const fannedArcOpacity = fannedIn * fannedOut;
+
   // Smooth scroll down trigger for the "Scroll to explore" cue
   const handleScrollCue = () => {
     if (typeof window !== "undefined") {
@@ -465,12 +471,12 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
     <div
       ref={fallbackRef}
       onMouseMove={handleMouseMove}
-      className="sticky top-0 w-full h-[100svh] flex items-center justify-center overflow-hidden bg-transparent select-none"
+      className="sticky top-0 w-full h-[100svh] flex items-center justify-center overflow-visible bg-transparent select-none"
       style={{ perspective: 1200 }}
       role="region"
       aria-label="Interactive Card Deck Hero"
     >
-      {/* ── 16-Card Morphing Stage (Soft gradient mask + exit dissolve) ── */}
+      {/* ── 16-Card Morphing Stage (Soft exit dissolve + overflow-visible) ── */}
       <motion.div
         className={`absolute inset-0 z-0 transition-opacity duration-300 ${
           morphValue > 0.6 ? "pointer-events-auto" : "pointer-events-none"
@@ -478,10 +484,6 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
         style={{
           opacity: exitFade,
           y: exitDrop,
-          maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 10%, black 82%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 10%, black 82%, transparent 100%)",
         }}
       >
         {DECK_CARDS.map((card, index) => {
@@ -598,6 +600,54 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
             <span>Scroll to explore</span>
             <ArrowDown className="w-3 h-3 animate-bounce text-[var(--ikka-accent)]" />
           </button>
+        </div>
+      </div>
+
+      {/* ── State 2: Fanned-Arc Editorial Block (Visible throughout 0.40 -> 0.90, z-20) ── */}
+      <div
+        className="absolute inset-x-0 top-[17%] md:top-[19%] flex flex-col items-center justify-center text-center px-4 sm:px-6 z-20 transition-all duration-200 ease-out"
+        style={{
+          opacity: fannedArcOpacity,
+          transform: `translateY(${(1 - fannedIn) * 16}px)`,
+          pointerEvents: fannedArcOpacity > 0.6 ? "auto" : "none",
+        }}
+      >
+        <div className="text-xs sm:text-sm font-mono tracking-widest text-[var(--ikka-accent)] uppercase mb-2.5 font-medium">
+          Shipped platforms &amp; standout brands.
+        </div>
+
+        <h2
+          className="text-2xl sm:text-3xl md:text-4xl font-normal tracking-[-0.03em] leading-[1.12] text-[var(--ikka-ink)] max-w-2xl overflow-wrap-break-word"
+          style={{ fontFamily: "var(--font-display)" }}
+        >
+          Partnering with ambitious founders to engineer high-performance platforms and enduring identities.
+        </h2>
+
+        <p className="max-w-xl mx-auto text-xs sm:text-sm text-[var(--ikka-muted)] leading-relaxed mt-3 mb-6">
+          A technology, digital, and creative studio partnering with ambitious founders and legacy operators to craft exceptional digital experiences.
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
+          <Button
+            asChild
+            size="lg"
+            className="h-10 sm:h-11 rounded-full bg-[var(--ikka-accent)] text-[var(--ikka-accent-contrast)] hover:bg-[var(--ikka-accent)]/90 font-semibold px-6 text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-200"
+          >
+            <a href="#selected-work">
+              Explore our work <ArrowDown className="ml-1 w-3.5 h-3.5" />
+            </a>
+          </Button>
+
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="h-10 sm:h-11 rounded-full border-[var(--ikka-line-strong)] bg-[var(--ikka-surface)]/90 hover:bg-[var(--ikka-surface)] text-[var(--ikka-ink)] font-semibold px-6 text-xs sm:text-sm hover:border-[var(--ikka-accent)] shadow-sm hover:shadow-md transition-all duration-200"
+          >
+            <Link to="/contact">
+              Start a project <ArrowUpRight className="ml-1 w-3.5 h-3.5" />
+            </Link>
+          </Button>
         </div>
       </div>
     </div>
