@@ -14,6 +14,7 @@ describe("App routing", () => {
     { path: "/work", id: "/work/" },
     { path: "/work/memora-vacations", id: "/work/$slug" },
     { path: "/services", id: "/services" },
+    { path: "/about", id: "/about" },
     { path: "/contact", id: "/contact" },
     { path: "/privacy", id: "/privacy" },
     { path: "/startups", id: "/startups" },

@@ -127,8 +127,7 @@ export function playCardSnapSound() {
   }
 }
 
-export function SiteHeader() {
-  const [open, setOpen] = useState(false);
+export function useTactileSound() {
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
     if (typeof window !== "undefined") {
       try {
@@ -139,6 +138,39 @@ export function SiteHeader() {
     }
     return true;
   });
+
+  const toggleSound = () => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem("ikka-sound", next ? "true" : "false");
+      } catch {
+        // ignore
+      }
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("ikka:sound-change", { detail: { enabled: next } }));
+      }
+      if (next) playCardSnapSound();
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    const onSoundChange = (e: Event) => {
+      const custom = e as CustomEvent<{ enabled: boolean }>;
+      if (custom.detail && typeof custom.detail.enabled === "boolean") {
+        setSoundEnabled(custom.detail.enabled);
+      }
+    };
+    window.addEventListener("ikka:sound-change", onSoundChange);
+    return () => window.removeEventListener("ikka:sound-change", onSoundChange);
+  }, []);
+
+  return { soundEnabled, toggleSound };
+}
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     if (typeof document !== "undefined") {
       if (document.documentElement.dataset["ikkaTheme"] === "light") return "light";
@@ -202,22 +234,6 @@ export function SiteHeader() {
 
   const toggleTheme = () => setTheme((current) => (current === "light" ? "dark" : "light"));
 
-  const toggleSound = () => {
-    setSoundEnabled((prev) => {
-      const next = !prev;
-      try {
-        window.localStorage.setItem("ikka-sound", next ? "true" : "false");
-      } catch {
-        // ignore
-      }
-      if (typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent("ikka:sound-change", { detail: { enabled: next } }));
-      }
-      if (next) playCardSnapSound();
-      return next;
-    });
-  };
-
   const handleMagneticMove = (e: React.PointerEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
@@ -262,8 +278,7 @@ export function SiteHeader() {
   const navItems = [
     { label: "Work", to: "/work" as const },
     { label: "Services", to: "/services" as const },
-    { label: "About", to: "/" as const, hash: "about" },
-    { label: "Contact", to: "/contact" as const },
+    { label: "About", to: "/about" as const },
   ];
 
   return (
@@ -294,12 +309,11 @@ export function SiteHeader() {
               <span className="sr-only">ekka</span>
             </Link>
             <div className="site-header__pill-nav" data-pill-nav>
-              <nav className="desktop-nav" aria-label="Main navigation">
+              <nav className="desktop-nav flex items-center gap-6" aria-label="Main navigation">
                 {navItems.map((item) => (
                   <Link
                     key={item.label}
                     to={item.to}
-                    {...("hash" in item ? { hash: item.hash } : {})}
                     className="nav-link"
                     onPointerMove={handleMagneticMove}
                     onPointerLeave={handleMagneticLeave}
@@ -308,19 +322,6 @@ export function SiteHeader() {
                   </Link>
                 ))}
               </nav>
-              <button
-                className="theme-toggle"
-                type="button"
-                onClick={toggleSound}
-                aria-label={soundEnabled ? "Mute tactile sound" : "Enable tactile sound"}
-                title={soundEnabled ? "Mute tactile sound" : "Enable tactile sound"}
-              >
-                {soundEnabled ? (
-                  <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
-                ) : (
-                  <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />
-                )}
-              </button>
               <button
                 className="theme-toggle"
                 type="button"
@@ -379,15 +380,25 @@ export function SiteHeader() {
             <Link
               key={item.label}
               to={item.to}
-              {...("hash" in item ? { hash: item.hash } : {})}
               tabIndex={open ? 0 : -1}
               className="mobile-nav-link"
+              onClick={() => setOpen(false)}
             >
               <span>0{index + 1}</span>
               {item.label}
               <ArrowUpRight />
             </Link>
           ))}
+          <Link
+            to="/contact"
+            tabIndex={open ? 0 : -1}
+            className="mobile-nav-link font-semibold text-[var(--ikka-accent)]"
+            onClick={() => setOpen(false)}
+          >
+            <span>04</span>
+            Let’s talk
+            <ArrowUpRight />
+          </Link>
         </nav>
         <div className="flex items-center pt-6 border-t border-[var(--ikka-line)]">
           <button
@@ -406,6 +417,8 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const { soundEnabled, toggleSound } = useTactileSound();
+
   return (
     <footer className="site-footer">
       <div className="site-footer__main">
@@ -426,9 +439,7 @@ export function SiteFooter() {
           <span className="eyebrow">EXPLORE</span>
           <Link to="/work">Work</Link>
           <Link to="/services">Services</Link>
-          <Link to="/" hash="about">
-            About
-          </Link>
+          <Link to="/about">About</Link>
         </div>
         <div className="footer-links">
           <span className="eyebrow">SAY HELLO</span>
@@ -440,6 +451,20 @@ export function SiteFooter() {
       </div>
       <div className="site-footer__bottom">
         <span>© {new Date().getFullYear()} ekka</span>
+        <button
+          className="inline-flex items-center gap-1.5 opacity-60 hover:opacity-100 transition-opacity text-[11px] font-mono cursor-pointer"
+          type="button"
+          onClick={toggleSound}
+          aria-label={soundEnabled ? "Mute tactile sound" : "Enable tactile sound"}
+          title={soundEnabled ? "Mute tactile sound" : "Enable tactile sound"}
+        >
+          {soundEnabled ? (
+            <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+          ) : (
+            <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />
+          )}
+          <span>{soundEnabled ? "Tactile Sound: On" : "Tactile Sound: Muted"}</span>
+        </button>
         <span>YOUR ACE IN BUSINESS</span>
       </div>
     </footer>

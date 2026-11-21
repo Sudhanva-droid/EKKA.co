@@ -55,20 +55,21 @@ export const ikkaGridItems: GridMotionItem[] = [
 
 export function MinimalHomeExperience() {
   const [, setCurrentTheme] = useState<"light" | "dark">("dark");
-  const [isRevealed, setIsRevealed] = useState(() => {
-    if (typeof window === "undefined") return true;
-    try {
-      return (
-        window.sessionStorage.getItem("ikka-intro-seen") === "1" ||
-        document.documentElement.dataset["ikkaIntroSeen"] === "true" ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      );
-    } catch {
-      return true;
-    }
-  });
+  const [isRevealed, setIsRevealed] = useState(false);
 
   useEffect(() => {
+    try {
+      const isSeen =
+        window.sessionStorage.getItem("ikka-intro-seen") === "1" ||
+        document.documentElement.dataset["ikkaIntroSeen"] === "true" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (isSeen) {
+        setIsRevealed(true);
+      }
+    } catch {
+      setIsRevealed(true);
+    }
+
     const handleReveal = () => setIsRevealed(true);
     const handleReplay = () => setIsRevealed(false);
     window.addEventListener("ikka:scene-reveal", handleReveal);

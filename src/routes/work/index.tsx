@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Play, Sparkles } from "lucide-react";
 import { SiteLayout, Spade } from "@/components/ikka/site";
 import { GridMotion } from "@/components/ikka/grid-motion";
 import { ikkaGridItems } from "@/components/ikka/minimal-home-experience";
 import { projects, projectFactsNote, type Project } from "@/lib/ikka-data";
+import memoraCover from "@/assets/projects/memora.webp.asset.json";
+import dyuCover from "@/assets/projects/dyu-art-cafe.webp.asset.json";
+import cafeCover from "@/assets/projects/cafe-here-now.webp.asset.json";
 
 export const Route = createFileRoute("/work/")({
   head: () => ({
@@ -33,6 +36,41 @@ const PROJECT_BRAND_FALLBACKS: Record<string, string> = {
   "nayak-labs": "/brand/png/3d/Ikka_3D_spade_copper.png",
   "under25-universe": "/brand/png/cards/Ikka_Card_Back.png",
 };
+
+const FLOATING_PREVIEWS = [
+  {
+    slug: "memora-vacations",
+    title: "Memora Vacations",
+    discipline: "TRAVEL PLATFORM",
+    subtitle: "Headless Booking Architecture",
+    image: memoraCover.url,
+    placement: "top-6 left-2 xl:left-8 -rotate-3",
+  },
+  {
+    slug: "dyu-art-cafe",
+    title: "Dyu Art Cafe",
+    discipline: "HOSPITALITY",
+    subtitle: "Digital Flagship & Menu",
+    image: dyuCover.url,
+    placement: "bottom-4 left-6 xl:left-12 rotate-2",
+  },
+  {
+    slug: "cafe-here-and-now",
+    title: "Cafe Here & Now",
+    discipline: "LITERARY CAFE",
+    subtitle: "Story & Cultural Hub",
+    image: cafeCover.url,
+    placement: "top-8 right-2 xl:right-8 rotate-3",
+  },
+  {
+    slug: "under25-svu",
+    title: "Under25 SVU",
+    discipline: "CREATIVE & COMMUNITY",
+    subtitle: "1.8M+ Organic Views",
+    image: "/brand/png/cards/Ikka_Card_Back.png",
+    placement: "bottom-6 right-6 xl:right-12 -rotate-2",
+  },
+];
 
 function ProjectCardVisual({ project, isFirst }: { project: Project; isFirst: boolean }) {
   const [imgSrc, setImgSrc] = useState<string | null>(
@@ -89,71 +127,109 @@ function WorkPage() {
 
   return (
     <SiteLayout>
-      <section className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden border-b border-[var(--ikka-line)]">
-        <div className="max-w-6xl mx-auto px-6 relative z-10">
-          <div className="max-w-3xl mb-8">
-            <div className="inline-flex items-center gap-2 mb-3 text-xs font-semibold text-[var(--ikka-accent)]">
-              <Spade className="w-3.5 h-3.5" />
-              <span>Selected portfolio</span>
-            </div>
-            <h1
-              className="text-4xl md:text-6xl font-normal tracking-[-0.025em] text-[var(--ikka-ink)] mb-4 overflow-wrap-break-word min-w-0"
-              style={{ fontFamily: "var(--font-display)" }}
+      {/* ── 1. Claude Startups-Inspired Editorial Hero with Floating Peripheral Media Cards ── */}
+      <section className="relative pt-28 pb-14 md:pt-36 md:pb-20 overflow-hidden bg-[var(--ikka-page)] border-b border-[var(--ikka-line)]">
+        {/* Floating Peripheral Cards Container (Desktop Only) */}
+        <div className="absolute inset-0 max-w-[1440px] mx-auto pointer-events-none hidden lg:block overflow-hidden" aria-hidden="true">
+          {FLOATING_PREVIEWS.map((card) => (
+            <Link
+              key={card.slug}
+              to="/work/$slug"
+              params={{ slug: card.slug }}
+              className={`absolute ${card.placement} w-56 xl:w-64 p-3 rounded-2xl bg-[var(--ikka-surface)] border border-[var(--ikka-line-strong)] shadow-lg hover:shadow-2xl hover:scale-105 hover:rotate-0 transition-all duration-300 pointer-events-auto group cursor-pointer z-10`}
             >
-              Case studies &{" "}
-              <span className="font-editorial text-[1.08em] font-normal text-[var(--ikka-accent)]">
-                shipped work.
-              </span>
-            </h1>
-            <p className="text-lg text-[var(--ikka-muted)] leading-relaxed">
-              Every business has its own edge. Here is how we helped travel platforms, literary
-              cafés, campus communities, and creative labs tell their story and scale their
-              audience.
-            </p>
+              <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[var(--ikka-surface-muted)] mb-2.5 border border-[var(--ikka-line)]">
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-[var(--ikka-surface)]/90 backdrop-blur-sm border border-[var(--ikka-line)] flex items-center justify-center text-[var(--ikka-ink)] opacity-80 group-hover:opacity-100 group-hover:text-[var(--ikka-accent)] transition-all">
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </div>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[10px] uppercase tracking-wider font-semibold text-[var(--ikka-accent)]">
+                  {card.discipline}
+                </span>
+                <span className="font-mono text-[10px] text-[var(--ikka-muted)]">
+                  Case study
+                </span>
+              </div>
+              <h4 className="text-sm font-bold text-[var(--ikka-ink)] mt-0.5 truncate group-hover:text-[var(--ikka-accent)] transition-colors">
+                {card.title}
+              </h4>
+            </Link>
+          ))}
+        </div>
+
+        {/* Centered Editorial Hero Block */}
+        <div className="max-w-4xl mx-auto px-6 relative z-20 text-center">
+          <div className="inline-flex items-center justify-center gap-2 mb-4 text-xs font-semibold text-[var(--ikka-accent)]">
+            <Spade className="w-3.5 h-3.5" />
+            <span>Selected work & proof of craft</span>
           </div>
-        </div>
 
-        {/* ── Standout Work Showcase Carousel: Full Page-Wide 100vw Showcase ── */}
-        <div
-          className="w-full relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] h-[340px] sm:h-[400px] md:h-[460px] border-y border-[var(--ikka-line)] bg-[var(--ikka-surface)]/60 backdrop-blur-md my-12 overflow-hidden select-none"
-          aria-label="Interactive Project Showcase Carousel"
-        >
-          <GridMotion
-            items={ikkaGridItems}
-            rows={5}
-            aspectRatio={1.2}
-            gap={10}
-            angle={-4}
-            tilt={0}
-            speed={9}
-            dim={0}
-            grayscale={false}
-            spotlight={0.2}
-            fade={0}
-            className="w-full h-full"
-          />
-        </div>
+          <h1
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-normal tracking-[-0.025em] text-[var(--ikka-ink)] mb-5 leading-[1.08] overflow-wrap-break-word min-w-0"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Shipped platforms &{" "}
+            <span className="font-editorial text-[1.08em] font-normal text-[var(--ikka-accent)]">
+              standout brands.
+            </span>
+          </h1>
 
-        <div className="max-w-6xl mx-auto px-6 relative z-10">
-          {/* Filter Pills with Specific Transitions & High Contrast */}
-          <div className="flex flex-wrap items-center gap-2 mb-12">
+          <p className="text-base sm:text-lg md:text-xl text-[var(--ikka-muted)] leading-relaxed max-w-2xl mx-auto mb-10 font-normal">
+            We partner directly with ambitious founders to engineer high-converting digital platforms,
+            viral reels, and category-defining brand identities.
+          </p>
+
+          {/* Centered Filter Pills */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             {categories.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setFilter(cat)}
-                className={`px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none motion-reduce:transform-none ${
+                className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)] active:scale-[0.98] cursor-pointer ${
                   filter === cat
                     ? "bg-[var(--ikka-accent)] text-[var(--ikka-accent-contrast)] border border-[var(--ikka-accent)] shadow-sm"
-                    : "bg-[var(--ikka-surface)] border border-[var(--ikka-line)] text-[var(--ikka-ink)] hover:border-[var(--ikka-accent)] hover:text-[var(--ikka-accent)]"
+                    : "bg-[var(--ikka-surface)] border border-[var(--ikka-line-strong)] text-[var(--ikka-ink)] hover:border-[var(--ikka-accent)] hover:text-[var(--ikka-accent)]"
                 }`}
               >
                 {cat} {cat === "All" ? `(${projects.length})` : ""}
               </button>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* Projects Grid */}
+      {/* ── 2. Full-Width Kinetic Showcase Strip (100vw Edge-to-Edge) ── */}
+      <div
+        className="w-full relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] h-[340px] sm:h-[400px] md:h-[460px] border-y border-[var(--ikka-line-strong)] bg-[var(--ikka-surface)]/80 backdrop-blur-md mb-16 overflow-hidden select-none"
+        aria-label="Interactive Project Showcase Carousel"
+      >
+        <GridMotion
+          items={ikkaGridItems}
+          rows={5}
+          aspectRatio={1.2}
+          gap={10}
+          angle={-4}
+          tilt={0}
+          speed={9}
+          dim={0}
+          grayscale={false}
+          spotlight={0.2}
+          fade={0}
+          className="w-full h-full"
+        />
+      </div>
+
+      {/* ── 3. High-Contrast Case Study Grid ── */}
+      <section className="pb-24 md:pb-32">
+        <div className="max-w-6xl mx-auto px-6 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
             {filtered.map((project: Project, idx: number) => (
               <article
@@ -179,7 +255,7 @@ function WorkPage() {
                     {project.title}
                   </h2>
 
-                  <p className="text-[var(--ikka-muted)] text-sm md:text-base leading-relaxed mb-6">
+                  <p className="text-[var(--ikka-muted)] text-sm md:text-base leading-relaxed mb-6 font-normal">
                     {project.summary}
                   </p>
 
@@ -219,9 +295,9 @@ function WorkPage() {
             ))}
           </div>
 
-          <div className="mt-16 p-6 rounded-xl bg-[var(--ikka-surface)] border border-[var(--ikka-line)] text-center">
+          <div className="mt-16 p-6 rounded-2xl bg-[var(--ikka-surface)] border border-[var(--ikka-line)] text-center">
             <p className="text-xs text-[var(--ikka-muted)] italic mb-2">* {projectFactsNote}</p>
-            <p className="text-xs text-[var(--ikka-muted)]">
+            <p className="text-xs text-[var(--ikka-muted)] font-normal">
               Need a similar outcome for your business?{" "}
               <Link to="/contact" className="text-[var(--ikka-accent)] underline font-semibold">
                 Start a discussion with our team

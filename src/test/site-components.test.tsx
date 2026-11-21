@@ -68,7 +68,7 @@ describe("SiteHeader and Theme System", () => {
     expect(nav).toHaveTextContent("Services");
     expect(nav).toHaveTextContent("About");
     expect(nav).not.toHaveTextContent("Process");
-    expect(nav).toHaveTextContent("Contact");
+    expect(screen.getByRole("link", { name: /let’s talk/i })).toBeInTheDocument();
   });
 
   it("theme toggle announces the theme it will switch to and updates HTML class", () => {
