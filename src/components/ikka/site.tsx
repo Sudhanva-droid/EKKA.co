@@ -235,13 +235,19 @@ export function SiteHeader() {
   const toggleTheme = () => setTheme((current) => (current === "light" ? "dark" : "light"));
 
   const handleMagneticMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.buttons > 0) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const relX = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
     const relY = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-    const pullX = Math.max(-3, Math.min(3, relX * 3));
-    const pullY = Math.max(-3, Math.min(3, relY * 3));
+    const pullX = Math.max(-2, Math.min(2, relX * 2));
+    const pullY = Math.max(-2, Math.min(2, relY * 2));
     e.currentTarget.style.transform = `translate3d(${pullX}px, ${pullY}px, 0)`;
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    e.currentTarget.style.transform = "";
   };
 
   const handleMagneticLeave = (e: React.PointerEvent<HTMLElement>) => {
@@ -316,6 +322,7 @@ export function SiteHeader() {
                     to={item.to}
                     className="nav-link"
                     onPointerMove={handleMagneticMove}
+                    onPointerDown={handlePointerDown}
                     onPointerLeave={handleMagneticLeave}
                   >
                     <span className="nav-link__label">{item.label}</span>
@@ -335,6 +342,7 @@ export function SiteHeader() {
                 asChild
                 className="nav-cta"
                 onPointerMove={handleMagneticMove}
+                onPointerDown={handlePointerDown}
                 onPointerLeave={handleMagneticLeave}
               >
                 <Link to="/contact">
@@ -572,7 +580,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
   const [introStage, setIntroStage] = useState<IntroStage>(() => {
     if (
-      typeof document !== "undefined" &&
+      typeof window !== "undefined" &&
+      location.pathname === "/" &&
       document.documentElement.dataset["ikkaIntroPending"] === "true"
     ) {
       return "resting";
@@ -583,6 +592,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof window === "undefined" || location.pathname !== "/") {
       delete document.documentElement.dataset["ikkaIntroPending"];
+      setIntroStage("done");
       return;
     }
     const search = window.location.search || "";
@@ -754,6 +764,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     if (mainContent) {
       gsap.set(mainContent, { autoAlpha: 0, y: 22 });
     }
+
+    // Immediately clear ikkaIntroPending right after gsap.set positions the centered spade at (cx, cy)
+    delete document.documentElement.dataset["ikkaIntroPending"];
 
     // Beat 1: Smooth spade glide starting at t = 0.05s with single continuous expo.inOut
     timers.resting = window.setTimeout(() => {

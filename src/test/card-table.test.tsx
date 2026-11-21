@@ -104,34 +104,24 @@ describe("MinimalHomeExperience (Minimal Signature Homepage)", () => {
     expect(screen.getByRole("button", { name: /next portfolio project/i })).toBeInTheDocument();
   });
 
-  it("renders the 4-step sprint method, six disciplines, and FAQ accordion", () => {
+  it("keeps the homepage streamlined to hero, selected work, and flagship CTA", () => {
     render(<MinimalHomeExperience />);
 
-    // 4-step process
-    expect(screen.getByText("Understand")).toBeInTheDocument();
-    expect(screen.getByText("Plan")).toBeInTheDocument();
-    expect(screen.getByText("Build")).toBeInTheDocument();
-    expect(screen.getByText("Grow")).toBeInTheDocument();
-
-    // Core disciplines
-    expect(screen.getByText("Websites")).toBeInTheDocument();
-    expect(screen.getByText("Social media & reels")).toBeInTheDocument();
-    expect(screen.getByText("Brand identity")).toBeInTheDocument();
-    expect(screen.getByText("Google presence")).toBeInTheDocument();
-    expect(screen.getByText("Ads & marketing")).toBeInTheDocument();
-    expect(screen.getByText("Apps & anything else")).toBeInTheDocument();
-
-    // Link to /services
-    const exploreServicesLink = screen.getByRole("link", {
-      name: /explore full service breakdown/i,
-    });
-    expect(exploreServicesLink).toBeInTheDocument();
-    expect(exploreServicesLink).toHaveAttribute("href", "/services");
-
-    // FAQ Accordion
+    // Hero and CTA headings exist
     expect(
-      screen.getByRole("button", { name: /what does ekka help businesses build\?/i }),
+      screen.getByRole("heading", {
+        level: 1,
+        name: /we build platforms, brands, and content that convert/i,
+      }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /ready to build your next flagship/i }),
+    ).toBeInTheDocument();
+
+    // Redundant sections are offloaded to dedicated /services and /about routes
+    expect(screen.queryByText("Six core disciplines.")).not.toBeInTheDocument();
+    expect(screen.queryByText("Four steps from discovery to growth.")).not.toBeInTheDocument();
+    expect(screen.queryByText("Clear answers before we start.")).not.toBeInTheDocument();
   });
 
   it("renders contact CTA banner and handles unmount cleanly", () => {

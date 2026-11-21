@@ -74,6 +74,75 @@ function createFeltTexture(theme: "light" | "dark"): THREE.CanvasTexture {
 }
 
 /**
+ * Loads high-res card art asynchronously over a synchronous warm parchment placeholder.
+ * Prevents playing cards from ever rendering pitch-black while textures decode.
+ */
+function loadCardTextureWithPlaceholder(
+  url: string,
+  isDark: boolean,
+  label = "EKKA",
+): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 714;
+  const ctx = canvas.getContext("2d")!;
+
+  // 1. Synchronous warm parchment card stock
+  ctx.fillStyle = isDark ? "#241812" : "#FAF6EF";
+  ctx.fillRect(0, 0, 512, 714);
+
+  // Subtle interior borders
+  ctx.strokeStyle = isDark ? "rgba(212, 163, 89, 0.45)" : "rgba(201, 100, 66, 0.38)";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(24, 24, 464, 666);
+
+  ctx.strokeStyle = isDark ? "rgba(212, 163, 89, 0.2)" : "rgba(201, 100, 66, 0.18)";
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(32, 32, 448, 650);
+
+  try {
+    ctx.save();
+    ctx.translate(256, 330);
+    const scale = 0.58;
+    ctx.scale(scale, scale);
+    ctx.translate(-123.5, -142.5);
+    ctx.fillStyle = isDark ? "#D4A359" : "#C96442";
+    const p = new Path2D(IKKA_SPADE_PATH);
+    ctx.fill(p, "evenodd");
+    ctx.restore();
+  } catch {
+    // Fallback if Path2D is unavailable
+  }
+
+  ctx.font = "bold 26px serif";
+  ctx.fillStyle = isDark ? "#D4A359" : "#191816";
+  ctx.textAlign = "center";
+  ctx.fillText(label, 256, 468);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.generateMipmaps = true;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.anisotropy = 8;
+  texture.needsUpdate = true;
+
+  // 2. Asynchronously load high-res card art and hot-swap
+  if (typeof Image !== "undefined") {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      ctx.clearRect(0, 0, 512, 714);
+      ctx.drawImage(img, 0, 0, 512, 714);
+      texture.needsUpdate = true;
+    };
+    img.src = url;
+  }
+
+  return texture;
+}
+
+/**
  * Minimal atmospheric 3D round table scene with standing upright IKKA cards.
  * Features:
  * - Upright standing cards in 3D perspective with realistic thickness and crisp foil edges.
@@ -301,28 +370,28 @@ export function MinimalTableScene({
     const cardHeight = 1.6;
     const cardThickness = 0.032;
 
-    const textureLoader = new THREE.TextureLoader();
-    const setupTexture = (tex: THREE.Texture) => {
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.generateMipmaps = true;
-      tex.minFilter = THREE.LinearMipmapLinearFilter;
-      tex.magFilter = THREE.LinearFilter;
-      tex.anisotropy = 8;
-      tex.needsUpdate = true;
-    };
+    const isDark = currentTheme === "dark";
+    const cardBaseColor = isDark ? 0xf5eee3 : 0xfaf6ef;
 
-    const cardAceTexture = textureLoader.load(
+    const cardAceTexture = loadCardTextureWithPlaceholder(
       "/brand/png/cards/Ikka_Card_Ace_of_Build.png",
-      setupTexture,
+      isDark,
+      "ACE OF BUILD",
     );
-    const cardBackTexture = textureLoader.load("/brand/png/cards/Ikka_Card_Back.png", setupTexture);
-    const cardKingTexture = textureLoader.load(
+    const cardBackTexture = loadCardTextureWithPlaceholder(
+      "/brand/png/cards/Ikka_Card_Back.png",
+      isDark,
+      "EKKA",
+    );
+    const cardKingTexture = loadCardTextureWithPlaceholder(
       "/brand/png/cards/Ikka_Card_King_of_Growth.png",
-      setupTexture,
+      isDark,
+      "KING OF GROWTH",
     );
-    const cardQueenTexture = textureLoader.load(
+    const cardQueenTexture = loadCardTextureWithPlaceholder(
       "/brand/png/cards/Ikka_Card_Queen_of_Automation.png",
-      setupTexture,
+      isDark,
+      "QUEEN OF AUTO",
     );
 
     const projectCardTextures = [
@@ -348,11 +417,13 @@ export function MinimalTableScene({
       createCardEdgeMat(),
       createCardEdgeMat(),
       new THREE.MeshStandardMaterial({
+        color: cardBaseColor,
         map: initialTexture,
         roughness: 0.32,
         metalness: 0.04,
       }),
       new THREE.MeshStandardMaterial({
+        color: cardBaseColor,
         map: cardBackTexture,
         roughness: 0.32,
         metalness: 0.04,
@@ -365,11 +436,13 @@ export function MinimalTableScene({
       createCardEdgeMat(),
       createCardEdgeMat(),
       new THREE.MeshStandardMaterial({
+        color: cardBaseColor,
         map: cardBackTexture,
         roughness: 0.32,
         metalness: 0.04,
       }),
       new THREE.MeshStandardMaterial({
+        color: cardBaseColor,
         map: cardKingTexture,
         roughness: 0.32,
         metalness: 0.04,

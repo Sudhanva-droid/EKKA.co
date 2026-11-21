@@ -4,24 +4,14 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
-  Code2,
-  Layers,
-  Megaphone,
-  Palette,
-  Search,
   Sparkles,
-  Video,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HeroFeaturedCarousel } from "./hero-featured-carousel";
 import { ExpandingCarousel, defaultIKKASlides } from "./expanding-carousel";
-import { FaqAccordion, defaultIKKAFaqs } from "./faq-accordion";
 import { type GridMotionItem } from "./grid-motion";
 import { Spade, IkkaLogo } from "./site";
 import {
-  services,
-  processSteps,
   projectFactsNote,
 } from "@/lib/ikka-data";
 import memoraCover from "@/assets/projects/memora.webp.asset.json";
@@ -241,151 +231,7 @@ export function MinimalHomeExperience() {
         </div>
       </section>
 
-      {/* ── 3. SERVICES SECTION: Six Core Disciplines with Seamless Open Rhythm ── */}
-      <section
-        id="services"
-        aria-label="Services and Core Disciplines"
-        className="relative py-28 sm:py-36 px-4 sm:px-6 md:px-12 transition-colors duration-300"
-      >
-        <div className="max-w-[1440px] mx-auto relative z-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-            <div className="space-y-3 max-w-2xl">
-              <h2
-                className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.025em] text-[var(--ikka-ink)] overflow-wrap-break-word min-w-0"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Six core disciplines.{" "}
-                <span className="font-editorial text-[1.08em] font-normal text-[var(--ikka-accent)]">One senior team.</span>
-              </h2>
-              <p className="text-base sm:text-lg text-[var(--ikka-muted)] leading-relaxed">
-                Direct partnership without middle layers or account managers. We execute technical builds
-                and creative campaigns under one unified roof.
-              </p>
-            </div>
-
-            <Button
-              asChild
-              variant="outline"
-              className="self-start md:self-end rounded-full border-[var(--ikka-line)] bg-[var(--ikka-surface)] hover:border-[var(--ikka-accent)] text-sm font-semibold text-[var(--ikka-ink)] transition-colors duration-200"
-            >
-              <Link to="/services">
-                Explore full service breakdown <ArrowRight className="ml-1.5 w-4 h-4" />
-              </Link>
-            </Button>
-          </div>
-
-          {/* 6 Disciplines Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {services.map((service, index) => {
-              const icons = [Code2, Video, Palette, Search, Megaphone, Sparkles];
-              const IconComponent = icons[index % icons.length] || Layers;
-
-              return (
-                <article
-                  key={service.title}
-                  className="group p-8 sm:p-9 rounded-[1.75rem] border border-[var(--ikka-line)]/60 bg-[var(--ikka-surface)]/80 backdrop-blur-xl flex flex-col justify-between hover:border-[var(--ikka-accent)]/80 hover:-translate-y-1.5 transition-[transform,border-color,box-shadow] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-sm hover:shadow-xl"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className="w-11 h-11 rounded-2xl bg-[var(--ikka-surface-muted)]/80 text-[var(--ikka-accent)] flex items-center justify-center border border-[var(--ikka-line)]/60 shadow-xs">
-                        <IconComponent className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-semibold text-[var(--ikka-muted)]">
-                        0{index + 1}
-                      </span>
-                    </div>
-
-                    <h3 className="text-xl sm:text-2xl font-bold text-[var(--ikka-ink)] group-hover:text-[var(--ikka-accent)] transition-colors duration-200">
-                      {service.title}
-                    </h3>
-
-                    <p className="text-sm text-[var(--ikka-muted)] leading-relaxed">
-                      {service.copy}
-                    </p>
-                  </div>
-
-                  <div className="pt-6 border-t border-[var(--ikka-line)]/50 mt-6 flex items-center justify-between">
-                    <span className="text-xs text-[var(--ikka-muted)]">
-                      {service.references}
-                    </span>
-                    <Link
-                      to="/contact"
-                      className="text-xs font-semibold text-[var(--ikka-accent)] hover:underline flex items-center gap-1"
-                    >
-                      Inquire <ArrowUpRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 4. SPRINT PROCESS SECTION: 4 Steps from Discovery to Growth (#process anchor) ── */}
-      <div id="how-we-work" className="relative -top-24 pointer-events-none" aria-hidden="true" />
-      <div id="about" className="relative -top-24 pointer-events-none" aria-hidden="true" />
-      <section
-        id="process"
-        aria-label="Sprint Process Method"
-        className="relative py-28 sm:py-36 px-4 sm:px-6 md:px-12 transition-colors duration-300"
-      >
-        <div className="max-w-[1440px] mx-auto relative z-10">
-          <div className="space-y-4 max-w-2xl mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--ikka-ink)] overflow-wrap-break-word min-w-0">
-              Four steps from discovery to growth.
-            </h2>
-            <p className="text-base sm:text-lg text-[var(--ikka-muted)] leading-relaxed">
-              Transparent sprint milestones, direct founder communication, and measurable shipping
-              momentum.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-            {processSteps.map(([num, title, description]) => (
-              <div
-                key={num}
-                className="p-8 sm:p-9 rounded-[1.75rem] border border-[var(--ikka-line)]/60 bg-[var(--ikka-surface)]/80 backdrop-blur-xl shadow-sm hover:border-[var(--ikka-accent)]/80 hover:-translate-y-1.5 transition-[transform,border-color,box-shadow] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col justify-between hover:shadow-xl"
-              >
-                <div className="space-y-4">
-                  <span className="text-xs font-semibold text-[var(--ikka-accent)] bg-[var(--ikka-surface-muted)] px-3 py-1 rounded-full border border-[var(--ikka-line)] inline-block">
-                    {num}
-                  </span>
-                  <h3 className="text-xl font-bold text-[var(--ikka-ink)]">{title}</h3>
-                  <p className="text-sm text-[var(--ikka-muted)] leading-relaxed">{description}</p>
-                </div>
-                <div className="pt-6 mt-6 border-t border-[var(--ikka-line)]/50 flex items-center gap-1.5 text-xs text-[var(--ikka-muted)]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--ikka-accent)]" />
-                  <span>Sprint Milestone</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 5. FAQ SECTION: Accordion Component with Verified ekka FAQs (#faq anchor) ── */}
-      <section
-        id="faq"
-        aria-label="Frequently Asked Questions"
-        className="relative py-28 sm:py-36 px-4 sm:px-6 md:px-12 transition-colors duration-300"
-      >
-        <div className="max-w-[1440px] mx-auto relative z-10">
-          <div className="text-center space-y-4 max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--ikka-ink)] overflow-wrap-break-word min-w-0">
-              Clear answers before we start.
-            </h2>
-            <p className="text-base sm:text-lg text-[var(--ikka-muted)] leading-relaxed">
-              Honest details on scope, communication, and how we deliver for founders.
-            </p>
-          </div>
-
-          {/* Accessible FAQ Accordion */}
-          <FaqAccordion items={defaultIKKAFaqs} />
-        </div>
-      </section>
-
-      {/* ── 6. CONTACT CTA BANNER SECTION (#contact anchor) ── */}
+      {/* ── 3. CONTACT CTA BANNER SECTION (#contact anchor) ── */}
       <section
         id="contact"
         aria-label="Start a project"
