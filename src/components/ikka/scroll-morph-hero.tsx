@@ -16,15 +16,9 @@ export interface DeckCard {
 }
 
 export const DECK_CARDS: DeckCard[] = [
+  // ── 1. Memora Vacations (Travel) ──
   {
     id: 1,
-    title: "Kings Coffee Co.",
-    category: "HOSPITALITY",
-    slug: "kings-coffee-co",
-    image: "/projects/kings-coffee-co/IMG_8551.jpg",
-  },
-  {
-    id: 2,
     title: "Memora Vacations",
     category: "TRAVEL",
     slug: "memora-vacations",
@@ -32,12 +26,23 @@ export const DECK_CARDS: DeckCard[] = [
     fallbackText: "Memora Vacations",
   },
   {
-    id: 3,
-    title: "Main Dining Room",
-    category: "HOSPITALITY",
-    slug: "kings-coffee-co",
-    image: "/projects/kings-coffee-co/IMG_8550.jpg",
+    id: 2,
+    title: "Travel Platform",
+    category: "TRAVEL",
+    slug: "memora-vacations",
+    image: "/brand/png/cards/Ikka_Card_Back.png",
+    fallbackText: "Memora Vacations",
   },
+  {
+    id: 3,
+    title: "Ace of Build",
+    category: "FOUNDATION",
+    slug: "memora-vacations",
+    image: "/brand/png/cards/Ikka_Card_Ace_of_Build.png",
+    isEmblem: true,
+  },
+
+  // ── 2. Under25 SVU (Content) ──
   {
     id: 4,
     title: "Under25 SVU",
@@ -48,6 +53,23 @@ export const DECK_CARDS: DeckCard[] = [
   },
   {
     id: 5,
+    title: "Campus Engine",
+    category: "CONTENT",
+    slug: "under25-svu",
+    image: "/brand/png/cards/Ikka_Card_King_of_Growth.png",
+  },
+  {
+    id: 6,
+    title: "King of Growth",
+    category: "VELOCITY",
+    slug: "under25-svu",
+    image: "/brand/png/cards/Ikka_Card_King_of_Growth.png",
+    isEmblem: true,
+  },
+
+  // ── 3. Nayak Labs (Platforms) ──
+  {
+    id: 7,
     title: "Nayak Labs",
     category: "PLATFORMS",
     slug: "nayak-labs",
@@ -55,122 +77,48 @@ export const DECK_CARDS: DeckCard[] = [
     fallbackText: "Nayak Labs",
   },
   {
-    id: 6,
-    title: "Heritage Arches",
-    category: "HOSPITALITY",
-    slug: "kings-coffee-co",
-    image: "/projects/kings-coffee-co/IMG_8552(1).jpg",
-  },
-  {
-    id: 7,
-    title: "Signature Pairings",
-    category: "HOSPITALITY",
-    slug: "kings-coffee-co",
-    image: "/projects/kings-coffee-co/drinks_paired.jpg",
-  },
-  {
     id: 8,
-    title: "Ace of Build",
-    category: "FOUNDATION",
-    slug: "memora-vacations",
-    image: "/brand/png/cards/Ikka_Card_Ace_of_Build.png",
-    isEmblem: true,
-  },
-  {
-    id: 9,
-    title: "3D Spade Emblem",
-    category: "STUDIO",
-    slug: "kings-coffee-co",
-    image: "/brand/png/3d/Ikka_3D_spade_copper.png",
-    isEmblem: true,
-  },
-  {
-    id: 10,
-    title: "King of Growth",
-    category: "VELOCITY",
-    slug: "under25-svu",
-    image: "/brand/png/cards/Ikka_Card_King_of_Growth.png",
-    isEmblem: true,
-  },
-  {
-    id: 11,
-    title: "Queen of Automation",
-    category: "INTELLIGENCE",
-    slug: "nayak-labs",
-    image: "/brand/png/cards/Ikka_Card_Queen_of_Automation.png",
-    isEmblem: true,
-  },
-  {
-    id: 12,
-    title: "Arched Window Bar",
-    category: "HOSPITALITY",
-    slug: "kings-coffee-co",
-    image: "/projects/kings-coffee-co/IMG_8551.jpg",
-  },
-  {
-    id: 13,
-    title: "Travel Platform",
-    category: "TRAVEL",
-    slug: "memora-vacations",
-    image: "/brand/png/cards/Ikka_Card_Back.png",
-    fallbackText: "Memora Vacations",
-  },
-  {
-    id: 14,
-    title: "Campus Engine",
-    category: "CONTENT",
-    slug: "under25-svu",
-    image: "/brand/png/cards/Ikka_Card_King_of_Growth.png",
-  },
-  {
-    id: 15,
     title: "Autonomous Workflows",
     category: "PLATFORMS",
     slug: "nayak-labs",
     image: "/brand/png/cards/Ikka_Card_Queen_of_Automation.png",
   },
   {
-    id: 16,
-    title: "Timber Craft",
+    id: 9,
+    title: "Queen of Automation",
+    category: "INTELLIGENCE",
+    slug: "nayak-labs",
+    image: "/brand/png/cards/Ikka_Card_Queen_of_Automation.png",
+    isEmblem: true,
+  },
+
+  // ── 4. Kings Coffee Co. (Hospitality) ──
+  {
+    id: 10,
+    title: "Arched Window Bar",
+    category: "HOSPITALITY",
+    slug: "kings-coffee-co",
+    image: "/projects/kings-coffee-co/IMG_8551.jpg",
+  },
+  {
+    id: 11,
+    title: "Main Dining Room",
     category: "HOSPITALITY",
     slug: "kings-coffee-co",
     image: "/projects/kings-coffee-co/IMG_8550.jpg",
   },
   {
-    id: 17,
-    title: "Artisan Brews",
-    category: "HOSPITALITY",
-    slug: "kings-coffee-co",
-    image: "/projects/kings-coffee-co/drinks_paired.jpg",
-  },
-  {
-    id: 18,
-    title: "Kannada Heritage",
+    id: 12,
+    title: "Heritage Arches",
     category: "HOSPITALITY",
     slug: "kings-coffee-co",
     image: "/projects/kings-coffee-co/IMG_8552(1).jpg",
   },
-  {
-    id: 19,
-    title: "Copper Identity",
-    category: "STUDIO",
-    slug: "kings-coffee-co",
-    image: "/brand/png/3d/Ikka_3D_spade_copper.png",
-    isEmblem: true,
-  },
-  {
-    id: 20,
-    title: "Signature Deck",
-    category: "STUDIO",
-    slug: "memora-vacations",
-    image: "/brand/png/cards/Ikka_Card_Back.png",
-    isEmblem: true,
-  },
 ];
 
-const TOTAL_CARDS = 20;
-const CARD_WIDTH = 76;
-const CARD_HEIGHT = 108;
+const TOTAL_CARDS = 12;
+const CARD_WIDTH = 64;
+const CARD_HEIGHT = 92;
 
 interface FlipCardProps {
   card: DeckCard;
@@ -184,6 +132,7 @@ interface FlipCardProps {
   isMobile: boolean;
   reducedMotion: boolean;
   introDone: boolean;
+  morphValue: number;
 }
 
 function FlipCard({
@@ -198,12 +147,17 @@ function FlipCard({
   isMobile,
   reducedMotion,
   introDone,
+  morphValue,
 }: FlipCardProps) {
   const [isFlipped, setIsFlipped] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [imageError, setImageError] = useState(false);
 
-  const cardWidth = isMobile ? 54 : CARD_WIDTH;
-  const cardHeight = isMobile ? 76 : CARD_HEIGHT;
+  const cardWidth = isMobile ? 48 : CARD_WIDTH;
+  const cardHeight = isMobile ? 68 : CARD_HEIGHT;
+
+  const baseOpacity = 0.58 + (0.78 - 0.58) * morphValue;
+  const finalOpacity = opacity === 0 ? 0 : isHovered ? 1.0 : baseOpacity;
 
   return (
     <motion.div
@@ -218,8 +172,8 @@ function FlipCard({
         x,
         y,
         rotate: reducedMotion ? 0 : rot,
-        scale,
-        opacity,
+        scale: isHovered ? scale * 1.05 : scale,
+        opacity: finalOpacity,
       }}
       transition={
         introDone
@@ -234,8 +188,14 @@ function FlipCard({
               delay: reducedMotion ? 0 : index * 0.025,
             }
       }
-      onMouseEnter={() => !reducedMotion && setIsFlipped(true)}
-      onMouseLeave={() => !reducedMotion && setIsFlipped(false)}
+      onMouseEnter={() => {
+        setIsHovered(true);
+        if (!reducedMotion) setIsFlipped(true);
+      }}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        if (!reducedMotion) setIsFlipped(false);
+      }}
       onClick={() => setIsFlipped((prev) => !prev)}
       role="article"
       aria-label={`${card.title} - ${card.category}`}
@@ -262,9 +222,9 @@ function FlipCard({
           }}
         >
           {imageError ? (
-            <div className="w-full h-full rounded-lg bg-gradient-to-br from-[var(--ikka-surface)] to-[var(--ikka-page)] flex flex-col items-center justify-center p-1.5 text-center border border-[var(--ikka-line)]">
-              <Spade className="w-5 h-5 text-[var(--ikka-accent)] mb-1" />
-              <span className="text-[9px] font-semibold text-[var(--ikka-ink)] line-clamp-1">
+            <div className="w-full h-full rounded-lg bg-gradient-to-br from-[var(--ikka-surface)] to-[var(--ikka-page)] flex flex-col items-center justify-center p-1 text-center border border-[var(--ikka-line)]">
+              <Spade className="w-4 h-4 text-[var(--ikka-accent)] mb-1" />
+              <span className="text-[8px] font-semibold text-[var(--ikka-ink)] line-clamp-1">
                 {card.title}
               </span>
             </div>
@@ -275,7 +235,7 @@ function FlipCard({
                 alt={card.title}
                 onError={() => setImageError(true)}
                 className={`w-full h-full ${
-                  card.isEmblem ? "object-contain p-2" : "object-cover"
+                  card.isEmblem ? "object-contain p-1.5" : "object-cover"
                 }`}
                 loading="lazy"
               />
@@ -286,7 +246,7 @@ function FlipCard({
 
         {/* ── BACK FACE (3D Flip) ── */}
         <div
-          className="absolute inset-0 w-full h-full rounded-xl p-2.5 flex flex-col justify-between bg-[var(--ikka-surface)] border border-[var(--ikka-line-strong)] text-[var(--ikka-ink)] shadow-xl"
+          className="absolute inset-0 w-full h-full rounded-xl p-2 flex flex-col justify-between bg-[var(--ikka-surface)] border border-[var(--ikka-line-strong)] text-[var(--ikka-ink)] shadow-xl"
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
@@ -294,15 +254,15 @@ function FlipCard({
           }}
         >
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[8px] tracking-wider text-[var(--ikka-accent)] font-semibold uppercase">
+            <span className="font-mono text-[7px] tracking-wider text-[var(--ikka-accent)] font-semibold uppercase">
               {card.category}
             </span>
-            <Spade className="w-3 h-3 text-[var(--ikka-muted)]" />
+            <Spade className="w-2.5 h-2.5 text-[var(--ikka-muted)]" />
           </div>
 
           <div className="my-auto text-left">
             <h4
-              className="text-[10px] font-semibold text-[var(--ikka-ink)] line-clamp-1 leading-tight"
+              className="text-[9px] font-semibold text-[var(--ikka-ink)] line-clamp-1 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
               {card.title}
@@ -312,10 +272,10 @@ function FlipCard({
           <Link
             to="/work/$slug"
             params={{ slug: card.slug }}
-            className="inline-flex items-center gap-0.5 text-[8px] font-medium text-[var(--ikka-ink)] hover:text-[var(--ikka-accent)] transition-colors pt-1 border-t border-[var(--ikka-line)] group"
+            className="inline-flex items-center gap-0.5 text-[7px] font-medium text-[var(--ikka-ink)] hover:text-[var(--ikka-accent)] transition-colors pt-1 border-t border-[var(--ikka-line)] group"
           >
             <span>View</span>
-            <ArrowUpRight className="w-2.5 h-2.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="w-2 h-2 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
       </motion.div>
@@ -392,18 +352,18 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
     }
   };
 
-  // 1. Monumental Circle Ring Radius (Zero Text Overlap, scale = 1)
+  // 1. Wide Circle Ring Radius (Zero Text Overlap, scale = 1)
   const circleRadius = isMobile
-    ? Math.min(containerSize.width * 0.41, 195)
-    : Math.min(containerSize.width * 0.36, containerSize.height * 0.43, 460);
-  const circleCenterOffsetY = isMobile ? 12 : 22;
+    ? Math.min(containerSize.width * 0.42, 200)
+    : Math.min(Math.max(containerSize.width * 0.38, 360), containerSize.height * 0.45, 490);
+  const circleCenterOffsetY = isMobile ? 10 : 20;
 
   // 2. Exact Original Bottom-Arc Scale & Arch Geometry
   const baseRadius = Math.min(containerSize.width, containerSize.height * 1.5);
   const arcRadius = baseRadius * (isMobile ? 1.4 : 1.1);
-  const arcApexY = containerSize.height * (isMobile ? 0.08 : 0.05);
+  const arcApexY = containerSize.height * (isMobile ? 0.24 : 0.22);
   const arcCenterY = arcApexY + arcRadius;
-  const spreadAngle = isMobile ? 100 : 130;
+  const spreadAngle = isMobile ? 95 : 115;
   const startAngle = -90 - spreadAngle / 2;
   const step = spreadAngle / (TOTAL_CARDS - 1);
   const maxRotation = spreadAngle * 0.45;
@@ -445,23 +405,23 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
       role="region"
       aria-label="Interactive Card Deck Hero"
     >
-      {/* ── 20-Card Morphing Stage ── */}
-      <div className="absolute inset-0 pointer-events-auto">
+      {/* ── 12-Card Morphing Stage (Layered strictly behind foreground editorial at z-0) ── */}
+      <div className="absolute inset-0 pointer-events-auto z-0">
         {DECK_CARDS.map((card, index) => {
-          // A. Circle Ring geometry (scale: 1, distributed in 360 circle, offset downward by circleCenterOffsetY)
+          // A. Circle Ring geometry (scale: 1, distributed evenly in 360 circle)
           const circleAngle = (2 * Math.PI * index) / TOTAL_CARDS - Math.PI / 2;
           const circleX = Math.cos(circleAngle) * circleRadius;
           const circleY = Math.sin(circleAngle) * circleRadius * 0.88 + circleCenterOffsetY;
           const circleRot = (circleAngle * 180) / Math.PI + 90;
           const circleScale = 1.0;
 
-          // B. Fanned Bottom Arc geometry (1.95x scale on desktop, 1.45x on mobile)
+          // B. Fanned Bottom Arc geometry (1.45x scale on desktop, 1.25x on mobile)
           const currentAngle = startAngle + index * step + scrollRotation;
           const arcRad = (currentAngle * Math.PI) / 180;
           const arcX = Math.cos(arcRad) * arcRadius + parallaxValue;
           const arcY = Math.sin(arcRad) * arcRadius + arcCenterY;
           const arcRot = currentAngle + 90;
-          const arcScale = isMobile ? 1.45 : 1.95;
+          const arcScale = isMobile ? 1.25 : 1.45;
 
           // Interpolation based on morphValue (Circle -> Arc)
           const targetX = circleX + (arcX - circleX) * morphValue;
@@ -478,7 +438,7 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
 
           const distFromApex = Math.abs(currentAngle - -90);
           const zIndex = Math.round(
-            10 + (morphValue > 0.5 ? Math.max(1, 35 - Math.round(distFromApex * 0.3)) : index),
+            10 + (morphValue > 0.5 ? Math.max(1, 25 - Math.round(distFromApex * 0.3)) : index),
           );
 
           return (
@@ -495,12 +455,13 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
               isMobile={isMobile}
               reducedMotion={reducedMotion}
               introDone={introDone}
+              morphValue={morphValue}
             />
           );
         })}
       </div>
 
-      {/* ── State 1: Wide Circle Ring Center Headline (max-w-[460px] md:max-w-[540px] px-4) ── */}
+      {/* ── State 1: Wide Circle Ring Center Headline (max-w-[460px] md:max-w-[540px] px-4, z-20) ── */}
       <div
         className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 z-20 pointer-events-none transition-transform duration-300 ease-out"
         style={{
@@ -556,7 +517,7 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
         </div>
       </div>
 
-      {/* ── State 2: Fanned Arc Sub-Hero & Dual CTAs (Visible as morphValue -> 1) ── */}
+      {/* ── State 2: Fanned Arc Sub-Hero & Dual CTAs (Visible as morphValue -> 1, z-20) ── */}
       <div
         className="absolute inset-x-0 top-[16%] md:top-[18%] flex flex-col items-center justify-center text-center px-4 sm:px-6 z-20 transition-all duration-300 ease-out"
         style={{
