@@ -87,14 +87,15 @@ describe("MinimalHomeExperience (Minimal Signature Homepage)", () => {
     expect(allWorkLink).toHaveAttribute("href", "/work");
   });
 
-  it("renders the floating peripheral cards and Selected-work expanding carousel", () => {
+  it("renders the interactive ScrollMorphHero deck and Selected-work expanding carousel", () => {
     render(<MinimalHomeExperience />);
 
-    // 1. Floating peripheral cards
-    expect(screen.getByAltText(/Ace of Build card/i)).toBeInTheDocument();
-    expect(screen.getByAltText(/Memora Vacations preview/i)).toBeInTheDocument();
-    expect(screen.getByAltText(/Kings Coffee Co. preview/i)).toBeInTheDocument();
-    expect(screen.getByAltText(/3D Copper Spade emblem/i)).toBeInTheDocument();
+    // 1. Interactive 20-card ScrollMorphHero deck
+    expect(
+      screen.getByRole("region", { name: /interactive card deck hero/i }),
+    ).toBeInTheDocument();
+    const deckCards = screen.getAllByRole("article");
+    expect(deckCards.length).toBe(20);
 
     // 2. Selected-Work Expanding Carousel (below hero)
     const portfolioTabs = screen.getAllByRole("tablist", { name: /selected ekka projects/i });
