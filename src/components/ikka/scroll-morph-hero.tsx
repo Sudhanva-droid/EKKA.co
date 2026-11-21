@@ -35,6 +35,13 @@ export const DECK_CARDS: DeckCard[] = [
   },
   {
     id: 3,
+    title: "Booking Engine",
+    category: "TRAVEL",
+    slug: "memora-vacations",
+    image: "/brand/png/cards/Ikka_Card_Ace_of_Build.png",
+  },
+  {
+    id: 4,
     title: "Ace of Build",
     category: "FOUNDATION",
     slug: "memora-vacations",
@@ -44,7 +51,7 @@ export const DECK_CARDS: DeckCard[] = [
 
   // ── 2. Under25 SVU (Content) ──
   {
-    id: 4,
+    id: 5,
     title: "Under25 SVU",
     category: "CONTENT",
     slug: "under25-svu",
@@ -52,14 +59,21 @@ export const DECK_CARDS: DeckCard[] = [
     fallbackText: "Under25 SVU",
   },
   {
-    id: 5,
+    id: 6,
     title: "Campus Engine",
     category: "CONTENT",
     slug: "under25-svu",
     image: "/brand/png/cards/Ikka_Card_King_of_Growth.png",
   },
   {
-    id: 6,
+    id: 7,
+    title: "Student Network",
+    category: "CONTENT",
+    slug: "under25-svu",
+    image: "/brand/png/cards/Ikka_Card_Back.png",
+  },
+  {
+    id: 8,
     title: "King of Growth",
     category: "VELOCITY",
     slug: "under25-svu",
@@ -69,7 +83,7 @@ export const DECK_CARDS: DeckCard[] = [
 
   // ── 3. Nayak Labs (Platforms) ──
   {
-    id: 7,
+    id: 9,
     title: "Nayak Labs",
     category: "PLATFORMS",
     slug: "nayak-labs",
@@ -77,14 +91,21 @@ export const DECK_CARDS: DeckCard[] = [
     fallbackText: "Nayak Labs",
   },
   {
-    id: 8,
+    id: 10,
     title: "Autonomous Workflows",
     category: "PLATFORMS",
     slug: "nayak-labs",
     image: "/brand/png/cards/Ikka_Card_Queen_of_Automation.png",
   },
   {
-    id: 9,
+    id: 11,
+    title: "Intelligence Engine",
+    category: "PLATFORMS",
+    slug: "nayak-labs",
+    image: "/brand/png/cards/Ikka_Card_Back.png",
+  },
+  {
+    id: 12,
     title: "Queen of Automation",
     category: "INTELLIGENCE",
     slug: "nayak-labs",
@@ -94,31 +115,38 @@ export const DECK_CARDS: DeckCard[] = [
 
   // ── 4. Kings Coffee Co. (Hospitality) ──
   {
-    id: 10,
+    id: 13,
     title: "Arched Window Bar",
     category: "HOSPITALITY",
     slug: "kings-coffee-co",
     image: "/projects/kings-coffee-co/IMG_8551.jpg",
   },
   {
-    id: 11,
+    id: 14,
     title: "Main Dining Room",
     category: "HOSPITALITY",
     slug: "kings-coffee-co",
     image: "/projects/kings-coffee-co/IMG_8550.jpg",
   },
   {
-    id: 12,
+    id: 15,
     title: "Heritage Arches",
     category: "HOSPITALITY",
     slug: "kings-coffee-co",
     image: "/projects/kings-coffee-co/IMG_8552(1).jpg",
   },
+  {
+    id: 16,
+    title: "Signature Pairings",
+    category: "HOSPITALITY",
+    slug: "kings-coffee-co",
+    image: "/projects/kings-coffee-co/drinks_paired.jpg",
+  },
 ];
 
-const TOTAL_CARDS = 12;
-const CARD_WIDTH = 132;
-const CARD_HEIGHT = 186;
+const TOTAL_CARDS = 16;
+const CARD_WIDTH = 124;
+const CARD_HEIGHT = 176;
 
 interface FlipCardProps {
   card: DeckCard;
@@ -153,10 +181,10 @@ function FlipCard({
   const [isHovered, setIsHovered] = useState(false);
   const [imageError, setImageError] = useState(false);
 
-  const cardWidth = isMobile ? 84 : CARD_WIDTH;
-  const cardHeight = isMobile ? 118 : CARD_HEIGHT;
+  const cardWidth = isMobile ? 76 : CARD_WIDTH;
+  const cardHeight = isMobile ? 108 : CARD_HEIGHT;
 
-  const baseOpacity = 0.34 + (0.48 - 0.34) * morphValue;
+  const baseOpacity = 0.40 + (0.88 - 0.40) * morphValue;
   const finalOpacity = opacity === 0 ? 0 : isHovered ? 1.0 : baseOpacity;
 
   return (
@@ -352,25 +380,36 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
     }
   };
 
-  // 1. Edge-Hugging Elliptical Perimeter Frame
-  const radiusX = isMobile
+  // 1. True Perfect Circle Radius (Equal X/Y, wide radius framing center headline)
+  const perfectCircleRadius = isMobile
     ? containerSize.width * 0.44
-    : Math.max(containerSize.width * 0.45, 520);
-  const radiusY = isMobile
-    ? containerSize.height * 0.40
-    : Math.max(containerSize.height * 0.43, 360);
+    : Math.max(containerSize.width * 0.42, 460);
 
-  // Scroll Morphing (0.0 -> 0.65: parts smoothly into side columns)
+  // 2. Fanned Horizontal Bottom Arc Geometry (morphValue = 1)
+  const baseRadius = Math.min(containerSize.width, containerSize.height * 1.5);
+  const arcRadius = baseRadius * (isMobile ? 1.35 : 1.15);
+  const arcApexY = containerSize.height * (isMobile ? 0.22 : 0.18);
+  const arcCenterY = arcApexY + arcRadius;
+  const spreadAngle = isMobile ? 100 : 128;
+  const startAngle = -90 - spreadAngle / 2;
+  const step = spreadAngle / (TOTAL_CARDS - 1);
+  const maxRotation = spreadAngle * 0.45;
+
+  // Scroll sweep through 0.35 -> 1.0
+  const sweepFactor = Math.min(1, Math.max(0, (scrollYProgressVal - 0.35) / 0.65));
+  const scrollRotation = (sweepFactor - 0.5) * maxRotation;
+
+  // Scroll Morphing (0.0 -> 0.45: morphs from circle ring into fanned bottom arc)
   const morphValue = reducedMotion
     ? 1.0
-    : Math.min(1, Math.max(0, scrollYProgressVal / 0.65));
+    : Math.min(1, Math.max(0, scrollYProgressVal / 0.45));
 
-  // Parallax active on side columns
-  const parallaxValue = mouseX * (isMobile ? 12 : 24) * morphValue;
+  // Parallax active on fanned arc
+  const parallaxValue = mouseX * (isMobile ? 20 : 45) * morphValue;
 
-  // Center Headline Opacity: fades out cleanly as scroll begins (0.0 -> 0.35)
-  const ringOpacity = Math.max(0, 1 - scrollYProgressVal / 0.35);
-  const ringScale = 1 - scrollYProgressVal * 0.08;
+  // Center Headline Opacity: fades out cleanly as scroll begins (0.0 -> 0.28)
+  const ringOpacity = Math.max(0, 1 - scrollYProgressVal / 0.28);
+  const ringScale = 1 - scrollYProgressVal * 0.10;
 
   // Smooth scroll down trigger for the "Scroll to explore" cue
   const handleScrollCue = () => {
@@ -393,37 +432,39 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
       role="region"
       aria-label="Interactive Card Deck Hero"
     >
-      {/* ── 12-Card Morphing Stage (Layered strictly in background at z-0, pointer-events-none) ── */}
-      <div className="absolute inset-0 pointer-events-none z-0">
+      {/* ── 16-Card Morphing Stage (Layered strictly in background at z-0) ── */}
+      <div
+        className={`absolute inset-0 z-0 transition-opacity duration-300 ${
+          morphValue > 0.6 ? "pointer-events-auto" : "pointer-events-none"
+        }`}
+      >
         {DECK_CARDS.map((card, index) => {
-          // A. Elliptical Edge Perimeter Frame (morphValue = 0)
-          const rad = (2 * Math.PI * index) / TOTAL_CARDS - Math.PI / 2;
-          const ellipseX = Math.cos(rad) * radiusX;
-          const ellipseY = Math.sin(rad) * radiusY + 14;
-          const ellipseRot =
-            Math.atan2(Math.sin(rad) * radiusY, Math.cos(rad) * radiusX) * (180 / Math.PI) + 90;
-          const ellipseScale = 1.0;
+          // A. True Perfect Circle geometry (Equal X/Y radius)
+          const angle = (index / TOTAL_CARDS) * 360;
+          const rad = (angle * Math.PI) / 180;
+          const circleX = Math.cos(rad) * perfectCircleRadius;
+          const circleY = Math.sin(rad) * perfectCircleRadius + 16;
+          const circleRot = angle + 90;
+          const circleScale = 1.0;
 
-          // B. Balanced Left/Right Vertical Side Rails (morphValue = 1)
-          const isLeft = index >= 6;
-          const railIndex = isLeft ? 11 - index : index; // 0..5 for each side, ordered top to bottom
-          const sideX = (isLeft ? -1 : 1) * (containerSize.width * 0.46) + (isLeft ? -parallaxValue : parallaxValue);
-          const railStartY = containerSize.height * (isMobile ? -0.30 : -0.35);
-          const railSpacing = isMobile ? containerSize.height * 0.14 : containerSize.height * 0.15;
-          const sideY = railStartY + railIndex * railSpacing + 14;
-          const sideRot = isLeft ? -4 : 4;
-          const sideScale = isMobile ? 0.95 : 1.05;
+          // B. Fanned Horizontal Bottom Arc geometry (1.35x scale on desktop, 1.15x on mobile)
+          const currentAngle = startAngle + index * step + scrollRotation;
+          const arcRad = (currentAngle * Math.PI) / 180;
+          const arcX = Math.cos(arcRad) * arcRadius + parallaxValue;
+          const arcY = Math.sin(arcRad) * arcRadius + arcCenterY;
+          const arcRot = currentAngle + 90;
+          const arcScale = isMobile ? 1.15 : 1.35;
 
           // Shortest-path angle interpolation to prevent 360-degree rotation flips
-          let diffRot = (sideRot - ellipseRot) % 360;
+          let diffRot = (arcRot - circleRot) % 360;
           if (diffRot > 180) diffRot -= 360;
           if (diffRot < -180) diffRot += 360;
-          const targetRot = ellipseRot + diffRot * morphValue;
+          const targetRot = circleRot + diffRot * morphValue;
 
-          // Interpolation based on morphValue (Ellipse -> Side Rails)
-          const targetX = ellipseX + (sideX - ellipseX) * morphValue;
-          const targetY = ellipseY + (sideY - ellipseY) * morphValue;
-          const targetScale = ellipseScale + (sideScale - ellipseScale) * morphValue;
+          // Interpolation based on morphValue (Circle -> Arc)
+          const targetX = circleX + (arcX - circleX) * morphValue;
+          const targetY = circleY + (arcY - circleY) * morphValue;
+          const targetScale = circleScale + (arcScale - circleScale) * morphValue;
 
           // Initial pre-deal state: stacked tightly at center
           const x = isDealt ? targetX : 0;
@@ -432,7 +473,10 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
           const scale = isDealt ? targetScale : 0.4;
           const opacity = isDealt ? 1 : 0;
 
-          const zIndex = Math.round(10 + (isLeft ? railIndex : (5 - railIndex)));
+          const distFromApex = Math.abs(currentAngle - -90);
+          const zIndex = Math.round(
+            10 + (morphValue > 0.5 ? Math.max(1, 30 - Math.round(distFromApex * 0.3)) : index),
+          );
 
           return (
             <FlipCard

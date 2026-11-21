@@ -72,12 +72,12 @@ export function MinimalHomeExperience() {
         Skip card table experience and jump to page overview
       </a>
 
-      {/* ── 1. HERO SECTION: 165vh Scroll Track with Sticky Stage ── */}
+      {/* ── 1. HERO SECTION: 210vh Scroll Track with Sticky Stage ── */}
       <section
         id="hero"
         ref={heroRef}
         aria-label="Studio Overview"
-        className="relative w-full h-[165vh] overflow-visible"
+        className="relative w-full h-[210vh] overflow-visible"
       >
         {/* Ambient hero atmospheric illumination */}
         <div className="hero-glow pointer-events-none" aria-hidden="true" />
@@ -94,7 +94,7 @@ export function MinimalHomeExperience() {
       <section
         id="selected-work"
         aria-label="Selected Work"
-        className="relative -mt-[35vh] z-10 py-28 sm:py-36 px-4 sm:px-6 md:px-12 transition-colors duration-300 overflow-hidden"
+        className="relative py-28 sm:py-36 px-4 sm:px-6 md:px-12 transition-colors duration-300 overflow-hidden"
       >
         <div className="max-w-[1440px] mx-auto relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
