@@ -63,7 +63,7 @@ export function MinimalHomeExperience() {
   }, []);
 
   return (
-    <div className="relative w-full overflow-hidden">
+    <div className="relative w-full overflow-x-clip">
       {/* ── Accessible Skip to Content Link ── */}
       <a
         href="#page-overview"
@@ -72,12 +72,12 @@ export function MinimalHomeExperience() {
         Skip card table experience and jump to page overview
       </a>
 
-      {/* ── 1. HERO SECTION: 240vh Scroll Track with Sticky Stage ── */}
+      {/* ── 1. HERO SECTION: 220vh Scroll Track with Sticky Stage ── */}
       <section
         id="hero"
         ref={heroRef}
         aria-label="Studio Overview"
-        className="relative w-full h-[240vh]"
+        className="relative w-full h-[220vh] overflow-visible"
       >
         {/* Ambient hero atmospheric illumination */}
         <div className="hero-glow pointer-events-none" aria-hidden="true" />

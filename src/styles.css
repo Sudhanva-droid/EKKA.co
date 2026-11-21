@@ -318,6 +318,11 @@ html.lenis body {
   background-color: transparent;
   color: var(--ikka-ink);
   z-index: 1;
+  overflow-x: clip;
+}
+
+main {
+  overflow: visible;
 }
 
 .ikka-site .bg-white {

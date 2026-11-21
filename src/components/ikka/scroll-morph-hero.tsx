@@ -400,12 +400,12 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
   // 2. Exact Original Bottom-Arc Scale & Arch Geometry
   const baseRadius = Math.min(containerSize.width, containerSize.height * 1.5);
   const arcRadius = baseRadius * (isMobile ? 1.4 : 1.1);
-  const arcApexY = containerSize.height * (isMobile ? 0.36 : 0.28);
+  const arcApexY = containerSize.height * (isMobile ? 0.06 : 0.04);
   const arcCenterY = arcApexY + arcRadius;
   const spreadAngle = isMobile ? 100 : 130;
   const startAngle = -90 - spreadAngle / 2;
   const step = spreadAngle / (TOTAL_CARDS - 1);
-  const maxRotation = spreadAngle * 0.55;
+  const maxRotation = spreadAngle * 0.45;
 
   // Scroll sweep through 0.40 -> 1.0
   const sweepFactor = Math.min(1, Math.max(0, (scrollYProgressVal - 0.4) / 0.6));
@@ -530,7 +530,7 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
 
       {/* ── State 2: Fanned Arc Sub-Hero & Dual CTAs (Visible as morphValue -> 1) ── */}
       <div
-        className="absolute inset-x-0 top-[14%] md:top-[16%] flex flex-col items-center justify-center text-center px-4 sm:px-6 z-20 transition-all duration-300 ease-out"
+        className="absolute inset-x-0 top-[16%] md:top-[18%] flex flex-col items-center justify-center text-center px-4 sm:px-6 z-20 transition-all duration-300 ease-out"
         style={{
           opacity: subHeroOpacity,
           transform: `translateY(${(1 - morphValue) * 20}px)`,

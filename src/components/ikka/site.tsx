@@ -17,7 +17,12 @@ const introAnimatedSelector =
   "[data-nav-pill], .site-header__pill-bg, [data-pill-nav], [data-persistent-logo], .ikka-wordmark, .ikka-wordmark__spade, .ikka-wordmark__text, .desktop-nav .nav-link, .nav-card-swoosh, .nav-link__label, .theme-toggle, .nav-cta, .menu-toggle, .hero-wordmark, .hero-copy, .hero-actions, .hero-services, .hero-spade, .ace-emblem__base, main";
 
 function resetIntroAnimationStyles(root: HTMLElement | null) {
-  root?.querySelectorAll(introAnimatedSelector).forEach((element) => {
+  if (!root) return;
+  const mainEl = root.querySelector<HTMLElement>("main");
+  if (mainEl) {
+    gsap.set(mainEl, { clearProps: "transform,y,x,scale" });
+  }
+  root.querySelectorAll(introAnimatedSelector).forEach((element) => {
     const style = (element as HTMLElement).style;
     for (const property of [
       "clip-path",
@@ -641,6 +646,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   const finishIntro = useCallback(() => {
     delete document.documentElement.dataset["ikkaIntroPending"];
     setIntroStage("done");
+    const mainContent = rootRef.current?.querySelector<HTMLElement>("main");
+    if (mainContent) {
+      gsap.set(mainContent, { clearProps: "transform,y,x,scale" });
+    }
     resetIntroAnimationStyles(rootRef.current);
     document.documentElement.dataset["ikkaIntroSeen"] = "true";
     try {
@@ -783,6 +792,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
       const tl = gsap.timeline({
         onComplete: () => {
+          if (mainContent) {
+            gsap.set(mainContent, { clearProps: "transform,y,x,scale" });
+          }
           finishIntro();
         },
       });
