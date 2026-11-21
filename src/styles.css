@@ -85,7 +85,7 @@ html.lenis body {
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --color-black: var(--ikka-ink);
+  --color-black: #000000;
   --color-neutral-50: var(--ikka-neutral-50);
   --color-neutral-100: var(--ikka-neutral-100);
   --color-neutral-200: var(--ikka-neutral-200);

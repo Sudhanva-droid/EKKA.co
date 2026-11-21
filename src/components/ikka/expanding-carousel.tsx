@@ -101,12 +101,16 @@ function MemoraVacationsVisual({ isOpen, reducedMotion }: { isOpen: boolean; red
 
       {/* Sleek Dark-Glass Booking & Itinerary Preview Overlay (anchored top-right when expanded) */}
       <div
-        className={`absolute top-6 right-6 z-20 hidden sm:flex flex-col gap-2 p-3.5 sm:p-4 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/15 text-white max-w-xs shadow-2xl pointer-events-none transition-all duration-500 ${
+        style={{ backgroundColor: "rgba(14, 13, 12, 0.75)" }}
+        className={`absolute top-6 right-6 z-20 hidden sm:flex flex-col gap-2 p-3.5 sm:p-4 rounded-2xl backdrop-blur-xl border border-white/15 text-white max-w-xs shadow-2xl pointer-events-none transition-all duration-500 ${
           isOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
         }`}
       >
         <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider text-[var(--ikka-accent)] bg-black/50 border border-white/10">
+          <span
+            style={{ backgroundColor: "rgba(14, 13, 12, 0.6)" }}
+            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider text-[var(--ikka-accent)] border border-white/10"
+          >
             <Compass className="w-3 h-3 text-[var(--ikka-accent)]" />
             Curated Itinerary
           </span>
@@ -158,7 +162,8 @@ function Under25Visual({ isOpen, reducedMotion }: { isOpen: boolean; reducedMoti
 
       {/* Sleek Live-Campaign Metrics Pill (top-right when expanded) */}
       <div
-        className={`absolute top-6 right-6 z-20 hidden sm:flex flex-col gap-2 p-3.5 sm:p-4 rounded-2xl bg-black/65 backdrop-blur-xl border border-white/15 text-white max-w-xs shadow-2xl pointer-events-none transition-all duration-500 ${
+        style={{ backgroundColor: "rgba(14, 13, 12, 0.78)" }}
+        className={`absolute top-6 right-6 z-20 hidden sm:flex flex-col gap-2 p-3.5 sm:p-4 rounded-2xl backdrop-blur-xl border border-white/15 text-white max-w-xs shadow-2xl pointer-events-none transition-all duration-500 ${
           isOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
         }`}
       >
@@ -210,7 +215,8 @@ function NayakLabsVisual({ isOpen, reducedMotion }: { isOpen: boolean; reducedMo
 
       {/* Architectural Schematics Terminal Preview (top-right when expanded) */}
       <div
-        className={`absolute top-6 right-6 z-20 hidden sm:flex flex-col gap-2.5 p-4 rounded-xl bg-black/75 backdrop-blur-xl border border-white/15 text-white max-w-sm shadow-2xl pointer-events-none transition-all duration-500 font-mono ${
+        style={{ backgroundColor: "rgba(14, 13, 12, 0.78)" }}
+        className={`absolute top-6 right-6 z-20 hidden sm:flex flex-col gap-2.5 p-4 rounded-xl backdrop-blur-xl border border-white/15 text-white max-w-sm shadow-2xl pointer-events-none transition-all duration-500 font-mono ${
           isOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
         }`}
       >
@@ -273,12 +279,16 @@ function KingsCoffeeVisual({ isOpen, reducedMotion }: { isOpen: boolean; reduced
 
       {/* Floating heritage roastery pill (top-right when expanded) */}
       <div
-        className={`absolute top-6 right-6 z-20 hidden sm:flex flex-col gap-2 p-3.5 sm:p-4 rounded-2xl bg-black/65 backdrop-blur-xl border border-white/15 text-white max-w-xs shadow-2xl pointer-events-none transition-all duration-500 ${
+        style={{ backgroundColor: "rgba(14, 13, 12, 0.78)" }}
+        className={`absolute top-6 right-6 z-20 hidden sm:flex flex-col gap-2 p-3.5 sm:p-4 rounded-2xl backdrop-blur-xl border border-white/15 text-white max-w-xs shadow-2xl pointer-events-none transition-all duration-500 ${
           isOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"
         }`}
       >
         <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider text-[var(--ikka-accent)] bg-black/50 border border-white/10">
+          <span
+            style={{ backgroundColor: "rgba(14, 13, 12, 0.6)" }}
+            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider text-[var(--ikka-accent)] border border-white/10"
+          >
             <Coffee className="w-3 h-3 text-[var(--ikka-accent)]" />
             Specialty Café
           </span>
@@ -504,19 +514,33 @@ export function ExpandingCarousel({
               <ProjectVisualLayer slide={slide} isOpen={isOpen} reducedMotion={reducedMotion} />
 
               {/* Bottom Gradient Scrim for Razor-Sharp Text Contrast */}
-              <div className="absolute inset-x-0 bottom-0 h-80 sm:h-96 pointer-events-none transition-opacity duration-500 bg-gradient-to-t from-black/95 via-black/50 to-transparent z-10" />
+              <div
+                className="absolute inset-x-0 bottom-0 h-80 sm:h-96 pointer-events-none transition-opacity duration-500 z-10"
+                style={{
+                  background:
+                    "linear-gradient(to top, rgba(14, 13, 12, 0.96) 0%, rgba(14, 13, 12, 0.72) 45%, rgba(14, 13, 12, 0.25) 75%, transparent 100%)",
+                }}
+              />
 
               {/* Collapsed Inactive Indicator: Clean vertical title + top index badge */}
               {!isOpen && (
-                <div className="absolute inset-0 flex flex-col justify-between p-4 pointer-events-none transition-colors duration-300 bg-black/45 group-hover:bg-black/25 z-20">
+                <div
+                  className="absolute inset-0 flex flex-col justify-between p-4 pointer-events-none transition-opacity duration-300 z-20 group-hover:opacity-90"
+                  style={{
+                    backgroundColor: "rgba(12, 11, 10, 0.58)",
+                  }}
+                >
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center justify-center w-7 h-7 rounded-full text-[11px] font-mono font-bold text-white bg-black/60 border border-white/15 shadow-sm">
+                    <span
+                      className="inline-flex items-center justify-center w-7 h-7 rounded-full text-[11px] font-mono font-bold text-white border border-white/20 shadow-sm"
+                      style={{ backgroundColor: "rgba(14, 13, 12, 0.85)" }}
+                    >
                       0{i + 1}
                     </span>
                   </div>
                   <div className="pb-3">
                     <span
-                      className="block text-sm lg:text-base font-semibold tracking-wide text-white/90 drop-shadow-md origin-bottom-left -rotate-90 translate-x-4 -translate-y-2 whitespace-nowrap"
+                      className="block text-sm lg:text-base font-semibold tracking-wide text-white/95 drop-shadow-md origin-bottom-left -rotate-90 translate-x-4 -translate-y-2 whitespace-nowrap"
                       style={{ fontFamily: "var(--font-display)" }}
                     >
                       {slide.title}
@@ -535,11 +559,17 @@ export function ExpandingCarousel({
               >
                 {/* Category & Scope Tag */}
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="px-3 py-1 rounded-full text-[11px] font-mono font-semibold tracking-wider uppercase bg-black/60 text-[var(--ikka-accent)] border border-white/15 backdrop-blur-md shadow-xs">
+                  <span
+                    className="px-3 py-1 rounded-full text-[11px] font-mono font-semibold tracking-wider uppercase text-[var(--ikka-accent)] border border-white/20 backdrop-blur-md shadow-xs"
+                    style={{ backgroundColor: "rgba(14, 13, 12, 0.85)" }}
+                  >
                     {slide.category}
                   </span>
                   {slide.stats && (
-                    <span className="text-xs text-white/80 font-medium font-mono hidden sm:inline px-2.5 py-0.5 rounded-full bg-white/10 backdrop-blur-xs border border-white/10">
+                    <span
+                      className="text-xs text-white/85 font-medium font-mono hidden sm:inline px-2.5 py-0.5 rounded-full border border-white/15 backdrop-blur-xs"
+                      style={{ backgroundColor: "rgba(255, 255, 255, 0.1)" }}
+                    >
                       {slide.stats}
                     </span>
                   )}
@@ -609,9 +639,18 @@ export function ExpandingCarousel({
             >
               <div className="relative h-64 w-full overflow-hidden">
                 <ProjectVisualLayer slide={slide} isOpen={true} reducedMotion={reducedMotion} />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent pointer-events-none z-10" />
+                <div
+                  className="absolute inset-0 pointer-events-none z-10"
+                  style={{
+                    background:
+                      "linear-gradient(to top, rgba(14, 13, 12, 0.95) 0%, rgba(14, 13, 12, 0.5) 55%, transparent 100%)",
+                  }}
+                />
                 <div className="absolute inset-x-0 bottom-0 p-4 flex flex-col gap-1.5 z-20">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--ikka-accent)] bg-black/60 px-2.5 py-0.5 rounded-full border border-white/15 w-fit">
+                  <span
+                    className="text-[10px] font-mono uppercase tracking-wider text-[var(--ikka-accent)] px-2.5 py-0.5 rounded-full border border-white/20 w-fit backdrop-blur-md"
+                    style={{ backgroundColor: "rgba(14, 13, 12, 0.85)" }}
+                  >
                     {slide.category}
                   </span>
                   <h3
