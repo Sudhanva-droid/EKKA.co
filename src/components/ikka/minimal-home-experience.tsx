@@ -89,12 +89,12 @@ export function MinimalHomeExperience() {
       </section>
 
       {/* ── 2. SELECTED-WORK SECTION: Seamless Borderless Flow into Expanding Carousel ── */}
-      <div id="work" className="relative -top-24 pointer-events-none" aria-hidden="true" />
-      <div id="featured-work" className="relative -top-24 pointer-events-none" aria-hidden="true" />
+      <div id="work" className="scroll-mt-24 pointer-events-none" aria-hidden="true" />
+      <div id="featured-work" className="scroll-mt-24 pointer-events-none" aria-hidden="true" />
       <section
         id="selected-work"
         aria-label="Selected Work"
-        className="relative z-20 py-28 sm:py-36 px-4 sm:px-6 md:px-12 transition-colors duration-300 overflow-hidden before:pointer-events-none before:absolute before:inset-x-0 before:-top-28 before:h-28 before:bg-gradient-to-b before:from-transparent before:to-[var(--ikka-page)]"
+        className="relative z-20 pt-28 md:pt-36 pb-28 sm:pb-36 px-4 sm:px-6 md:px-12 scroll-mt-24 transition-colors duration-300 overflow-hidden before:pointer-events-none before:absolute before:inset-x-0 before:-top-28 before:h-28 before:bg-gradient-to-b before:from-transparent before:to-[var(--ikka-page)]"
       >
         <div className="max-w-[1440px] mx-auto relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
