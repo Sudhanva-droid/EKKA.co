@@ -54,13 +54,13 @@ describe("MinimalHomeExperience (Minimal Signature Homepage)", () => {
     expect(screen.queryByText(/Tech · Digital · Creative Studio/i)).not.toBeInTheDocument();
 
     // Two prominent actions
-    const exploreAction = screen.getByRole("link", { name: /explore our work/i });
-    expect(exploreAction).toBeInTheDocument();
-    expect(exploreAction).toHaveAttribute("href", "#selected-work");
+    const exploreActions = screen.getAllByRole("link", { name: /explore our work/i });
+    expect(exploreActions.length).toBeGreaterThan(0);
+    expect(exploreActions[0]).toHaveAttribute("href", "#selected-work");
 
-    const startProjectAction = screen.getByRole("link", { name: /start a project/i });
-    expect(startProjectAction).toBeInTheDocument();
-    expect(startProjectAction).toHaveAttribute("href", "/contact");
+    const startProjectActions = screen.getAllByRole("link", { name: /start a project/i });
+    expect(startProjectActions.length).toBeGreaterThan(0);
+    expect(startProjectActions[0]).toHaveAttribute("href", "/contact");
   });
 
   it("renders real case studies from ikka-data with links and approved facts caveat", () => {

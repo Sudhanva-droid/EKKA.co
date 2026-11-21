@@ -169,8 +169,8 @@ export const DECK_CARDS: DeckCard[] = [
 ];
 
 const TOTAL_CARDS = 20;
-const CARD_WIDTH = 60;
-const CARD_HEIGHT = 85;
+const CARD_WIDTH = 76;
+const CARD_HEIGHT = 108;
 
 interface FlipCardProps {
   card: DeckCard;
@@ -202,8 +202,8 @@ function FlipCard({
   const [isFlipped, setIsFlipped] = useState(false);
   const [imageError, setImageError] = useState(false);
 
-  const cardWidth = isMobile ? 50 : CARD_WIDTH;
-  const cardHeight = isMobile ? 70 : CARD_HEIGHT;
+  const cardWidth = isMobile ? 54 : CARD_WIDTH;
+  const cardHeight = isMobile ? 76 : CARD_HEIGHT;
 
   return (
     <motion.div
@@ -262,9 +262,9 @@ function FlipCard({
           }}
         >
           {imageError ? (
-            <div className="w-full h-full rounded-lg bg-gradient-to-br from-[var(--ikka-surface)] to-[var(--ikka-page)] flex flex-col items-center justify-center p-1 text-center border border-[var(--ikka-line)]">
-              <Spade className="w-4 h-4 text-[var(--ikka-accent)] mb-1" />
-              <span className="text-[8px] font-semibold text-[var(--ikka-ink)] line-clamp-1">
+            <div className="w-full h-full rounded-lg bg-gradient-to-br from-[var(--ikka-surface)] to-[var(--ikka-page)] flex flex-col items-center justify-center p-1.5 text-center border border-[var(--ikka-line)]">
+              <Spade className="w-5 h-5 text-[var(--ikka-accent)] mb-1" />
+              <span className="text-[9px] font-semibold text-[var(--ikka-ink)] line-clamp-1">
                 {card.title}
               </span>
             </div>
@@ -275,7 +275,7 @@ function FlipCard({
                 alt={card.title}
                 onError={() => setImageError(true)}
                 className={`w-full h-full ${
-                  card.isEmblem ? "object-contain p-1.5" : "object-cover"
+                  card.isEmblem ? "object-contain p-2" : "object-cover"
                 }`}
                 loading="lazy"
               />
@@ -286,7 +286,7 @@ function FlipCard({
 
         {/* ── BACK FACE (3D Flip) ── */}
         <div
-          className="absolute inset-0 w-full h-full rounded-xl p-2 flex flex-col justify-between bg-[var(--ikka-surface)] border border-[var(--ikka-line-strong)] text-[var(--ikka-ink)] shadow-xl"
+          className="absolute inset-0 w-full h-full rounded-xl p-2.5 flex flex-col justify-between bg-[var(--ikka-surface)] border border-[var(--ikka-line-strong)] text-[var(--ikka-ink)] shadow-xl"
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
@@ -294,15 +294,15 @@ function FlipCard({
           }}
         >
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[7px] tracking-wider text-[var(--ikka-accent)] font-semibold uppercase">
+            <span className="font-mono text-[8px] tracking-wider text-[var(--ikka-accent)] font-semibold uppercase">
               {card.category}
             </span>
-            <Spade className="w-2.5 h-2.5 text-[var(--ikka-muted)]" />
+            <Spade className="w-3 h-3 text-[var(--ikka-muted)]" />
           </div>
 
           <div className="my-auto text-left">
             <h4
-              className="text-[9px] font-semibold text-[var(--ikka-ink)] line-clamp-1 leading-tight"
+              className="text-[10px] font-semibold text-[var(--ikka-ink)] line-clamp-1 leading-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
               {card.title}
@@ -312,10 +312,10 @@ function FlipCard({
           <Link
             to="/work/$slug"
             params={{ slug: card.slug }}
-            className="inline-flex items-center gap-0.5 text-[7px] font-medium text-[var(--ikka-ink)] hover:text-[var(--ikka-accent)] transition-colors pt-1 border-t border-[var(--ikka-line)] group"
+            className="inline-flex items-center gap-0.5 text-[8px] font-medium text-[var(--ikka-ink)] hover:text-[var(--ikka-accent)] transition-colors pt-1 border-t border-[var(--ikka-line)] group"
           >
             <span>View</span>
-            <ArrowUpRight className="w-2 h-2 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="w-2.5 h-2.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
       </motion.div>
@@ -392,15 +392,16 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
     }
   };
 
-  // 1. Wide Circle Ring Radius (Zero Text Overlap, scale = 1)
+  // 1. Monumental Circle Ring Radius (Zero Text Overlap, scale = 1)
   const circleRadius = isMobile
-    ? Math.min(containerSize.width * 0.38, 175)
-    : Math.min(Math.max(containerSize.width * 0.31, 315), containerSize.height * 0.42, 415);
+    ? Math.min(containerSize.width * 0.41, 195)
+    : Math.min(containerSize.width * 0.36, containerSize.height * 0.43, 460);
+  const circleCenterOffsetY = isMobile ? 12 : 22;
 
   // 2. Exact Original Bottom-Arc Scale & Arch Geometry
   const baseRadius = Math.min(containerSize.width, containerSize.height * 1.5);
   const arcRadius = baseRadius * (isMobile ? 1.4 : 1.1);
-  const arcApexY = containerSize.height * (isMobile ? 0.06 : 0.04);
+  const arcApexY = containerSize.height * (isMobile ? 0.08 : 0.05);
   const arcCenterY = arcApexY + arcRadius;
   const spreadAngle = isMobile ? 100 : 130;
   const startAngle = -90 - spreadAngle / 2;
@@ -447,20 +448,20 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
       {/* ── 20-Card Morphing Stage ── */}
       <div className="absolute inset-0 pointer-events-auto">
         {DECK_CARDS.map((card, index) => {
-          // A. Circle Ring geometry (scale: 1, distributed in 360 circle)
+          // A. Circle Ring geometry (scale: 1, distributed in 360 circle, offset downward by circleCenterOffsetY)
           const circleAngle = (2 * Math.PI * index) / TOTAL_CARDS - Math.PI / 2;
           const circleX = Math.cos(circleAngle) * circleRadius;
-          const circleY = Math.sin(circleAngle) * circleRadius * 0.88;
+          const circleY = Math.sin(circleAngle) * circleRadius * 0.88 + circleCenterOffsetY;
           const circleRot = (circleAngle * 180) / Math.PI + 90;
           const circleScale = 1.0;
 
-          // B. Fanned Bottom Arc geometry (1.8x scale on desktop, 1.4x on mobile)
+          // B. Fanned Bottom Arc geometry (1.95x scale on desktop, 1.45x on mobile)
           const currentAngle = startAngle + index * step + scrollRotation;
           const arcRad = (currentAngle * Math.PI) / 180;
           const arcX = Math.cos(arcRad) * arcRadius + parallaxValue;
           const arcY = Math.sin(arcRad) * arcRadius + arcCenterY;
           const arcRot = currentAngle + 90;
-          const arcScale = isMobile ? 1.4 : 1.8;
+          const arcScale = isMobile ? 1.45 : 1.95;
 
           // Interpolation based on morphValue (Circle -> Arc)
           const targetX = circleX + (arcX - circleX) * morphValue;
@@ -499,28 +500,55 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
         })}
       </div>
 
-      {/* ── State 1: Wide Circle Ring Center Headline (max-w-[360px] md:max-w-[440px] px-4) ── */}
+      {/* ── State 1: Wide Circle Ring Center Headline (max-w-[460px] md:max-w-[540px] px-4) ── */}
       <div
         className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 z-20 pointer-events-none transition-transform duration-300 ease-out"
         style={{
           opacity: ringOpacity,
-          transform: `translateY(${scrollYProgressVal * -40}px) scale(${ringScale})`,
+          transform: `translateY(${circleCenterOffsetY + scrollYProgressVal * -40}px) scale(${ringScale})`,
           pointerEvents: ringOpacity > 0.5 ? "auto" : "none",
         }}
       >
-        <div className="max-w-[360px] md:max-w-[440px] px-4 flex flex-col items-center">
+        <div className="max-w-[460px] md:max-w-[540px] px-4 flex flex-col items-center">
           <h1
-            className="text-2xl sm:text-3xl md:text-[2.65rem] font-normal tracking-[-0.03em] leading-[1.08] text-[var(--ikka-ink)] overflow-wrap-break-word"
+            className="text-3xl sm:text-4xl md:text-[3.35rem] font-normal tracking-[-0.03em] leading-[1.05] text-[var(--ikka-ink)] overflow-wrap-break-word"
             style={{ fontFamily: "var(--font-display)" }}
           >
             We build platforms, brands, and content{" "}
             <span className="font-editorial text-[var(--ikka-accent)]">that convert.</span>
           </h1>
 
+          <p className="text-sm md:text-base text-[var(--ikka-muted)] leading-relaxed mt-4 mb-6 max-w-md mx-auto">
+            ekka partners directly with ambitious founders to engineer high-performance platforms, enduring identities, and growth engines.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
+            <Button
+              asChild
+              size="lg"
+              className="h-10 sm:h-11 rounded-full bg-[var(--ikka-accent)] text-[var(--ikka-accent-contrast)] hover:bg-[var(--ikka-accent)]/90 font-semibold px-6 text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-200"
+            >
+              <a href="#selected-work">
+                Explore our work <ArrowDown className="ml-1 w-3.5 h-3.5" />
+              </a>
+            </Button>
+
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="h-10 sm:h-11 rounded-full border-[var(--ikka-line)] bg-[var(--ikka-surface)]/80 hover:bg-[var(--ikka-surface)] text-[var(--ikka-ink)] font-semibold px-6 text-xs sm:text-sm hover:border-[var(--ikka-accent)] transition-all duration-200"
+            >
+              <Link to="/contact">
+                Start a project <ArrowUpRight className="ml-1 w-3.5 h-3.5" />
+              </Link>
+            </Button>
+          </div>
+
           <button
             type="button"
             onClick={handleScrollCue}
-            className="mt-6 sm:mt-7 pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--ikka-surface)]/80 backdrop-blur-md border border-[var(--ikka-line)] text-[11px] font-mono tracking-widest text-[var(--ikka-ink)] uppercase shadow-xs hover:border-[var(--ikka-accent)] transition-all cursor-pointer"
+            className="mt-5 pointer-events-auto inline-flex items-center gap-1.5 text-[10px] font-mono tracking-widest text-[var(--ikka-muted)] hover:text-[var(--ikka-ink)] uppercase transition-colors cursor-pointer"
           >
             <span>Scroll to explore</span>
             <ArrowDown className="w-3 h-3 animate-bounce text-[var(--ikka-accent)]" />
