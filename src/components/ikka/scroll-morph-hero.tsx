@@ -142,8 +142,8 @@ export const DECK_CARDS: DeckCard[] = [
 ];
 
 const TOTAL_CARDS = 16;
-const CARD_WIDTH = 124;
-const CARD_HEIGHT = 176;
+const CARD_WIDTH = 144;
+const CARD_HEIGHT = 204;
 
 interface FlipCardProps {
   card: DeckCard;
@@ -158,6 +158,7 @@ interface FlipCardProps {
   reducedMotion: boolean;
   introDone: boolean;
   morphValue: number;
+  isDark: boolean;
 }
 
 function FlipCard({
@@ -173,15 +174,18 @@ function FlipCard({
   reducedMotion,
   introDone,
   morphValue,
+  isDark,
 }: FlipCardProps) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [imageError, setImageError] = useState(false);
 
-  const cardWidth = isMobile ? 76 : CARD_WIDTH;
-  const cardHeight = isMobile ? 108 : CARD_HEIGHT;
+  const cardWidth = isMobile ? 88 : CARD_WIDTH;
+  const cardHeight = isMobile ? 124 : CARD_HEIGHT;
 
-  const baseOpacity = 0.40 + (0.88 - 0.40) * morphValue;
+  const ringBase = isDark ? 0.46 : 0.78;
+  const arcBase = isDark ? 0.90 : 0.95;
+  const baseOpacity = ringBase + (arcBase - ringBase) * morphValue;
   const finalOpacity = opacity === 0 ? 0 : isHovered ? 1.0 : baseOpacity;
 
   return (
@@ -240,7 +244,7 @@ function FlipCard({
       >
         {/* ── FRONT FACE ── */}
         <div
-          className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden shadow-lg border border-[var(--ikka-line)] bg-[var(--ikka-surface)] flex flex-col items-center justify-center p-1.5"
+          className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden shadow-[0_14px_34px_-10px_rgba(20,20,19,0.22)] dark:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.65)] border border-black/15 dark:border-white/15 bg-[var(--ikka-surface)] flex flex-col items-center justify-center p-1.5"
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
@@ -269,7 +273,7 @@ function FlipCard({
 
         {/* ── BACK FACE (3D Flip) ── */}
         <div
-          className="absolute inset-0 w-full h-full rounded-2xl p-3 flex flex-col justify-between bg-[var(--ikka-surface)] border border-[var(--ikka-line-strong)] text-[var(--ikka-ink)] shadow-xl"
+          className="absolute inset-0 w-full h-full rounded-2xl p-3 flex flex-col justify-between bg-[var(--ikka-surface)] border border-black/15 dark:border-white/15 text-[var(--ikka-ink)] shadow-[0_14px_34px_-10px_rgba(20,20,19,0.22)] dark:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.65)]"
           style={{
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
@@ -313,6 +317,7 @@ export interface ScrollMorphHeroProps {
 export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
   const [containerSize, setContainerSize] = useState({ width: 1200, height: 800 });
   const [isMobile, setIsMobile] = useState(false);
+  const [isDark, setIsDark] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isDealt, setIsDealt] = useState(false);
   const [introDone, setIntroDone] = useState(false);
@@ -348,6 +353,41 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
     return () => window.removeEventListener("resize", updateSize);
   }, []);
 
+  // Theme tracking for light/dark contrast adjustments
+  useEffect(() => {
+    const checkTheme = () => {
+      if (typeof document !== "undefined") {
+        const isThemeDark =
+          document.documentElement.classList.contains("dark") ||
+          document.documentElement.dataset["ikkaTheme"] === "dark" ||
+          document.documentElement.getAttribute("data-theme") === "dark";
+        setIsDark(isThemeDark);
+      }
+    };
+    checkTheme();
+
+    const onThemeChange = (e: Event) => {
+      const custom = e as CustomEvent<{ theme: "light" | "dark" }>;
+      if (custom.detail?.theme) {
+        setIsDark(custom.detail.theme === "dark");
+      } else {
+        checkTheme();
+      }
+    };
+    window.addEventListener("ikka:theme-change", onThemeChange);
+
+    const observer = new MutationObserver(() => checkTheme());
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class", "data-ikka-theme", "data-theme"],
+    });
+
+    return () => {
+      window.removeEventListener("ikka:theme-change", onThemeChange);
+      observer.disconnect();
+    };
+  }, []);
+
   // Crisp Intro Deal Sequence:
   // Starts stacked tightly at center (x: 0, y: 0, scale: 0.4, opacity: 0) for 120ms,
   // then spring-deals directly into the wide circle ring.
@@ -375,10 +415,10 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
     }
   };
 
-  // 1. True Perfect Circle Radius (Equal X/Y, wide radius framing center headline)
+  // 1. True Perfect Circle Radius (Equal X/Y, tighter radius framing center headline)
   const perfectCircleRadius = isMobile
-    ? containerSize.width * 0.44
-    : Math.max(containerSize.width * 0.42, 460);
+    ? Math.min(containerSize.width * 0.41, 205)
+    : Math.min(Math.max(containerSize.width * 0.36, 420), containerSize.height * 0.45, 510);
 
   // 2. Fanned Horizontal Bottom Arc Geometry (morphValue = 1)
   const baseRadius = Math.min(containerSize.width, containerSize.height * 1.5);
@@ -438,7 +478,7 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
           const angle = (index / TOTAL_CARDS) * 360;
           const rad = (angle * Math.PI) / 180;
           const circleX = Math.cos(rad) * perfectCircleRadius;
-          const circleY = Math.sin(rad) * perfectCircleRadius + 16;
+          const circleY = Math.sin(rad) * perfectCircleRadius + 14;
           const circleRot = angle + 90;
           const circleScale = 1.0;
 
@@ -488,6 +528,7 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
               reducedMotion={reducedMotion}
               introDone={introDone}
               morphValue={morphValue}
+              isDark={isDark}
             />
           );
         })}

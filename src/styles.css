@@ -135,11 +135,11 @@ html.lenis body {
   --ikka-page: #FAF8F5;
   --ikka-surface: #FFFFFF;
   --ikka-surface-muted: #F2EDE4;
-  --ikka-ink: #141312;
+  --ikka-ink: #141413;
   --ikka-ink-soft: #2E2B27;
-  --ikka-muted: #4A4640;
-  --ikka-line: rgba(20, 19, 18, 0.14);
-  --ikka-line-strong: rgba(20, 19, 18, 0.26);
+  --ikka-muted: #4A4742;
+  --ikka-line: rgba(20, 20, 19, 0.14);
+  --ikka-line-strong: rgba(20, 20, 19, 0.28);
   --ikka-accent: #C96442;
   --ikka-accent-contrast: #ffffff;
   --ikka-ace-face: #FFFFFF;
