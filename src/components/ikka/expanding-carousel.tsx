@@ -40,6 +40,18 @@ export const defaultIKKASlides: CarouselSlide[] = [
     metricsPill: "20 Destinations · WhatsApp Lead Flow",
   },
   {
+    id: "under25-svu",
+    title: "Under25 SVU",
+    category: "Campus community · Social content",
+    description:
+      "A campus community built through a steady stream of social media content, live student creator events, and viral reels.",
+    image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1600&q=80",
+    imageAlt: "Under25 SVU campus creator festival and viral social engine",
+    link: "/work/under25-svu",
+    stats: "1.4M+ Organic Reach · 3,200+ Attendees",
+    metricsPill: "7.7M Viral Reel · 35+ Student Creators",
+  },
+  {
     id: "nayak-labs",
     title: "Nayak Labs",
     category: "AI venture studio · Platform engineering",
@@ -47,7 +59,7 @@ export const defaultIKKASlides: CarouselSlide[] = [
       "AI-native venture studio building intelligent platforms, automated systems, and high-fidelity technical storytelling.",
     imageAlt: "Preview of Nayak Labs platform",
     link: "/work/nayak-labs",
-    stats: "AI platform engineering · 6K views/reel",
+    stats: "AI-Native Flagships · Full-Stack Systems",
     metricsPill: "14ms Latency · 42 Active Workflows",
   },
   {
@@ -347,6 +359,7 @@ export function ExpandingCarousel({
   autoplayDefault = false,
 }: ExpandingCarouselProps) {
   const [active, setActive] = useState<number>(0);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(autoplayDefault);
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
@@ -428,12 +441,14 @@ export function ExpandingCarousel({
       {/* ── Sub-header Toolbar: Slide Navigation & Counter ── */}
       <div className="flex items-center justify-between mb-4 px-1">
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 text-xs font-mono font-bold tracking-widest text-[var(--ikka-muted)]">
-            <NumberFlow value={active + 1} format={{ minimumIntegerDigits: 2 }} />
+          <div className="flex items-center gap-1 text-xs font-mono font-bold tracking-widest tabular-nums text-[#B8B2A8]">
+            <span className="text-[#FAF8F5]">
+              <NumberFlow value={active + 1} format={{ minimumIntegerDigits: 2 }} />
+            </span>
             <span>/</span>
             <span>0{total}</span>
           </div>
-          <span className="hidden sm:inline text-xs text-[var(--ikka-muted)] font-mono">
+          <span className="hidden sm:inline text-xs text-[#B8B2A8] font-mono">
             — {slides[active]?.title}
           </span>
         </div>
@@ -444,7 +459,7 @@ export function ExpandingCarousel({
             onClick={() => setIsPlaying((p) => !p)}
             aria-label={isPlaying ? "Pause portfolio slideshow" : "Play portfolio slideshow"}
             title={isPlaying ? "Pause slideshow" : "Play slideshow"}
-            className="w-8 h-8 rounded-full text-[var(--ikka-muted)] hover:text-[var(--ikka-ink)] flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)]"
+            className="w-8 h-8 rounded-full text-[#B8B2A8] hover:text-[#FAF8F5] flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[#E06D35]"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
           </button>
@@ -454,7 +469,7 @@ export function ExpandingCarousel({
             onClick={handlePrev}
             aria-label="Previous portfolio project"
             title="Previous project (Left arrow)"
-            className="w-8 h-8 rounded-full text-[var(--ikka-muted)] hover:text-[var(--ikka-accent)] flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)]"
+            className="w-8 h-8 rounded-full text-[#B8B2A8] hover:text-[#E06D35] flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[#E06D35]"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -464,7 +479,7 @@ export function ExpandingCarousel({
             onClick={handleNext}
             aria-label="Next portfolio project"
             title="Next project (Right arrow)"
-            className="w-8 h-8 rounded-full text-[var(--ikka-muted)] hover:text-[var(--ikka-accent)] flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)]"
+            className="w-8 h-8 rounded-full text-[#B8B2A8] hover:text-[#E06D35] flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[#E06D35]"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -476,10 +491,13 @@ export function ExpandingCarousel({
         role="tablist"
         aria-label="Selected ekka Projects"
         aria-orientation="horizontal"
-        className="hidden md:flex flex-row gap-3 lg:gap-4 w-full h-[540px] lg:h-[600px] overflow-hidden rounded-[24px]"
+        onMouseLeave={() => setHoveredIndex(null)}
+        className="hidden md:flex flex-row gap-3 lg:gap-4 w-full h-[540px] lg:h-[600px] overflow-visible rounded-[24px] py-1"
       >
         {slides.map((slide, i) => {
           const isOpen = active === i;
+          const isCardHovered = hoveredIndex === i;
+          const isDimmed = hoveredIndex !== null && hoveredIndex !== i;
           return (
             <div
               key={slide.id}
@@ -487,7 +505,10 @@ export function ExpandingCarousel({
               tabIndex={0}
               aria-selected={isOpen}
               aria-label={`${slide.title} — ${slide.category}`}
-              onMouseEnter={() => setActive(i)}
+              onMouseEnter={() => {
+                setActive(i);
+                setHoveredIndex(i);
+              }}
               onFocus={() => setActive(i)}
               onClick={() => setActive(i)}
               onKeyDown={(e) => {
@@ -502,13 +523,13 @@ export function ExpandingCarousel({
                 flexBasis: isOpen ? "0px" : undefined,
                 transition: reducedMotion
                   ? "none"
-                  : "flex-grow 0.55s cubic-bezier(0.25, 1, 0.5, 1), width 0.55s cubic-bezier(0.25, 1, 0.5, 1)",
+                  : "flex-grow 0.55s cubic-bezier(0.25, 1, 0.5, 1), width 0.55s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s ease-out, opacity 0.3s ease-out",
               }}
-              className={`relative h-full rounded-[22px] overflow-hidden cursor-pointer select-none border border-white/12 will-change-[flex-grow,width] group outline-none focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)] shadow-md hover:shadow-2xl transition-all duration-300 ${
+              className={`relative h-full rounded-[22px] overflow-hidden cursor-pointer select-none border border-white/14 hover:border-[#C6531A]/70 will-change-[flex-grow,width,transform,opacity] group outline-none focus-visible:ring-2 focus-visible:ring-[#E06D35] shadow-md hover:shadow-2xl ${
                 isOpen
                   ? "flex-1 min-w-[340px]"
                   : "flex-none w-20 md:w-24 lg:w-28 xl:w-32"
-              }`}
+              } ${isCardHovered ? "scale-[1.015] z-10" : isDimmed ? "opacity-65" : "opacity-100"}`}
             >
               {/* Bespoke Project Visual Artwork Layer */}
               <ProjectVisualLayer slide={slide} isOpen={isOpen} reducedMotion={reducedMotion} />

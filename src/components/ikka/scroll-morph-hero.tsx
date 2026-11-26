@@ -329,8 +329,8 @@ export function ScrollMorphHero({ targetRef }: ScrollMorphHeroProps) {
     offset: ["start start", "end end"],
   });
 
-  const exitFade = useTransform(scrollYProgress, [0.88, 1.0], [1, 1]);
-  const exitDrop = useTransform(scrollYProgress, [0.88, 1.0], [0, 24]);
+  const exitFade = useTransform(scrollYProgress, [0.78, 0.96], [1, 0]);
+  const exitDrop = useTransform(scrollYProgress, [0.78, 0.96], [0, 32]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     setScrollYProgressVal(latest);
