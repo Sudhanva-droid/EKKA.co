@@ -72,12 +72,12 @@ export function MinimalHomeExperience() {
         Skip card table experience and jump to page overview
       </a>
 
-      {/* ── 1. HERO SECTION: 210vh Scroll Track with Sticky Stage ── */}
+      {/* ── 1. HERO SECTION: 165vh Scroll Track with Sticky Stage ── */}
       <section
         id="hero"
         ref={heroRef}
         aria-label="Studio Overview"
-        className="relative w-full h-[210vh] overflow-visible"
+        className="relative w-full h-[165vh] overflow-visible"
       >
         {/* Ambient hero atmospheric illumination */}
         <div className="hero-glow pointer-events-none" aria-hidden="true" />
@@ -97,31 +97,29 @@ export function MinimalHomeExperience() {
         className="relative z-20 pt-28 md:pt-36 pb-28 sm:pb-36 px-4 sm:px-6 md:px-12 scroll-mt-24 transition-colors duration-300 overflow-hidden"
       >
         <div className="max-w-[1440px] mx-auto relative z-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
-            <div className="space-y-3 max-w-2xl">
-              <h2
-                className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.025em] text-[var(--ikka-ink)] overflow-wrap-break-word min-w-0"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Selected platforms, identities, and{" "}
-                <span className="font-editorial text-[1.08em] font-normal text-[var(--ikka-accent)]">content</span>
-              </h2>
-              <p className="text-base sm:text-lg text-[var(--ikka-muted)] leading-relaxed">
-                Platforms, digital flagships, and community content built for hospitality, travel, and
-                founder-led businesses.
-              </p>
-            </div>
-
-            <Button
-              asChild
-              variant="ghost"
-              className="self-start md:self-end text-sm font-semibold text-[var(--ikka-accent)] hover:text-[var(--ikka-accent)]/80 hover:bg-transparent p-0 group"
+          <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--ikka-accent)] mb-3">
+              SELECTED WORK
+            </p>
+            <h2
+              className="text-3xl sm:text-5xl md:text-[3.5rem] font-normal leading-[1.06] tracking-[-0.03em] text-[var(--ikka-ink)] overflow-wrap-break-word min-w-0"
+              style={{ fontFamily: "var(--font-display)" }}
             >
-              <Link to="/work">
-                <span>View all 4 case studies</span>
-                <ArrowRight className="ml-1.5 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none" />
-              </Link>
-            </Button>
+              Selected platforms, identities, and{" "}
+              <span className="font-editorial text-[var(--ikka-accent)]">content</span>
+            </h2>
+            <p className="text-base md:text-lg text-[var(--ikka-muted)] mt-4 max-w-2xl mx-auto leading-relaxed">
+              Platforms, digital flagships, and community content built for hospitality, travel, and
+              founder-led businesses.
+            </p>
+
+            <Link
+              to="/work"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[var(--ikka-accent)] hover:opacity-80 transition-opacity group"
+            >
+              <span>View all 4 case studies</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none" />
+            </Link>
           </div>
 
           {/* ── Selected-Work Expanding Carousel ── */}
@@ -130,7 +128,7 @@ export function MinimalHomeExperience() {
           </div>
 
           {/* Approved Data Caveat Note */}
-          <p className="mt-8 text-xs text-[var(--ikka-muted)] text-center sm:text-left">
+          <p className="mt-8 text-xs text-[var(--ikka-muted)] text-center">
             * {projectFactsNote}
           </p>
         </div>

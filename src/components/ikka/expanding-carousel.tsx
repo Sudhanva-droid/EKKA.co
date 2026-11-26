@@ -558,27 +558,24 @@ export function ExpandingCarousel({
                 </div>
               )}
 
-              {/* Collapsed Inactive Indicator: Top-center index badge + unobstructed vertical label at bottom-center */}
+              {/* Collapsed Inactive Indicator: Uniform top-center index badge + bottom-center vertical label */}
               {!isOpen && (
                 <div
-                  className="absolute inset-0 flex flex-col items-center justify-between pt-4 pb-5 px-2 pointer-events-none transition-opacity duration-300 z-20 group-hover:opacity-95"
+                  className="absolute inset-0 pointer-events-none transition-opacity duration-300 z-20 group-hover:opacity-95"
                   style={{
                     backgroundColor: "rgba(12, 11, 10, 0.46)",
                   }}
                 >
                   <span
-                    className="inline-flex items-center justify-center w-7 h-7 rounded-full text-[11px] font-mono font-bold text-white border border-white/20 shadow-sm shrink-0"
+                    className="absolute top-4 left-1/2 -translate-x-1/2 inline-flex items-center justify-center w-7 h-7 rounded-full text-[11px] font-mono font-bold text-white border border-white/20 shadow-sm"
                     style={{ backgroundColor: "rgba(14, 13, 12, 0.85)" }}
                   >
                     0{i + 1}
                   </span>
 
                   <span
-                    className="text-sm lg:text-base font-semibold tracking-wide text-white/95 drop-shadow-md whitespace-nowrap rotate-180"
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      writingMode: "vertical-rl",
-                    }}
+                    className="absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap [writing-mode:vertical-rl] rotate-180 text-xs font-medium tracking-[0.14em] uppercase text-white/90 drop-shadow-md"
+                    style={{ fontFamily: "var(--font-display)" }}
                   >
                     {slide.title}
                   </span>
