@@ -88,53 +88,51 @@ export function MinimalHomeExperience() {
         <div id="page-overview" tabIndex={-1} className="outline-none sr-only" />
       </section>
 
-      {/* ── 2. SELECTED-WORK SECTION: Obsidian Card-Matched Architectural Stage ── */}
-      <div id="work" className="scroll-mt-28 pointer-events-none" aria-hidden="true" />
-      <div id="featured-work" className="scroll-mt-28 pointer-events-none" aria-hidden="true" />
+      {/* ── 2. SELECTED-WORK SECTION: Seamless Open-Canvas Flow ── */}
+      <div id="work" className="scroll-mt-24 pointer-events-none" aria-hidden="true" />
+      <div id="featured-work" className="scroll-mt-24 pointer-events-none" aria-hidden="true" />
       <section
         id="selected-work"
         aria-label="Selected Work"
-        className="relative z-20 mt-12 pt-10 md:pt-14 pb-24 sm:pb-32 scroll-mt-28 transition-colors duration-300"
+        className="relative z-20 pt-28 md:pt-36 pb-28 sm:pb-36 px-4 sm:px-6 md:px-12 scroll-mt-24 transition-colors duration-300 overflow-hidden"
       >
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 md:px-10 relative z-10">
-          <div className="rounded-[32px] bg-[#141413] text-[#FAF8F5] border border-black/15 dark:border-white/12 shadow-[0_32px_90px_-20px_rgba(20,20,19,0.38)] p-6 sm:p-10 md:p-14">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
-              <div className="space-y-3 max-w-2xl">
-                <h2
-                  className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.025em] text-[#FAF8F5] overflow-wrap-break-word min-w-0"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  Selected platforms, identities, and{" "}
-                  <span className="font-editorial text-[1.08em] font-normal text-[#E06D35]">content</span>
-                </h2>
-                <p className="text-base sm:text-lg text-[#B8B2A8] leading-relaxed">
-                  Platforms, digital flagships, and community content built for hospitality, travel, and
-                  founder-led businesses.
-                </p>
-              </div>
-
-              <Button
-                asChild
-                variant="ghost"
-                className="self-start md:self-end text-sm font-semibold text-[#E06D35] hover:text-[#E06D35]/80 hover:bg-transparent p-0 group"
+        <div className="max-w-[1440px] mx-auto relative z-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+            <div className="space-y-3 max-w-2xl">
+              <h2
+                className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.025em] text-[var(--ikka-ink)] overflow-wrap-break-word min-w-0"
+                style={{ fontFamily: "var(--font-display)" }}
               >
-                <Link to="/work">
-                  <span>View all 4 case studies</span>
-                  <ArrowRight className="ml-1.5 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none" />
-                </Link>
-              </Button>
+                Selected platforms, identities, and{" "}
+                <span className="font-editorial text-[1.08em] font-normal text-[var(--ikka-accent)]">content</span>
+              </h2>
+              <p className="text-base sm:text-lg text-[var(--ikka-muted)] leading-relaxed">
+                Platforms, digital flagships, and community content built for hospitality, travel, and
+                founder-led businesses.
+              </p>
             </div>
 
-            {/* ── Selected-Work Expanding Carousel ── */}
-            <div className="w-full">
-              <ExpandingCarousel slides={defaultIKKASlides} />
-            </div>
-
-            {/* Approved Data Caveat Note */}
-            <p className="mt-8 text-xs text-[#B8B2A8]/80 text-center sm:text-left">
-              * {projectFactsNote}
-            </p>
+            <Button
+              asChild
+              variant="ghost"
+              className="self-start md:self-end text-sm font-semibold text-[var(--ikka-accent)] hover:text-[var(--ikka-accent)]/80 hover:bg-transparent p-0 group"
+            >
+              <Link to="/work">
+                <span>View all 4 case studies</span>
+                <ArrowRight className="ml-1.5 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none" />
+              </Link>
+            </Button>
           </div>
+
+          {/* ── Selected-Work Expanding Carousel ── */}
+          <div className="w-full">
+            <ExpandingCarousel slides={defaultIKKASlides} />
+          </div>
+
+          {/* Approved Data Caveat Note */}
+          <p className="mt-8 text-xs text-[var(--ikka-muted)] text-center sm:text-left">
+            * {projectFactsNote}
+          </p>
         </div>
       </section>
 

@@ -441,14 +441,14 @@ export function ExpandingCarousel({
       {/* ── Sub-header Toolbar: Slide Navigation & Counter ── */}
       <div className="flex items-center justify-between mb-4 px-1">
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 text-xs font-mono font-bold tracking-widest tabular-nums text-[#B8B2A8]">
-            <span className="text-[#FAF8F5]">
+          <div className="flex items-center gap-1 text-xs font-mono font-bold tracking-widest tabular-nums text-[var(--ikka-muted)]">
+            <span className="text-[var(--ikka-ink)]">
               <NumberFlow value={active + 1} format={{ minimumIntegerDigits: 2 }} />
             </span>
             <span>/</span>
             <span>0{total}</span>
           </div>
-          <span className="hidden sm:inline text-xs text-[#B8B2A8] font-mono">
+          <span className="hidden sm:inline text-xs text-[var(--ikka-muted)] font-mono">
             — {slides[active]?.title}
           </span>
         </div>
@@ -459,7 +459,7 @@ export function ExpandingCarousel({
             onClick={() => setIsPlaying((p) => !p)}
             aria-label={isPlaying ? "Pause portfolio slideshow" : "Play portfolio slideshow"}
             title={isPlaying ? "Pause slideshow" : "Play slideshow"}
-            className="w-8 h-8 rounded-full text-[#B8B2A8] hover:text-[#FAF8F5] flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[#E06D35]"
+            className="w-8 h-8 rounded-full text-[var(--ikka-muted)] hover:text-[var(--ikka-ink)] flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)]"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
           </button>
@@ -469,7 +469,7 @@ export function ExpandingCarousel({
             onClick={handlePrev}
             aria-label="Previous portfolio project"
             title="Previous project (Left arrow)"
-            className="w-8 h-8 rounded-full text-[#B8B2A8] hover:text-[#E06D35] flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[#E06D35]"
+            className="w-8 h-8 rounded-full text-[var(--ikka-muted)] hover:text-[var(--ikka-accent)] flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)]"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -479,7 +479,7 @@ export function ExpandingCarousel({
             onClick={handleNext}
             aria-label="Next portfolio project"
             title="Next project (Right arrow)"
-            className="w-8 h-8 rounded-full text-[#B8B2A8] hover:text-[#E06D35] flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[#E06D35]"
+            className="w-8 h-8 rounded-full text-[var(--ikka-muted)] hover:text-[var(--ikka-accent)] flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ikka-accent)]"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -534,45 +534,60 @@ export function ExpandingCarousel({
               {/* Bespoke Project Visual Artwork Layer */}
               <ProjectVisualLayer slide={slide} isOpen={isOpen} reducedMotion={reducedMotion} />
 
-              {/* Bottom Gradient Scrim for Razor-Sharp Text Contrast */}
+              {/* Bottom Gradient Scrim across lower 55% for Razor-Sharp Text Contrast */}
               <div
-                className="absolute inset-x-0 bottom-0 h-80 sm:h-96 pointer-events-none transition-opacity duration-500 z-10"
+                className="absolute inset-x-0 bottom-0 h-[55%] pointer-events-none transition-opacity duration-500 z-10"
                 style={{
-                  background:
-                    "linear-gradient(to top, rgba(14, 13, 12, 0.96) 0%, rgba(14, 13, 12, 0.72) 45%, rgba(14, 13, 12, 0.25) 75%, transparent 100%)",
+                  background: isOpen
+                    ? "linear-gradient(to top, rgba(10, 9, 8, 0.94) 0%, rgba(10, 9, 8, 0.58) 55%, transparent 100%)"
+                    : "linear-gradient(to top, rgba(10, 9, 8, 0.85) 0%, rgba(10, 9, 8, 0.35) 55%, transparent 100%)",
                 }}
               />
 
-              {/* Collapsed Inactive Indicator: Clean vertical title + top index badge */}
-              {!isOpen && (
-                <div
-                  className="absolute inset-0 flex flex-col justify-between p-4 pointer-events-none transition-opacity duration-300 z-20 group-hover:opacity-90"
-                  style={{
-                    backgroundColor: "rgba(12, 11, 10, 0.58)",
-                  }}
-                >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="inline-flex items-center justify-center w-7 h-7 rounded-full text-[11px] font-mono font-bold text-white border border-white/20 shadow-sm"
-                      style={{ backgroundColor: "rgba(14, 13, 12, 0.85)" }}
-                    >
-                      0{i + 1}
-                    </span>
-                  </div>
-                  <div className="pb-3">
-                    <span
-                      className="block text-sm lg:text-base font-semibold tracking-wide text-white/95 drop-shadow-md origin-bottom-left -rotate-90 translate-x-4 -translate-y-2 whitespace-nowrap"
-                      style={{ fontFamily: "var(--font-display)" }}
-                    >
-                      {slide.title}
-                    </span>
-                  </div>
+              {/* Active Card Top-Left Index / Brand Pill */}
+              {isOpen && (
+                <div className="absolute top-6 left-6 z-20 pointer-events-none">
+                  <span
+                    className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono font-semibold tracking-widest uppercase text-white/90 border border-white/15 backdrop-blur-md shadow-sm"
+                    style={{ backgroundColor: "rgba(14, 13, 12, 0.72)" }}
+                  >
+                    <span className="text-[var(--ikka-accent)]">0{i + 1}</span>
+                    <span className="text-white/40">·</span>
+                    <span>{slide.title}</span>
+                  </span>
                 </div>
               )}
 
-              {/* Expanded Active Panel Content */}
+              {/* Collapsed Inactive Indicator: Top-center index badge + unobstructed vertical label at bottom-center */}
+              {!isOpen && (
+                <div
+                  className="absolute inset-0 flex flex-col items-center justify-between pt-4 pb-5 px-2 pointer-events-none transition-opacity duration-300 z-20 group-hover:opacity-95"
+                  style={{
+                    backgroundColor: "rgba(12, 11, 10, 0.46)",
+                  }}
+                >
+                  <span
+                    className="inline-flex items-center justify-center w-7 h-7 rounded-full text-[11px] font-mono font-bold text-white border border-white/20 shadow-sm shrink-0"
+                    style={{ backgroundColor: "rgba(14, 13, 12, 0.85)" }}
+                  >
+                    0{i + 1}
+                  </span>
+
+                  <span
+                    className="text-sm lg:text-base font-semibold tracking-wide text-white/95 drop-shadow-md whitespace-nowrap rotate-180"
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      writingMode: "vertical-rl",
+                    }}
+                  >
+                    {slide.title}
+                  </span>
+                </div>
+              )}
+
+              {/* Expanded Active Panel Content (anchored lower-left, clear of top-right UI overlays) */}
               <div
-                className={`absolute inset-x-0 bottom-0 p-6 lg:p-10 flex flex-col justify-end gap-3.5 z-20 pointer-events-none transition-[opacity,transform] duration-500 ${
+                className={`absolute inset-x-0 bottom-0 p-6 lg:p-10 flex flex-col justify-end gap-3.5 z-20 pointer-events-none transition-[opacity,transform] duration-500 max-w-xl ${
                   isOpen
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-4 pointer-events-none"
